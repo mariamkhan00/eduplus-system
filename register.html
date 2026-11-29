@@ -615,6 +615,7 @@
                                 <option value="" disabled selected>Select Type</option>
                                 <option value="School">School</option>
                                 <option value="College">College</option>
+                                <option value="University">University</option>
                             </select>
                             <i class="fas fa-building"></i>
                         </div>
@@ -672,16 +673,54 @@
     <!-- JavaScript Logic -->
     <script>
 
-        // ================= SUPABASE CONNECTION =================
+    // ================= GOOGLE APPS SCRIPT URL =================
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWDN6vOeG_8QquuNEUrsuc0Fbh5_Rw5uBp6-8BdzQdnULdSRVsZUINEWMvx9jibuC8Iw/exec";
 
-        const SUPABASE_URL = "https://xgszqeqjvdewzdleodhi.supabase.co";
+// ================= REGISTER LOGIC =================
+async function handleRegister(event) {
+    event.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const schoolName = document.getElementById('schoolName').value; // Make sure this ID matches your form
+    
+    const btn = document.getElementById('registerBtn'); // Your register button ID
+    
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+    btn.disabled = true;
 
-        const SUPABASE_KEY = "sb_publishable_oVzzbEGaxdmlBuopShnSEg_jBX0V9eg";
+    try {
+        const response = await fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+                action: "register",
+                email: email,
+                password: password,
+                schoolName: schoolName
+            })
+        });
+        
+        const result = await response.json();
 
-        const supabaseClient = window.supabase.createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY
-        );
+        if (result.result === "success") {
+            // Verification Code popup mein dikhayein
+            alert("✅ Account Created!\n\nYour Verification Code is: " + result.code + "\n\nPlease save this code. You will need it on the next screen to verify your account.");
+            
+            // Email save karein taake verify page par kaam aaye
+            localStorage.setItem('pending_email', email);
+            
+            // Verify page par bhej dein
+            window.location.href = "verify.html"; 
+        } else {
+            alert("❌ Registration failed. Please try again.");
+        }
+    } catch (error) {
+        alert("Network Error: " + error.message);
+    } finally {
+        btn.innerHTML = 'Sign Up';
+        btn.disabled = false;
+    }
+}
 
 
         // ================= GENERATE PARTICLES =================
