@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050705">
+    <title>EduPlus - Verify Account</title>
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/mariamkhan00/eduplus-system/main/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #102b4e; --deep: #0b203b; --blue: #1d568b;
+            --gold: #f2b632; --gold-dark: #d99a12; --ink: #1d2b3c;
+            --muted: #687789; --soft: #f4f7fb; --line: #e6ebf1;
+            --green: #176b4a; --bg-main: #050705;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "DM Sans", sans-serif; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-main); min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden; position: relative; transition: background-color 1s ease;
+            background-image: linear-gradient(rgba(242,182,50,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(242,182,50,.035) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        body.light-on { background-color: #0b203b; }
+        .top-logo {
+            position: absolute; top: 25px; left: 40px; color: white;
+            font-family: "Fredoka", sans-serif; font-size: 1.8rem; font-weight: 700;
+            text-decoration: none; display: flex; align-items: center; gap: 10px; z-index: 1000;
+        }
+        .top-logo i { color: var(--gold); text-shadow: 0 0 12px rgba(242,182,50,.8); }
+        .particles-container { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; pointer-events: none; }
+        .particle { position: absolute; background: var(--gold); border-radius: 50%; filter: blur(1px); animation: float 10s infinite ease-in-out; }
+        @keyframes float { 0%, 100% { transform: translateY(0) translateX(0); opacity: .2; } 50% { transform: translateY(-50px) translateX(25px); opacity: .6; } }
+        .main-wrapper { display: flex; width: 100%; max-width: 1200px; min-height: 100vh; position: relative; z-index: 10; }
+        .lamp-side { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; }
+        .lamp-container { position: relative; display: flex; flex-direction: column; align-items: center; z-index: 10; margin-top: -50px; }
+        .lamp-base { width: 90px; height: 12px; background: linear-gradient(to bottom, #222, #050705); border-radius: 50%; margin-top: 210px; position: relative; z-index: 2; box-shadow: 0 15px 25px rgba(0,0,0,.8), 0 0 10px rgba(242,182,50,.12); }
+        .lamp-pole { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); width: 6px; height: 220px; background: linear-gradient(to right, #111, #444, #111); z-index: 1; border-radius: 4px; }
+        .lamp-shade { width: 160px; height: 80px; background: linear-gradient(to bottom, #1a1a1a, #050705); border-top-left-radius: 80px; border-top-right-radius: 80px; position: relative; z-index: 3; transition: box-shadow .5s ease; box-shadow: inset 0 -15px 25px rgba(0,0,0,.8), 0 5px 15px rgba(0,0,0,.5); border-bottom: 2px solid #111; }
+        .lamp-bulb { width: 40px; height: 40px; background-color: #222; border-radius: 50%; position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); transition: background-color .5s ease, box-shadow .5s ease; z-index: 2; }
+        .pull-string-wrapper { position: absolute; top: 50px; left: 50%; display: flex; flex-direction: column; align-items: center; cursor: pointer; z-index: 5; transition: transform .2s ease; }
+        .pull-string-wrapper:hover { transform: translateY(5px); }
+        .pull-string { width: 2px; height: 80px; background-color: #666; }
+        .pull-string::after { content: ""; position: absolute; bottom: -8px; left: -5px; width: 12px; height: 12px; background-color: var(--gold); border-radius: 50%; box-shadow: 0 0 15px var(--gold); }
+        .click-text { position: absolute; top: 90px; color: var(--gold); font-size: .75rem; font-weight: 700; white-space: nowrap; animation: pulseText 1.5s infinite; text-shadow: 0 0 10px rgba(242,182,50,.5); background: rgba(0,0,0,.8); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(242,182,50,.3); }
+        @keyframes pulseText { 0% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.05); } 100% { opacity: .5; transform: scale(.95); } }
+        .light-beam { position: absolute; top: 80px; width: 0; height: 0; border-left: 350px solid transparent; border-right: 350px solid transparent; border-top: 600px solid rgba(242,182,50,0); transition: border-top-color 1s ease; z-index: 1; pointer-events: none; filter: blur(15px); }
+        body.light-on .lamp-shade { box-shadow: inset 0 -15px 25px rgba(0,0,0,.8), 0 -10px 40px rgba(242,182,50,.25); }
+        body.light-on .lamp-bulb { background-color: #fff; box-shadow: 0 0 40px 15px var(--gold), 0 0 80px 30px rgba(242,182,50,.4); }
+        body.light-on .light-beam { border-top-color: rgba(242,182,50,.12); }
+        body.light-on .click-text { display: none; }
+        .form-side { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .verify-container { background: rgba(255,255,255,.97); backdrop-filter: blur(15px); border: 1px solid rgba(242,182,50,.25); padding: 30px 40px; border-radius: 20px; width: 480px; box-shadow: 0 25px 50px rgba(0,0,0,.35); z-index: 100; opacity: 0; transform: translateY(40px) scale(.95); transition: all .8s cubic-bezier(.175,.885,.32,1.275); pointer-events: none; }
+        body.light-on .verify-container { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; border: 1px solid rgba(242,182,50,.55); box-shadow: 0 15px 45px rgba(0,0,0,.3); }
+        .verify-container h2 { color: var(--navy); text-align: center; font-family: "Playfair Display", serif; font-size: 1.9rem; margin-bottom: 5px; font-weight: 800; }
+        .verify-container p { color: var(--muted); text-align: center; margin-bottom: 25px; font-size: .9rem; }
+        .input-group { position: relative; margin-bottom: 15px; }
+        .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #738094; transition: color .3s; z-index: 2; }
+        .input-group input { width: 100%; padding: 12px 12px 12px 45px; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); font-size: .95rem; outline: none; transition: .3s; }
+        .input-group input::placeholder { color: #8793a1; }
+        .input-group input:focus { border-color: var(--gold-dark); background: white; box-shadow: 0 0 0 3px rgba(242,182,50,.15); }
+        .btn-verify { width: 100%; padding: 14px; background: var(--gold); color: var(--deep); border: 1px solid var(--gold); border-radius: 30px; font-size: 1rem; font-weight: 800; cursor: pointer; transition: .3s; margin-top: 10px; box-shadow: 0 5px 15px rgba(242,182,50,.2); text-transform: uppercase; letter-spacing: 1px; }
+        .btn-verify:hover { background: #ffd16a; border-color: #ffd16a; color: var(--deep); box-shadow: 0 8px 25px rgba(242,182,50,.35); transform: translateY(-2px); }
+        .btn-verify:disabled { opacity: .7; cursor: not-allowed; transform: none; }
+        .resend-link { text-align: center; margin-top: 20px; color: var(--muted); font-size: .9rem; }
+        .resend-link a { color: var(--blue); text-decoration: none; font-weight: 800; transition: .3s; cursor: pointer; }
+        .resend-link a:hover { color: var(--gold-dark); text-decoration: underline; }
+        @media (max-width: 991px) {
+            .main-wrapper { flex-direction: column; justify-content: flex-start; padding-top: 80px; padding-bottom: 40px; }
+            .lamp-side { flex: none; height: auto; min-height: 200px; align-items: flex-start; margin-bottom: 20px; }
+            .lamp-container { transform: scale(.75); margin-top: -20px; }
+            .light-beam { border-left-width: 180px; border-right-width: 180px; border-top-width: 350px; }
+            .form-side { flex: none; padding: 0 15px; width: 100%; }
+            .verify-container { width: 100%; max-width: 480px; padding: 25px 20px; }
+            .top-logo { top: 20px; left: 20px; font-size: 1.5rem; z-index: 9999; }
+        }
+    </style>
+</head>
+<body id="bodyElement">
+
+    <div class="particles-container" id="particles"></div>
+
+    <a href="index.html" class="top-logo">
+        <i class="fas fa-graduation-cap"></i> EduPlus
+    </a>
+
+    <div class="main-wrapper">
+        <div class="lamp-side">
+            <div class="lamp-container">
+                <div class="lamp-shade">
+                    <div class="lamp-bulb"></div>
+                    <div class="pull-string-wrapper" id="pullString">
+                        <div class="pull-string"></div>
+                        <div class="click-text">Click to turn on</div>
+                    </div>
+                </div>
+                <div class="light-beam"></div>
+                <div class="lamp-pole"></div>
+                <div class="lamp-base"></div>
+            </div>
+        </div>
+
+        <div class="form-side">
+            <div class="verify-container">
+                <h2>Verify Account</h2>
+                <p>Enter the 4-digit code sent to your Email and WhatsApp</p>
+
+                <form id="verifyForm" onsubmit="verifyAccount(event)">
+                    <div class="input-group">
+                        <input type="text" id="verificationCode" placeholder="Enter 4-digit code" maxlength="4" required>
+                        <i class="fas fa-key"></i>
+                    </div>
+
+                    <button type="submit" class="btn-verify" id="verifyBtn">
+                        Verify Account
+                    </button>
+                </form>
+
+                <div class="resend-link">
+                    Didn't receive the code? <a onclick="resendCode()">Resend Code</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWDN6vOeG_8QquuNEUrsuc0Fbh5_Rw5uBp6-8BdzQdnULdSRVsZUINEWMvx9jibuC8Iw/exec";
+
+        async function verifyAccount(event) {
+            event.preventDefault();
+            
+            const code = document.getElementById('verificationCode').value;
+            const email = localStorage.getItem('pending_email');
+            const btn = document.getElementById('verifyBtn');
+
+            if (!email) {
+                alert("Session expired. Please register again.");
+                window.location.href = "register.html";
+                return;
+            }
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        action: "verify",
+                        email: email,
+                        code: code
+                    })
+                });
+                
+                const result = await response.json();
+
+                if (result.result === "verified") {
+                    alert("🎉 Email Verified Successfully! You can now login.");
+                    localStorage.removeItem('pending_email');
+                    localStorage.removeItem('pending_phone');
+                    window.location.href = "login.html";
+                } else {
+                    alert("❌ Invalid Code. Please check and try again.");
+                }
+            } catch (error) {
+                alert("Network Error: " + error.message);
+            } finally {
+                btn.innerHTML = 'Verify Account';
+                btn.disabled = false;
+            }
+        }
+
+        async function resendCode() {
+            const email = localStorage.getItem('pending_email');
+            if (!email) {
+                alert("Please register again.");
+                return;
+            }
+            alert("Please wait...");
+        }
+
+        // Particles generation
+        const particlesContainer = document.getElementById("particles");
+        for (let i = 0; i < 15; i++) {
+            let particle = document.createElement("div");
+            particle.classList.add("particle");
+            let size = Math.random() * 4 + 1;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 5}s`;
+            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+            particlesContainer.appendChild(particle);
+        }
+
+        // Lamp interaction
+        const pullString = document.getElementById("pullString");
+        const body = document.body;
+        pullString.addEventListener("click", () => { body.classList.toggle("light-on"); });
+        window.addEventListener("scroll", () => { body.classList.add("light-on"); }, { once: true });
+        window.addEventListener("touchstart", () => { if (!body.classList.contains("light-on")) body.classList.add("light-on"); }, { once: true });
+    </script>
+</body>
+</html>
