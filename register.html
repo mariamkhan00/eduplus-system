@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -667,98 +666,72 @@
 
     </div>
 
-    <!-- Supabase Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <!-- JavaScript Logic -->
     <script>
 
     // ================= GOOGLE APPS SCRIPT URL =================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWDN6vOeG_8QquuNEUrsuc0Fbh5_Rw5uBp6-8BdzQdnULdSRVsZUINEWMvx9jibuC8Iw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWDN6vOeG_8QquuNEUrsuc0Fbh5_Rw5uBp6-8BdzQdnULdSRVsZUINEWMvx9jibuC8Iw/exec";
 
-async function handleRegister(event) {
-    event.preventDefault();
-    
-    const instType = document.getElementById('instType').value;
-    const schoolName = document.getElementById('schoolName').value;
-    const adminName = document.getElementById('adminName').value;
-    const phone = document.getElementById('phone').value;
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const btn = document.getElementById('registerBtn');
-
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
-    btn.disabled = true;
-
-    try {
-        const response = await fetch(SCRIPT_URL, {
-            method: 'POST',
-            body: JSON.stringify({
-                action: "register",
-                email: email,
-                password: password,
-                schoolName: schoolName,
-                adminName: adminName,
-                phone: phone,
-                instType: instType
-            })
-        });
+    // ================= REGISTER LOGIC =================
+    async function handleRegister(event) {
+        event.preventDefault();
         
-        const result = await response.json();
+        const instType = document.getElementById('instType').value;
+        const schoolName = document.getElementById('schoolName').value;
+        const adminName = document.getElementById('adminName').value;
+        const phone = document.getElementById('phone').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        const btn = document.getElementById('registerBtn');
 
-        if (result.result === "success") {
-            alert("✅ Account Created!\n\nYour Verification Code has been sent to your Email and WhatsApp.\n\nPlease check your inbox or WhatsApp messages.");
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+        btn.disabled = true;
+
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({
+                    action: "register",
+                    email: email,
+                    password: password,
+                    schoolName: schoolName,
+                    adminName: adminName,
+                    phone: phone,
+                    instType: instType
+                })
+            });
             
-            // Email aur phone save karein taake verify page par kaam aaye
-            localStorage.setItem('pending_email', email);
-            localStorage.setItem('pending_phone', phone);
-            
-            // Verify page par bhej dein
-            window.location.href = "verify.html"; 
-        } else {
-            alert("❌ Registration failed. Please try again.");
+            const result = await response.json();
+
+            if (result.result === "success") {
+                alert("✅ Account Created!\n\nYour Verification Code has been sent to your Email and WhatsApp.\n\nPlease check your inbox or WhatsApp messages.");
+                
+                // Email aur phone save karein taake verify page par kaam aaye
+                localStorage.setItem('pending_email', email);
+                localStorage.setItem('pending_phone', phone);
+                
+                // Verify page par bhej dein
+                window.location.href = "verify.html"; 
+            } else {
+                alert("❌ Registration failed. Please try again.");
+            }
+        } catch (error) {
+            alert("Network Error: " + error.message);
+        } finally {
+            btn.innerHTML = 'Sign Up';
+            btn.disabled = false;
         }
-    } catch (error) {
-        alert("Network Error: " + error.message);
-    } finally {
-        btn.innerHTML = 'Sign Up';
-        btn.disabled = false;
     }
-}
 
-// Particles generation (Jo aapke purane code mein tha)
-const particlesContainer = document.getElementById("particles");
-for (let i = 0; i < 15; i++) {
-    let particle = document.createElement("div");
-    particle.classList.add("particle");
-    let size = Math.random() * 4 + 1;
-    particle.style.width = `${size}px`;
-    particle.style.height = `${size}px`;
-    particle.style.left = `${Math.random() * 100}%`;
-    particle.style.top = `${Math.random() * 100}%`;
-    particle.style.animationDelay = `${Math.random() * 5}s`;
-    particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
-    particlesContainer.appendChild(particle);
-}
+    // ================= GENERATE PARTICLES =================
+    const particlesContainer = document.getElementById("particles");
 
-// Lamp interaction
-const pullString = document.getElementById("pullString");
-const body = document.body;
-pullString.addEventListener("click", () => { body.classList.toggle("light-on"); });
-window.addEventListener("scroll", () => { body.classList.add("light-on"); }, { once: true });
-window.addEventListener("touchstart", () => { if (!body.classList.contains("light-on")) body.classList.add("light-on"); }, { once: true });
-
-        // ================= GENERATE PARTICLES =================
-
-        const particlesContainer = document.getElementById("particles");
-
+    if (particlesContainer) {
         for (let i = 0; i < 15; i++) {
-
             let particle = document.createElement("div");
             particle.classList.add("particle");
 
             let size = Math.random() * 4 + 1;
-
             particle.style.width = `${size}px`;
             particle.style.height = `${size}px`;
             particle.style.left = `${Math.random() * 100}%`;
@@ -768,134 +741,30 @@ window.addEventListener("touchstart", () => { if (!body.classList.contains("ligh
 
             particlesContainer.appendChild(particle);
         }
+    }
 
+    // ================= LAMP INTERACTION =================
+    const pullString = document.getElementById("pullString");
+    const body = document.body;
 
-        // ================= LAMP INTERACTION =================
-
-        const pullString = document.getElementById("pullString");
-        const body = document.body;
-
-        // Manual lamp click
+    // Manual lamp click
+    if (pullString) {
         pullString.addEventListener("click", () => {
             body.classList.toggle("light-on");
         });
+    }
 
-        // Auto light on scroll
-        window.addEventListener("scroll", () => {
+    // Auto light on scroll
+    window.addEventListener("scroll", () => {
+        body.classList.add("light-on");
+    }, { once: true });
+
+    // Auto light on mobile touch
+    window.addEventListener("touchstart", () => {
+        if (!body.classList.contains("light-on")) {
             body.classList.add("light-on");
-        }, { once: true });
-
-        // Auto light on mobile touch
-        window.addEventListener("touchstart", () => {
-            if (!body.classList.contains("light-on")) {
-                body.classList.add("light-on");
-            }
-        }, { once: true });
-
-
-        // ================= REAL SUPABASE REGISTRATION =================
-
-        async function handleRegister(event) {
-
-            event.preventDefault();
-
-            const btn = document.getElementById("registerBtn");
-
-            const institutionType = document.getElementById("instType").value.trim();
-            const schoolName = document.getElementById("schoolName").value.trim();
-            const adminName = document.getElementById("adminName").value.trim();
-            const phone = document.getElementById("phone").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
-
-            // Check empty fields
-            if (
-                !institutionType ||
-                !schoolName ||
-                !adminName ||
-                !phone ||
-                !email ||
-                !password
-            ) {
-                alert("Please complete all registration fields.");
-                return;
-            }
-
-            // Button loading state
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
-
-            try {
-
-                const { data, error } = await supabaseClient.auth.signUp({
-
-                    email: email,
-                    password: password,
-
-                    options: {
-
-                        // Redirect after email verification
-                        emailRedirectTo: window.location.origin +
-                            window.location.pathname.replace(
-                                /register\.html$/,
-                                "login.html"
-                            ),
-
-                        // These details are used by the database trigger
-                        data: {
-                            school_name: schoolName,
-                            admin_name: adminName,
-                            institution_type: institutionType,
-                            phone: phone
-                        }
-                    }
-                });
-
-                if (error) {
-                    throw error;
-                }
-
-                if (!data.user) {
-                    throw new Error("Registration could not be completed. Please try again.");
-                }
-
-                // Success button state
-                btn.innerHTML = '<i class="fas fa-check"></i> Account Created!';
-
-                btn.style.background = "var(--green)";
-                btn.style.borderColor = "var(--green)";
-                btn.style.color = "#fff";
-
-                alert(
-                    "Registration successful!\n\n" +
-                    "Your institution account has been created.\n\n" +
-                    "Please check your email and click the verification link.\n\n" +
-                    "After verifying your email, return to EduPlus and log in."
-                );
-
-                // Redirect to login page
-                setTimeout(() => {
-                    window.location.href = "login.html";
-                }, 1200);
-
-            } catch (error) {
-
-                console.error("Registration error:", error);
-
-                alert(
-                    "Registration failed:\n\n" +
-                    (error.message || "Please try again.")
-                );
-
-                // Restore button
-                btn.disabled = false;
-                btn.innerHTML = "Sign Up";
-
-                btn.style.background = "";
-                btn.style.borderColor = "";
-                btn.style.color = "";
-            }
         }
+    }, { once: true });
 
     </script>
 
