@@ -640,10 +640,9 @@
     <!-- JavaScript Logic -->
     <script>
 
-// === GOOGLE APPS SCRIPT URL ===
+// ================= GOOGLE APPS SCRIPT URL =================
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxWDN6vOeG_8QquuNEUrsuc0Fbh5_Rw5uBp6-8BdzQdnULdSRVsZUINEWMvx9jibuC8Iw/exec";
 
-// === LOGIN LOGIC ===
 async function handleLogin(event) {
     event.preventDefault();
     
@@ -667,10 +666,10 @@ async function handleLogin(event) {
         const result = await response.json();
 
         if (result.result === "success") {
-            // Save user data for dashboard
             localStorage.setItem('eduplus_user', JSON.stringify({
                 email: email,
-                school_name: result.schoolName
+                school_name: result.schoolName,
+                name: result.adminName
             }));
             
             alert("✅ Login Successful!");
@@ -686,6 +685,27 @@ async function handleLogin(event) {
     }
 }
 
+// Particles generation
+const particlesContainer = document.getElementById("particles");
+for (let i = 0; i < 15; i++) {
+    let particle = document.createElement("div");
+    particle.classList.add("particle");
+    let size = Math.random() * 4 + 1;
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.top = `${Math.random() * 100}%`;
+    particle.style.animationDelay = `${Math.random() * 5}s`;
+    particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+    particlesContainer.appendChild(particle);
+}
+
+// Lamp interaction
+const pullString = document.getElementById("pullString");
+const body = document.body;
+pullString.addEventListener("click", () => { body.classList.toggle("light-on"); });
+window.addEventListener("scroll", () => { body.classList.add("light-on"); }, { once: true });
+window.addEventListener("touchstart", () => { if (!body.classList.contains("light-on")) body.classList.add("light-on"); }, { once: true });
 
         // ================= GENERATE PARTICLES =================
 
