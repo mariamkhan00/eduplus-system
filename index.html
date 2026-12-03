@@ -224,6 +224,45 @@ footer#contact{padding:65px 0 30px}
 .hero-photo,.hero-content .col-lg-7>*{animation:none}
 .edp-reveal{opacity:1;transform:none;transition:none}
 }
+
+/* ===== EDUPLUS RETELL VOICE ASSISTANT ===== */
+#eduplusVoiceLauncher{
+  position:fixed;right:22px;bottom:22px;z-index:1100;
+  display:flex;align-items:center;gap:10px;
+  border:0;border-radius:999px;padding:14px 20px;
+  background:#102b4e;color:#fff;font:800 14px "DM Sans",sans-serif;
+  box-shadow:0 8px 28px rgba(11,32,59,.28);cursor:pointer;
+  transition:transform .2s,background .2s;
+}
+#eduplusVoiceLauncher:hover{background:#1d568b;transform:translateY(-2px)}
+#eduplusVoiceLauncher i{color:#f2b632;font-size:17px}
+#eduplusVoicePanel{
+  position:fixed;right:22px;bottom:86px;z-index:1100;
+  width:min(340px,calc(100vw - 32px));padding:18px;
+  border:1px solid #e6ebf1;border-radius:18px;background:#fff;
+  box-shadow:0 12px 40px rgba(11,32,59,.2);display:none;
+}
+#eduplusVoicePanel.open{display:block}
+#eduplusVoicePanel h3{font:800 17px "DM Sans",sans-serif;color:#102b4e;margin:0 0 7px}
+#eduplusVoicePanel p{font:13px/1.6 "DM Sans",sans-serif;color:#687789;margin:0 0 13px}
+#eduplusVoiceStatus{font:700 12px "DM Sans",sans-serif;color:#176b4a;min-height:18px;margin-bottom:12px}
+#eduplusVoiceActions{display:flex;gap:8px}
+#eduplusVoiceActions button{
+  flex:1;border:0;border-radius:24px;padding:10px 12px;
+  font:800 12px "DM Sans",sans-serif;cursor:pointer
+}
+#eduplusVoiceStart{background:#f2b632;color:#0b203b}
+#eduplusVoiceEnd{background:#edf2f7;color:#102b4e}
+#eduplusVoiceStart:disabled,#eduplusVoiceEnd:disabled{opacity:.5;cursor:not-allowed}
+#eduplusVoiceClose{
+  position:absolute;right:12px;top:10px;border:0;background:transparent;
+  color:#687789;font-size:20px;cursor:pointer
+}
+@media(max-width:480px){
+  #eduplusVoiceLauncher{right:14px;bottom:14px;padding:13px 16px;font-size:13px}
+  #eduplusVoicePanel{right:14px;bottom:78px}
+}
+
 </style>
 </head>
 
@@ -569,6 +608,22 @@ footer#contact{padding:65px 0 30px}
 </div>
 </footer>
 
+
+<!-- EDUPLUS RETELL VOICE ASSISTANT -->
+<button id="eduplusVoiceLauncher" type="button" aria-controls="eduplusVoicePanel" aria-expanded="false">
+  <i class="fa-solid fa-microphone"></i> Talk to EduPlus AI
+</button>
+<section id="eduplusVoicePanel" role="dialog" aria-label="EduPlus AI voice assistant" aria-modal="false">
+  <button id="eduplusVoiceClose" type="button" aria-label="Close voice assistant">&times;</button>
+  <h3>EduPlus AI Assistant</h3>
+  <p>Speak naturally in English, Urdu, or another language. Allow microphone access when your browser asks.</p>
+  <div id="eduplusVoiceStatus" aria-live="polite">Ready to connect.</div>
+  <div id="eduplusVoiceActions">
+    <button id="eduplusVoiceStart" type="button">Start talking</button>
+    <button id="eduplusVoiceEnd" type="button" disabled>End call</button>
+  </div>
+</section>
+
 <!-- BOOTSTRAP JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -630,6 +685,120 @@ if (eduPlusFooter && "IntersectionObserver" in window) {
       el.classList.add("edp-reveal");
       observer.observe(el);
     });
+  });
+})();
+</script>
+
+
+<!-- RETELL WEB CALL SDK: browser-safe public key, restricted to the allowed domain in Retell -->
+<script type="module">
+import { RetellClient } from "https://esm.sh/retell-client-js-sdk@3.0.4";
+
+(() => {
+  const RETELL_PUBLIC_KEY = "public_key_3bcdb389e357a74fa1c6c";
+  const RETELL_AGENT_ID = "agent_e72ded55d02079a9a6090d2cba";
+
+  const launcher = document.getElementById("eduplusVoiceLauncher");
+  const panel = document.getElementById("eduplusVoicePanel");
+  const closeButton = document.getElementById("eduplusVoiceClose");
+  const startButton = document.getElementById("eduplusVoiceStart");
+  const endButton = document.getElementById("eduplusVoiceEnd");
+  const status = document.getElementById("eduplusVoiceStatus");
+
+  if (!launcher || !panel || !startButton || !endButton || !status) return;
+
+  let retellClient;
+  let activeCall = null;
+  let callStarting = false;
+
+  function setStatus(message) {
+    status.textContent = message;
+  }
+
+  function setCallUi(isActive) {
+    startButton.disabled = isActive || callStarting;
+    endButton.disabled = !isActive;
+    startButton.textContent = isActive ? "Connected" : "Start talking";
+  }
+
+  launcher.addEventListener("click", () => {
+    panel.classList.toggle("open");
+    launcher.setAttribute("aria-expanded", panel.classList.contains("open") ? "true" : "false");
+  });
+
+  closeButton.addEventListener("click", () => {
+    panel.classList.remove("open");
+    launcher.setAttribute("aria-expanded", "false");
+  });
+
+  startButton.addEventListener("click", async () => {
+    if (activeCall || callStarting) return;
+
+    callStarting = true;
+    startButton.disabled = true;
+    setStatus("Connecting… please allow microphone access.");
+
+    try {
+      retellClient = retellClient || new RetellClient({ key: RETELL_PUBLIC_KEY });
+      const call = retellClient.createWebCall({
+        agent_id: RETELL_AGENT_ID,
+        hooks: {
+          onStatus: (callStatus) => {
+            if (callStatus === "live") {
+              setStatus("You are connected. Start speaking!");
+              callStarting = false;
+              setCallUi(true);
+            } else if (callStatus === "connecting") {
+              setStatus("Connecting to EduPlus AI…");
+            } else if (callStatus === "ended") {
+              activeCall = null;
+              callStarting = false;
+              setStatus("Call ended. You can start another call.");
+              setCallUi(false);
+            }
+          },
+          onEnd: () => {
+            activeCall = null;
+            callStarting = false;
+            setStatus("Call ended. You can start another call.");
+            setCallUi(false);
+          },
+          onError: (error) => {
+            console.error("EduPlus Retell error:", error);
+            setStatus(error?.message || "Connection error. Please try again.");
+            callStarting = false;
+            if (!activeCall) setCallUi(false);
+          }
+        }
+      });
+
+      activeCall = call;
+      await call.ready;
+      callStarting = false;
+      setCallUi(true);
+      setStatus("You are connected. Start speaking!");
+    } catch (error) {
+      console.error("EduPlus voice call could not start:", error);
+      activeCall = null;
+      callStarting = false;
+      setCallUi(false);
+      setStatus(error?.message || "Could not connect. Check your microphone and try again.");
+    }
+  });
+
+  endButton.addEventListener("click", async () => {
+    const call = activeCall;
+    activeCall = null;
+    callStarting = false;
+    setCallUi(false);
+    setStatus("Ending call…");
+    try {
+      if (call) await call.end();
+      setStatus("Call ended. You can start another call.");
+    } catch (error) {
+      console.error("EduPlus voice call end error:", error);
+      setStatus("Call ended.");
+    }
   });
 })();
 </script>
