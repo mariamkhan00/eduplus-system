@@ -704,17 +704,15 @@
             const result = await response.json();
 
             if (result.result === "success") {
-                alert("✅ Account Created!\n\nYour Verification Code has been sent to your Email and WhatsApp.\n\nPlease check your inbox or WhatsApp messages.");
-                
-                // Email aur phone save karein taake verify page par kaam aaye
-                localStorage.setItem('pending_email', email);
-                localStorage.setItem('pending_phone', phone);
-                
-                // Verify page par bhej dein
-                window.location.href = "verify.html"; 
-            } else {
-                alert("❌ Registration failed. Please try again.");
-            }
+    localStorage.setItem('pending_email', email.trim().toLowerCase());
+    localStorage.setItem('pending_phone', phone);
+
+    alert("✅ " + (result.message || "Account created successfully! Please check your email."));
+    window.location.href = "verify.html";
+
+} else {
+    alert("❌ " + (result.message || "Registration failed. Please try again."));
+}
         } catch (error) {
             alert("Network Error: " + error.message);
         } finally {
