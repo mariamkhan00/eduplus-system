@@ -606,7 +606,96 @@
                 <h2>Welcome Back</h2>
                 <p>Sign in to access your EduPlus account</p>
 
-                <form id="loginForm" onsubmit="handleLogin(event)">
+                
+async function handleLogin(event) {
+  event.preventDefault();
+
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const button = document.getElementById("loginBtn");
+
+  const email = emailInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    alert("Please enter your email address and password.");
+    return;
+  }
+
+  button.disabled = true;
+  button.innerHTML =
+    '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+
+  try {
+    const response = await fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "login",
+        email: email,
+        password: password
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Server error. Please try again.");
+    }
+
+    const result = await response.json();
+
+    if (result.result === "success") {
+
+      // Token is required for private dashboard data.
+      if (!result.token) {
+        throw new Error(
+          "Login succeeded, but no session token was received. Please contact the administrator."
+        );
+      }
+
+      const account = {
+        email: email,
+        school_name: result.schoolName || result.school_name || "",
+        name: result.adminName || result.admin_name || "Admin"
+      };
+
+      localStorage.setItem(
+        "eduplus_user",
+        JSON.stringify(account)
+      );
+
+      localStorage.setItem("eduplus_token", result.token);
+
+      button.innerHTML =
+        '<i class="fas fa-check"></i> Signed in';
+
+      alert(
+        `Welcome${account.school_name ? " to " + account.school_name : ""}! Login successful.`
+      );
+
+      window.location.href = "dashboard.html";
+      return;
+    }
+
+    throw new Error(
+      result.message ||
+      "Invalid email or password, or your account has not been verified."
+    );
+
+  } catch (error) {
+    console.error("EduPlus login error:", error);
+
+    alert(
+      "Login could not be completed. " +
+      (error.message || "Please try again.")
+    );
+
+    button.disabled = false;
+    button.innerHTML = "Sign In";
+  }
+}
+
 
                     <div class="input-group">
                         <input type="email" id="email" placeholder="Email Address" required>
