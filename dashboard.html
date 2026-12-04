@@ -1,125 +1,713 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b4e"><title>Dashboard | EduPlus</title>
-<link rel="icon" href="https://raw.githubusercontent.com/mariamkhan00/eduplus-system/main/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPlus | Dashboard</title>
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
 <style>
-:root{--navy:#102b4e;--deep:#0b203b;--blue:#1d568b;--gold:#f2b632;--gold-dark:#d99a12;--ink:#1d2b3c;--soft:#f4f7fb;--line:#e6ebf1;--green:#176b4a;--sidebar:264px}
-*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{text-decoration:none}h1,h2{font-family:"Playfair Display",serif}
-.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:#fff;border-right:1px solid var(--line);z-index:10;display:flex;flex-direction:column;transition:.3s;box-shadow:8px 0 30px #102b4e09}
-.brand{display:flex;align-items:center;gap:12px;padding:24px 22px 21px;border-bottom:1px solid var(--line);color:var(--navy)}.brand-icon{width:43px;height:43px;border-radius:13px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:22px}.brand-name{font-size:23px;font-weight:800}.brand-sub{display:block;color:#78879a;font-size:8px;letter-spacing:1.55px;font-weight:800;margin-top:4px}
-.menu-label{padding:24px 24px 9px;color:#9aa6b4;font-size:10px;font-weight:800;letter-spacing:1.8px}.side-menu{list-style:none;margin:0;padding:0 13px;overflow:auto;flex:1}.side-menu li{margin:4px 0}.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:11px;color:#526176;font-size:13px;font-weight:700}.side-menu a i{width:19px;text-align:center;color:#8391a2}.side-menu a:hover{background:#f7f4eb;color:var(--navy)}.side-menu a.active{background:var(--navy);color:#fff}.side-menu a.active i{color:var(--gold)}.side-bottom{padding:15px 17px 20px;border-top:1px solid var(--line)}.help-card{padding:15px;border-radius:14px;background:linear-gradient(135deg,#102b4e,#1d568b);color:#fff}.help-card i{color:var(--gold)}.help-card strong{display:block;font-size:12px;margin:9px 0 4px}.help-card p{font-size:10px;color:#d5e1ed;margin:0 0 10px}.help-card a{color:var(--gold);font-size:11px;font-weight:800}
-.main{margin-left:var(--sidebar);min-height:100vh;padding:25px 30px;max-width:calc(100% - var(--sidebar))}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.top-left,.top-right{display:flex;align-items:center;gap:13px}.mobile-toggle{display:none;border:1px solid var(--line);background:#fff;color:var(--navy);width:42px;height:42px;border-radius:12px}.breadcrumb-line{font-size:11px;color:#8996a5;margin-bottom:4px}.breadcrumb-line span{color:var(--gold-dark);font-weight:800}.school-name{font-family:"DM Sans",sans-serif;color:var(--navy);font-size:16px;font-weight:800;margin:0}.date-chip,.profile,.round-btn{background:#fff;border:1px solid var(--line)}.date-chip{border-radius:30px;padding:10px 14px;color:#627187;font-size:11px;font-weight:700}.date-chip i{color:var(--gold-dark);margin-right:7px}.round-btn{width:41px;height:41px;border-radius:50%;color:var(--navy)}.profile{display:flex;align-items:center;gap:10px;padding:4px 9px 4px 4px;border-radius:30px}.avatar{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800}.profile-name{font-size:11px;font-weight:800;color:var(--navy)}.profile-role{font-size:9px;color:#8a97a7}
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:28px 30px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px #102b4e22;margin-bottom:21px}.hero:before{content:"";position:absolute;width:310px;height:310px;right:-75px;top:-175px;border:1px solid #ffffff1a;border-radius:50%}.hero-content{position:relative;z-index:1;max-width:700px}.kicker{color:#f7d47e;font-size:10px;letter-spacing:2.2px;font-weight:800;margin-bottom:9px}.hero-title{font-size:clamp(27px,3vw,37px);font-weight:700;line-height:1.15;margin:0 0 9px}.hero-title span{color:var(--gold)}.hero-copy{font-size:12px;line-height:1.75;color:#d8e4ef;max-width:590px;margin:0}.hero-art{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:130px;height:130px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff20;display:grid;place-items:center;color:var(--gold);font-size:55px}
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-heading h2{font-family:"DM Sans",sans-serif;color:var(--navy);font-size:16px;font-weight:800;margin:0}.section-heading p{font-size:10px;color:#8a97a7;margin:4px 0 0}.eyebrow{font-size:9px;color:#9a6a06;background:#fff4d9;padding:7px 10px;border-radius:20px;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #102b4e08}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-label{font-size:10px;color:#7e8b9b;font-weight:700}.stat-icon,.head-icon{width:37px;height:37px;border-radius:11px;background:#eaf2fa;color:var(--blue);display:grid;place-items:center}.stat-value{font-size:27px;font-weight:800;color:var(--navy);margin:12px 0 3px;line-height:1}.stat-foot{font-size:9px;color:#91a0af}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:16px;align-items:start}.panel{padding:19px;min-width:0}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}.panel-head h3{font-family:"DM Sans",sans-serif;font-size:13px;font-weight:800;color:var(--navy);margin:0}.panel-head p{font-size:10px;color:#8996a5;margin:5px 0 0}
-.upload-box{border:1px dashed #d7e0e9;border-radius:13px;padding:14px;margin-top:12px;background:#fbfcfe}.upload-box strong{font-size:10px;color:var(--navy);display:block}.upload-box p{font-size:9px;color:#8996a5;margin:5px 0 10px;line-height:1.5}.upload-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.file-input{max-width:100%;font-size:10px;color:#687789}.small-btn{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:9px 12px;font-size:9px;font-weight:800}.outline-btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--navy);padding:8px 11px;font-size:9px;font-weight:800}.data-status{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:11px;background:#f1f8f4;color:#176b4a;font-size:9px;font-weight:700;margin-top:12px}.data-status.empty,.notice{background:#fff8e8;color:#795b19;border:1px solid #f5e4b7}.notice{display:flex;gap:9px;padding:12px;border-radius:11px;font-size:9px;line-height:1.55;margin-top:13px}
-.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.action-link{display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--navy)}.action-link:hover{border-color:#e9c66d;background:#fffaf0;color:var(--navy)}.action-icon{width:34px;height:34px;border-radius:10px;background:#fff4d9;color:#a97708;display:grid;place-items:center;flex:0 0 34px}.action-link strong{display:block;font-size:10px}.action-link small{display:block;color:#8996a5;font-size:9px;margin-top:3px}.chart-wrap{display:flex;flex-direction:column;gap:13px}.bar-row{display:grid;grid-template-columns:100px 1fr 30px;align-items:center;gap:9px}.bar-label{font-size:9px;color:#637286;font-weight:700}.bar-track{height:9px;background:#eef2f6;border-radius:20px;overflow:hidden}.bar-fill{height:100%;width:0;background:linear-gradient(90deg,#1d568b,#f2b632);border-radius:20px;transition:width .4s}.bar-count{text-align:right;font-size:9px;color:var(--navy);font-weight:800}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px}th{font-size:9px;color:#8b98a7;text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-weight:800;white-space:nowrap}td{font-size:10px;color:#526176;padding:11px 9px;border-bottom:1px solid #f0f2f5;white-space:nowrap}tr:last-child td{border:0}.teacher-cell{font-weight:800;color:var(--navy)}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:8px;font-weight:800;background:#eaf6ef;color:#237b52}.pill.no{background:#f1f3f6;color:#718094}.empty-table{text-align:center;padding:25px 12px;color:#95a1af;font-size:10px}.footer{text-align:center;color:#9aa5b2;font-size:9px;padding:25px 0 4px}.overlay{display:none;position:fixed;inset:0;background:#08182b73;z-index:9}.overlay.show{display:block}
-body.dark{background:#0b203b;color:#eaf0f6}body.dark .sidebar,body.dark .panel,body.dark .stat,body.dark .profile,body.dark .date-chip,body.dark .round-btn,body.dark .mobile-toggle{background:#102b4e;border-color:#29415c;color:#eaf0f6}body.dark .brand,body.dark .school-name,body.dark .section-heading h2,body.dark .panel-head h3,body.dark .stat-value,body.dark .teacher-cell,body.dark .bar-count{color:#f2f6fb}body.dark .side-menu a{color:#c1cedb}body.dark .side-menu a.active{background:#1d568b;color:#fff}body.dark .action-link{color:#eaf0f6;border-color:#29415c}body.dark .upload-box{background:#0b203b;border-color:#29415c}body.dark .upload-box strong{color:#f2f6fb}body.dark td{color:#c1cedb;border-color:#29415c}body.dark th{border-color:#29415c}body.dark .outline-btn{background:#102b4e;color:#eaf0f6;border-color:#29415c}body.dark .bar-track{background:#29415c}body.dark .data-status.empty,body.dark .notice{background:#3c321b;border-color:#685321;color:#f3d98d}
-@media(max-width:1100px){.main{padding:22px}.content-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin:0;max-width:100%;padding:18px}.mobile-toggle{display:grid;place-items:center}.hero-art{right:5%;width:105px;height:105px}}@media(max-width:600px){.main{padding:13px}.topbar{align-items:flex-start}.date-chip{display:none}.profile-name,.profile-role{display:none}.hero{padding:23px 20px}.hero-title{font-size:28px;max-width:260px}.hero-copy{max-width:270px}.hero-art{width:70px;height:70px;font-size:30px;right:13px;top:24px;transform:none;opacity:.4}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.panel{padding:15px}.quick-actions{grid-template-columns:1fr}.bar-row{grid-template-columns:85px 1fr 25px}}
+:root {
+ --navy:#102b4e;
+ --deep:#0b203b;
+ --blue:#1d568b;
+ --gold:#f2b632;
+ --bg:#f4f7fb;
+ --white:#fff;
+ --text:#24364b;
+ --muted:#8290a2;
+ --border:#e8edf3;
+ --green:#20a779;
+ --red:#dc5965;
+ --shadow:0 5px 22px rgba(16,43,78,.07);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+}
+button{font-family:inherit}
+.sidebar{
+ width:264px;
+ position:fixed;
+ inset:0 auto 0 0;
+ background:var(--deep);
+ color:#fff;
+ padding:25px 18px;
+ z-index:1000;
+ display:flex;
+ flex-direction:column;
+ transition:.3s;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:5px 10px 30px;
+}
+.brand-icon{
+ width:43px;height:43px;
+ border-radius:13px;
+ display:grid;place-items:center;
+ background:var(--gold);
+ color:var(--deep);
+ font-size:20px;
+}
+.brand h2{
+ font-family:'Playfair Display',serif;
+ font-size:23px;margin:0;
+}
+.brand small{color:#b7c4d5;font-size:10px;letter-spacing:2px}
+.nav-label{
+ color:#8297b0;
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.5px;
+ padding:14px 12px 9px;
+}
+.nav-link{
+ display:flex;align-items:center;gap:13px;
+ padding:12px 14px;
+ color:#c3d0df;
+ text-decoration:none;
+ border-radius:9px;
+ font-size:13px;
+ font-weight:600;
+ margin:3px 0;
+ transition:.2s;
+}
+.nav-link i{width:19px;text-align:center}
+.nav-link:hover,.nav-link.active{
+ background:rgba(255,255,255,.10);
+ color:#fff;
+}
+.nav-link.active{border-left:3px solid var(--gold)}
+.sidebar-bottom{margin-top:auto}
+.admin-mini{
+ display:flex;align-items:center;gap:10px;
+ padding:15px 9px 4px;
+ border-top:1px solid rgba(255,255,255,.13);
+}
+.avatar{
+ width:37px;height:37px;border-radius:50%;
+ display:grid;place-items:center;
+ background:var(--gold);color:var(--deep);
+ font-weight:800;
+}
+.admin-mini strong{display:block;font-size:12px}
+.admin-mini small{font-size:10px;color:#aebdd0}
+.main{
+ margin-left:264px;
+ min-height:100vh;
+ padding:28px 32px 45px;
+}
+.topbar{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:28px;
+}
+.welcome h1{
+ font-family:'Playfair Display',serif;
+ font-size:29px;color:var(--navy);margin:0 0 5px;
+}
+.welcome p{font-size:12px;color:var(--muted);margin:0}
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{
+ border:1px solid var(--border);
+ background:#fff;color:var(--navy);
+ width:40px;height:40px;border-radius:10px;
+}
+.date-pill{
+ background:#fff;border:1px solid var(--border);
+ border-radius:10px;padding:10px 14px;
+ color:var(--muted);font-size:12px;
+}
+.mobile-toggle{display:none}
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:17px;margin-bottom:23px;
+}
+.stat-card{
+ background:#fff;border:1px solid var(--border);
+ border-radius:14px;padding:20px;
+ box-shadow:var(--shadow);
+}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-icon{
+ width:43px;height:43px;border-radius:12px;
+ display:grid;place-items:center;font-size:17px;
+}
+.stat-icon.blue{background:#e8f1fc;color:var(--blue)}
+.stat-icon.gold{background:#fff5dc;color:#c38b12}
+.stat-icon.green{background:#e4f7ef;color:var(--green)}
+.stat-icon.purple{background:#f0eafa;color:#8963c6}
+.stat-value{
+ font-size:29px;font-weight:800;color:var(--navy);
+ margin:17px 0 3px;
+}
+.stat-label{font-size:12px;color:var(--muted);font-weight:600}
+.stat-foot{font-size:10px;color:#9aa7b6;margin-top:7px}
+.content-grid{
+ display:grid;grid-template-columns:1.35fr 1fr;
+ gap:19px;margin-bottom:20px;
+}
+.panel{
+ background:#fff;border:1px solid var(--border);
+ border-radius:14px;padding:21px;
+ box-shadow:var(--shadow);
+ min-width:0;
+}
+.panel-head{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:18px;
+}
+.panel-head h3{
+ font-size:15px;font-weight:800;color:var(--navy);margin:0;
+}
+.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.panel-head h3 i{color:var(--gold);margin-right:7px}
+.status{
+ padding:13px 15px;border-radius:10px;
+ display:flex;align-items:center;gap:10px;
+ font-size:12px;font-weight:600;
+ background:#e9f7f0;color:#16835e;
+}
+.status.empty{background:#fff5df;color:#a87512}
+.status.error{background:#fff0f0;color:#c04450}
+.status i{font-size:16px}
+.notice{
+ background:#f5f8fc;border:1px solid var(--border);
+ padding:13px;border-radius:9px;
+ font-size:11px;color:#6f7e90;line-height:1.7;
+ margin-top:13px;
+}
+.notice i{color:var(--blue);margin-right:7px}
+.quick-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.quick-action{
+ display:flex;align-items:center;gap:11px;
+ padding:14px 12px;border:1px solid var(--border);
+ border-radius:10px;text-decoration:none;color:var(--text);
+ font-size:12px;font-weight:700;transition:.2s;
+}
+.quick-action:hover{
+ border-color:var(--gold);background:#fffbef;color:var(--navy);
+}
+.quick-action i{color:var(--blue);font-size:17px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{
+ text-align:left;padding:12px 13px;
+ font-size:10px;letter-spacing:.5px;
+ color:#8997a8;background:#f7f9fc;
+}
+td{
+ padding:13px;font-size:11px;
+ border-bottom:1px solid var(--border);
+}
+.teacher-name{font-weight:700;color:var(--navy)}
+.pill{
+ display:inline-block;border-radius:20px;
+ padding:5px 9px;font-size:10px;font-weight:700;
+}
+.pill.active{background:#e5f7ef;color:#17845e}
+.pill.yes{background:#e5f7ef;color:#17845e}
+.pill.no{background:#fff0ef;color:#c05b61}
+.chart-bars{display:flex;flex-direction:column;gap:16px}
+.bar-row{display:grid;grid-template-columns:95px 1fr 35px;align-items:center;gap:10px}
+.bar-label{font-size:11px;font-weight:600;color:#66768a}
+.bar-track{height:9px;background:#edf1f6;border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:var(--blue);border-radius:20px;transition:width .5s}
+.bar-value{text-align:right;font-size:11px;font-weight:800;color:var(--navy)}
+.footer-note{
+ text-align:center;color:#9aa7b6;font-size:10px;padding-top:25px;
+}
+.loading-spinner{
+ width:15px;height:15px;border:2px solid currentColor;
+ border-right-color:transparent;border-radius:50%;
+ display:inline-block;animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.dark{
+ --bg:#101c2b;--white:#17283b;--text:#e2eaf3;
+ --border:#2a3b50;--muted:#a0afc1;
+}
+body.dark .main,body.dark{background:var(--bg);color:var(--text)}
+body.dark .panel,body.dark .stat-card,body.dark .date-pill,
+body.dark .icon-btn{background:#17283b;border-color:#2a3b50;color:var(--text)}
+body.dark .welcome h1,body.dark .stat-value,
+body.dark .panel-head h3,body.dark .teacher-name{color:#e8eff8}
+body.dark th{background:#20344a;color:#c4d1df}
+body.dark td{border-color:#2a3b50}
+body.dark .notice{background:#20344a;border-color:#2a3b50;color:#c4d1df}
+body.dark .quick-action{color:#e2eaf3;border-color:#2a3b50}
+body.dark .quick-action:hover{background:#263d55}
+@media(max-width:1100px){
+ .stats-grid{grid-template-columns:repeat(2,1fr)}
+ .content-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.show{transform:translateX(0)}
+ .main{margin-left:0;padding:20px 15px}
+ .mobile-toggle{display:inline-grid;place-items:center}
+ .welcome h1{font-size:23px}
+ .topbar{align-items:flex-start}
+ .date-pill{display:none}
+}
+@media(max-width:460px){
+ .stats-grid{gap:10px}
+ .stat-card{padding:14px}
+ .stat-value{font-size:24px}
+ .quick-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
 <aside class="sidebar" id="sidebar">
-<a class="brand" href="index.html"><span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span><span><span class="brand-name">EduPlus</span><span class="brand-sub">SMART SCHOOL MANAGEMENT</span></span></a>
-<div class="menu-label">MAIN MENU</div><ul class="side-menu">
-<li><a class="active" href="dashboard.html"><i class="fa-solid fa-grid-2"></i> Dashboard</a></li>
-<li><a href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li>
-<li><a href="teachers.html"><i class="fa-solid fa-users"></i> All Teachers</a></li>
-<li><a href="timetable.html"><i class="fa-regular fa-calendar-days"></i> Timetable</a></li>
-<li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports &amp; Analytics</a></li>
-<li><a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings</a></li>
-<div class="menu-label">ACCOUNT</div><li><a href="index.html"><i class="fa-solid fa-globe"></i> Visit Website</a></li>
-<li><a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li></ul>
-<div class="side-bottom"><div class="help-card"><i class="fa-regular fa-envelope"></i><strong>Need assistance?</strong><p>Need help managing your school dashboard?</p><a href="index.html#contact">Contact Us <i class="fa-solid fa-arrow-right"></i></a></div></div>
+ <div class="brand">
+  <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+  <div>
+   <h2>EduPlus</h2>
+   <small>SMART SCHOOL SYSTEM</small>
+  </div>
+ </div>
+
+ <div class="nav-label">MAIN MENU</div>
+ <a class="nav-link active" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+ <a class="nav-link" href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
+ <a class="nav-link" href="timetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
+ <a class="nav-link" href="find-substitute.html"><i class="fa-solid fa-user-check"></i> Find Substitute</a>
+
+ <div class="nav-label">MANAGEMENT</div>
+ <a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a>
+ <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+
+ <div class="sidebar-bottom">
+  <a class="nav-link" href="#" onclick="toggleTheme();return false;">
+   <i class="fa-solid fa-moon"></i> Toggle Dark Mode
+  </a>
+  <a class="nav-link" href="#" onclick="confirmLogout();return false;">
+   <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </a>
+  <div class="admin-mini">
+   <div class="avatar" id="adminAvatar">A</div>
+   <div>
+    <strong id="adminName">Administrator</strong>
+    <small id="schoolName">EduPlus School</small>
+   </div>
+  </div>
+ </div>
 </aside>
+
 <main class="main">
-<header class="topbar"><div class="top-left"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="breadcrumb-line">Workspace / <span>Dashboard</span></div><h1 class="school-name" id="schoolName">Your School</h1></div></div>
-<div class="top-right"><div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div><button class="round-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><i class="fa-regular fa-moon" id="theme-icon"></i></button><div class="profile"><div class="avatar" id="userAvatar">A</div><div><div class="profile-name" id="adminName">Administrator</div><div class="profile-role">School Administrator</div></div></div></div></header>
-<section class="hero"><div class="hero-content"><div class="kicker">SCHOOL MANAGEMENT OVERVIEW</div><h2 class="hero-title">Welcome to your <span>EduPlus Dashboard.</span></h2><p class="hero-copy">Your school's teaching team, timetable and substitution activity — organised in one place. Upload your school data to get started and watch your dashboard update automatically.</p></div><div class="hero-art"><i class="fa-solid fa-school"></i></div></section>
-<div class="section-heading"><div><h2>School at a glance</h2><p>Live totals based on the data saved in this browser</p></div><span class="eyebrow">LIVE OVERVIEW</span></div>
-<section class="stats">
-<article class="stat"><div class="stat-top"><span class="stat-label">Total Teachers</span><span class="stat-icon"><i class="fa-solid fa-users"></i></span></div><div class="stat-value" id="totalTeachers">0</div><div class="stat-foot">Teachers added to your school</div></article>
-<article class="stat"><div class="stat-top"><span class="stat-label">Available Substitutes</span><span class="stat-icon"><i class="fa-solid fa-user-check"></i></span></div><div class="stat-value" id="availableTeachers">0</div><div class="stat-foot">Marked available in teacher records</div></article>
-<article class="stat"><div class="stat-top"><span class="stat-label">Active Teachers</span><span class="stat-icon"><i class="fa-solid fa-person-chalkboard"></i></span></div><div class="stat-value" id="activeTeachers">0</div><div class="stat-foot">Currently marked active</div></article>
-<article class="stat"><div class="stat-top"><span class="stat-label">Timetable Entries</span><span class="stat-icon"><i class="fa-solid fa-calendar-days"></i></span></div><div class="stat-value" id="timetableEntries">0</div><div class="stat-foot">Lessons imported into system</div></article>
-</section>
-<div class="section-heading"><div><h2>Manage your school</h2><p>Upload records or open a school management section</p></div></div>
-<section class="content-grid"><div class="panel">
-<div class="panel-head"><div><h3><i class="fa-solid fa-cloud-arrow-up" style="color:var(--gold-dark);margin-right:7px"></i> Upload school data</h3><p>CSV files with the column headings shown below are supported</p></div><span class="head-icon"><i class="fa-solid fa-file-arrow-up"></i></span></div>
-<div class="upload-box"><strong><i class="fa-solid fa-users me-1"></i> Teacher records</strong><p>Required columns: Teacher ID, Teacher Name, Subject, Available as Substitute, Status</p><div class="upload-row"><input class="file-input" type="file" id="teacherFile" accept=".csv,text/csv"><button class="small-btn" onclick="uploadTeachers()">Upload Teachers</button></div></div>
-<div class="upload-box"><strong><i class="fa-solid fa-calendar-days me-1"></i> Timetable records</strong><p>Required columns: Teacher, Class, Day, Period, Subject</p><div class="upload-row"><input class="file-input" type="file" id="timetableFile" accept=".csv,text/csv"><button class="small-btn" onclick="uploadTimetable()">Upload Timetable</button></div></div>
-<div class="upload-row" style="margin-top:13px"><button class="outline-btn" onclick="loadProvidedData()"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Import Provided School Data</button><button class="outline-btn" onclick="resetDashboard()"><i class="fa-solid fa-rotate-left me-1"></i> Reset data</button></div>
-<div class="data-status empty" id="dataStatus"><i class="fa-solid fa-circle-info"></i><span>No school data uploaded yet. Your dashboard is currently showing zero records.</span></div>
-<div class="notice"><i class="fa-solid fa-shield-halved"></i><span><strong>Data note:</strong> These records are saved in this browser only. This page is not yet connected to a central school database, so other devices and users will not automatically see the same uploads.</span></div>
-</div>
-<div class="panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Jump to the tools you use most</p></div><span class="head-icon"><i class="fa-solid fa-bolt"></i></span></div>
-<div class="quick-actions">
-<a class="action-link" href="find-substitute.html"><span class="action-icon"><i class="fa-solid fa-user-clock"></i></span><span><strong>Find Substitute</strong><small>Plan a cover lesson</small></span></a>
-<a class="action-link" href="teachers.html"><span class="action-icon"><i class="fa-solid fa-users"></i></span><span><strong>All Teachers</strong><small>View teacher records</small></span></a>
-<a class="action-link" href="timetable.html"><span class="action-icon"><i class="fa-regular fa-calendar-days"></i></span><span><strong>Timetable</strong><small>Browse lesson schedule</small></span></a>
-<a class="action-link" href="reports.html"><span class="action-icon"><i class="fa-solid fa-chart-pie"></i></span><span><strong>Reports &amp; Analytics</strong><small>Review school activity</small></span></a></div>
-<div class="section-heading" style="margin-top:23px"><div><h2 style="font-size:13px">Teacher availability</h2><p>Based on uploaded teacher records</p></div></div>
-<div class="chart-wrap">
-<div class="bar-row"><span class="bar-label">Available</span><div class="bar-track"><div class="bar-fill" id="availableBar"></div></div><span class="bar-count" id="availableCount">0</span></div>
-<div class="bar-row"><span class="bar-label">Not available</span><div class="bar-track"><div class="bar-fill" id="notAvailableBar"></div></div><span class="bar-count" id="notAvailableCount">0</span></div>
-<div class="bar-row"><span class="bar-label">Inactive</span><div class="bar-track"><div class="bar-fill" id="inactiveBar"></div></div><span class="bar-count" id="inactiveCount">0</span></div></div></div></section>
-<div class="section-heading"><div><h2>Teacher directory preview</h2><p>Your latest imported teacher records</p></div><a class="eyebrow" href="teachers.html">VIEW ALL TEACHERS <i class="fa-solid fa-arrow-right ms-1"></i></a></div>
-<section class="panel"><div class="table-wrap"><table><thead><tr><th>TEACHER ID</th><th>TEACHER NAME</th><th>SUBJECT</th><th>SUBSTITUTE</th><th>STATUS</th></tr></thead><tbody id="teacherPreview"><tr><td colspan="5" class="empty-table">No teacher records yet. Upload a teacher CSV file or import the provided school data.</td></tr></tbody></table></div></section>
-<footer class="footer">© 2026 EduPlus · Smart School Management System · Developed by Mariam Khan</footer>
+ <header class="topbar">
+  <div class="d-flex align-items-start gap-3">
+   <button class="icon-btn mobile-toggle" onclick="toggleSidebar()">
+    <i class="fa-solid fa-bars"></i>
+   </button>
+   <div class="welcome">
+    <h1>Dashboard</h1>
+    <p>Welcome back! Here's your school's overview.</p>
+   </div>
+  </div>
+  <div class="top-actions">
+   <div class="date-pill"><i class="fa-regular fa-calendar me-2"></i><span id="todayDate"></span></div>
+   <button class="icon-btn" onclick="loadSchoolData()" title="Refresh data">
+    <i class="fa-solid fa-rotate" id="refreshIcon"></i>
+   </button>
+  </div>
+ </header>
+
+ <section class="stats-grid">
+  <div class="stat-card">
+   <div class="stat-top">
+    <div class="stat-label">Total Teachers</div>
+    <div class="stat-icon blue"><i class="fa-solid fa-chalkboard-user"></i></div>
+   </div>
+   <div class="stat-value" id="totalTeachers">--</div>
+   <div class="stat-foot">Teachers in school database</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <div class="stat-label">Available Substitutes</div>
+    <div class="stat-icon gold"><i class="fa-solid fa-user-check"></i></div>
+   </div>
+   <div class="stat-value" id="availableTeachers">--</div>
+   <div class="stat-foot">Teachers available for substitution</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <div class="stat-label">Active Teachers</div>
+    <div class="stat-icon green"><i class="fa-solid fa-user-group"></i></div>
+   </div>
+   <div class="stat-value" id="activeTeachers">--</div>
+   <div class="stat-foot">Currently active teachers</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-top">
+    <div class="stat-label">Timetable Slots</div>
+    <div class="stat-icon purple"><i class="fa-solid fa-calendar-check"></i></div>
+   </div>
+   <div class="stat-value" id="timetableEntries">--</div>
+   <div class="stat-foot" id="timetableFoot">Loading timetable records...</div>
+  </div>
+ </section>
+
+ <section class="content-grid">
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3><i class="fa-solid fa-database"></i> School Database</h3>
+     <p>Live records loaded from your Google Sheets.</p>
+    </div>
+    <i class="fa-solid fa-cloud" style="color:var(--blue);font-size:20px"></i>
+   </div>
+
+   <div class="status empty" id="dataStatus">
+    <span class="loading-spinner"></span>
+    <span>Connecting to school database...</span>
+   </div>
+
+   <div class="notice">
+    <i class="fa-solid fa-circle-info"></i>
+    <strong>Connected data:</strong> Teacher and timetable records are read from your school's Google Sheets. Changes in the sheets appear after refreshing this dashboard.
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+     <p>Quick access to school management.</p>
+    </div>
+   </div>
+   <div class="quick-grid">
+    <a href="teachers.html" class="quick-action"><i class="fa-solid fa-users"></i> View Teachers</a>
+    <a href="timetable.html" class="quick-action"><i class="fa-solid fa-calendar-days"></i> View Timetable</a>
+    <a href="find-substitute.html" class="quick-action"><i class="fa-solid fa-user-check"></i> Find Substitute</a>
+    <a href="reports.html" class="quick-action"><i class="fa-solid fa-chart-column"></i> View Reports</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="content-grid">
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3><i class="fa-solid fa-users"></i> Teachers Overview</h3>
+     <p>Latest teacher records from your database.</p>
+    </div>
+    <a href="teachers.html" style="font-size:11px;color:var(--blue);text-decoration:none;font-weight:700">View All</a>
+   </div>
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>TEACHER</th>
+       <th>SUBJECT</th>
+       <th>SUBSTITUTE</th>
+       <th>STATUS</th>
+      </tr>
+     </thead>
+     <tbody id="teacherPreview">
+      <tr><td colspan="4" class="text-center">Loading teachers...</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3><i class="fa-solid fa-chart-simple"></i> School Statistics</h3>
+     <p>Overview of available school records.</p>
+    </div>
+   </div>
+   <div class="chart-bars">
+    <div class="bar-row">
+     <div class="bar-label">Teachers</div>
+     <div class="bar-track"><div class="bar-fill" id="teacherBar"></div></div>
+     <div class="bar-value" id="teacherBarValue">0</div>
+    </div>
+    <div class="bar-row">
+     <div class="bar-label">Substitutes</div>
+     <div class="bar-track"><div class="bar-fill" id="substituteBar"></div></div>
+     <div class="bar-value" id="substituteBarValue">0</div>
+    </div>
+    <div class="bar-row">
+     <div class="bar-label">Lessons</div>
+     <div class="bar-track"><div class="bar-fill" id="lessonBar"></div></div>
+     <div class="bar-value" id="lessonBarValue">0</div>
+    </div>
+    <div class="bar-row">
+     <div class="bar-label">Free Periods</div>
+     <div class="bar-track"><div class="bar-fill" id="freeBar"></div></div>
+     <div class="bar-value" id="freeBarValue">0</div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <div class="footer-note">© 2026 EduPlus Smart School Management System</div>
 </main>
+
 <script>
-const KEYS={teachers:'eduplus_teachers',timetable:'eduplus_timetable',theme:'eduplus_theme'};
-const suppliedTeachers=[
-{id:'T001',name:'Sir Shafique',subject:'English,Chemistry',available:true,status:'Active'},
-{id:'T002',name:'Sir Akram',subject:'Urdu,Islamiat',available:false,status:'Active'},
-{id:'T003',name:'Sir Raheel',subject:'Math,G. Science',available:true,status:'Active'},
-{id:'T004',name:'Sir Yaseen',subject:'Islamiat,Sindhi',available:false,status:'Active'},
-{id:'T005',name:'Sir Khurram',subject:'S. Studies',available:false,status:'Active'},
-{id:'T006',name:'Sir Rashid',subject:'S. Studies',available:false,status:'Active'},
-{id:'T007',name:'Sir Mustafa',subject:'Physics,G. Science',available:false,status:'Active'},
-{id:'T008',name:'Sir Junaid',subject:'English,Physics',available:true,status:'Active'},
-{id:'T009',name:"Ma'am Numaira",subject:'S. Studies,Islamiat',available:false,status:'Active'},
-{id:'T010',name:'Sir Asif',subject:'Urdu,Math',available:true,status:'Active'},
-{id:'T011',name:'Sir Navaid',subject:'Math,G. Science',available:true,status:'Active'},
-{id:'T012',name:'Sir Khalid',subject:'Islamiat,S. Studies',available:false,status:'Active'},
-{id:'T013',name:'Sir Tarique',subject:'Islamiat',available:false,status:'Active'},
-{id:'T014',name:'Sir Shahzer',subject:'Biology,G. Science',available:false,status:'Active'},
-{id:'T015',name:'Sir Younus',subject:'Math,English',available:true,status:'Active'}];
-const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
-const templates={
-'6th':[['Sir Shafique','English'],['Sir Akram','Urdu'],['Sir Raheel','Math'],['Sir Yaseen','Islamiat'],['Sir Khurram','S. Studies'],['Sir Rashid','-'],['Sir Mustafa','G. Science']],
-'7th A':[['Sir Junaid','English'],["Ma'am Numaira",'S. Studies'],['Sir Junaid','Urdu'],['Sir Rashid','-'],['Sir Asif','Math'],['Sir Navaid','G. Science'],['Sir Khalid','Islamiat']],
-'7th B':[['Sir Navaid','English'],['Sir Khurram','Urdu'],['Sir Khalid','S. Studies'],['Sir Asif','Math'],['Sir Tarique','Islamiat'],['Sir Raheel','G. Science'],['Sir Rashid','-']],
-'8th':[['Sir Raheel','English'],['Sir Rashid','-'],['Sir Shahzer','G. Science'],["Ma'am Numaira",'Islamiat'],['Sir Khalid','Urdu'],['Sir Younus','Math'],['Sir Khurram','S. Studies']],
-'9th':[['Sir Younus','English'],['Sir Shahzer','Biology'],['Sir Shafique','Chemistry'],['Sir Navaid','Math'],['Sir Mustafa','Physics'],['Sir Junaid','Urdu'],['Sir Akram','Islamiat']],
-'10th':[['Sir Asif','English'],['Sir Mustafa','Physics'],['Sir Younus','Math'],['Sir Akram','Pak Studies'],['Sir Shafique','Chemistry'],['Sir Shahzer','Biology'],['Sir Yaseen','Sindhi']]};
-function buildProvidedTimetable(){let out=[];Object.entries(templates).forEach(([cls,periods])=>days.forEach(day=>periods.forEach((p,i)=>{let subject=p[1];if(day==='Friday'&&((cls==='6th'&&i===6)||(cls==='7th A'&&(i===5||i===6))||(cls==='7th B'&&i===5)||(cls==='8th'&&(i===5||i===6))||(cls==='9th'&&(i===5||i===6))||(cls==='10th'&&(i===5||i===6))))subject='-';out.push({teacher:p[0],class:cls,day,period:String(i+1),subject})})));return out}
-function get(key){try{let x=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(x)?x:[]}catch(e){return []}}
-function save(key,data){localStorage.setItem(key,JSON.stringify(data))}
-function csvRows(s){let rows=[],r=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i],n=s[i+1];if(c==='"'&&q&&n==='"'){v+='"';i++}else if(c==='"')q=!q;else if(c===','&&!q){r.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;r.push(v);if(r.some(x=>x.trim()))rows.push(r);r=[];v=''}else v+=c}r.push(v);if(r.some(x=>x.trim()))rows.push(r);if(!rows.length)return [];let h=rows.shift().map(x=>x.trim().toLowerCase().replace(/^\ufeff/,''));return rows.map(row=>Object.fromEntries(h.map((k,i)=>[k,(row[i]||'').trim()])))}
-function pick(o,names){for(let n of names){let k=Object.keys(o).find(x=>x.replace(/[^a-z0-9]/gi,'').toLowerCase()===n.replace(/[^a-z0-9]/gi,'').toLowerCase());if(k)return o[k]}return ''}
-function yes(v){return ['yes','true','1','available','y'].includes(String(v).trim().toLowerCase())}
-function uploadTeachers(){let f=document.getElementById('teacherFile').files[0];if(!f)return alert('Please choose a teacher CSV file first.');let rd=new FileReader();rd.onload=()=>{try{let a=csvRows(rd.result).map(r=>({id:pick(r,['Teacher ID','ID']),name:pick(r,['Teacher Name','Name','Teacher']),subject:pick(r,['Subject','Subjects']),available:yes(pick(r,['Available as Substitute','Available','Substitute'])),status:pick(r,['Status'])||'Active'})).filter(t=>t.name);if(!a.length)throw Error('No valid teachers found. Please check the CSV headings.');save(KEYS.teachers,a);render();alert(a.length+' teachers imported successfully.')}catch(e){alert(e.message)}};rd.readAsText(f)}
-function uploadTimetable(){let f=document.getElementById('timetableFile').files[0];if(!f)return alert('Please choose a timetable CSV file first.');let rd=new FileReader();rd.onload=()=>{try{let a=csvRows(rd.result).map(r=>({teacher:pick(r,['Teacher','Teacher Name']),class:pick(r,['Class','Class Section']),day:pick(r,['Day']),period:pick(r,['Period']),subject:pick(r,['Subject'])})).filter(t=>t.teacher&&t.class);if(!a.length)throw Error('No valid timetable rows found. Please check the CSV headings.');save(KEYS.timetable,a);render();alert(a.length+' timetable entries imported successfully.')}catch(e){alert(e.message)}};rd.readAsText(f)}
-function loadProvidedData(){if(!confirm('Import the 15 teacher records and timetable data you provided? Existing records will be replaced.'))return;save(KEYS.teachers,suppliedTeachers);save(KEYS.timetable,buildProvidedTimetable());render();alert('Imported 15 teachers and '+buildProvidedTimetable().length+' timetable entries.')}
-function resetDashboard(){if(!confirm('Remove the teacher and timetable data saved in this browser?'))return;localStorage.removeItem(KEYS.teachers);localStorage.removeItem(KEYS.timetable);render()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){let ts=get(KEYS.teachers),tt=get(KEYS.timetable),total=ts.length,avail=ts.filter(t=>t.available===true||yes(t.available)).length,active=ts.filter(t=>String(t.status).toLowerCase()==='active').length,inactive=total-active,not=total-avail;
-document.getElementById('totalTeachers').textContent=total;document.getElementById('availableTeachers').textContent=avail;document.getElementById('activeTeachers').textContent=active;document.getElementById('timetableEntries').textContent=tt.length;
-let pct=n=>total?Math.round(n/total*100):0;[['availableBar',avail],['notAvailableBar',not],['inactiveBar',inactive]].forEach(([id,n])=>document.getElementById(id).style.width=pct(n)+'%');
-document.getElementById('availableCount').textContent=avail;document.getElementById('notAvailableCount').textContent=not;document.getElementById('inactiveCount').textContent=inactive;
-let s=document.getElementById('dataStatus');if(total||tt.length){s.classList.remove('empty');s.innerHTML='<i class="fa-solid fa-circle-check"></i><span>Saved in this browser: '+total+' teachers and '+tt.length+' timetable entries.</span>'}else{s.classList.add('empty');s.innerHTML='<i class="fa-solid fa-circle-info"></i><span>No school data uploaded yet. Your dashboard is currently showing zero records.</span>'}
-let body=document.getElementById('teacherPreview');body.innerHTML=ts.length?ts.slice(0,6).map(t=>'<tr><td>'+esc(t.id||'—')+'</td><td class="teacher-cell">'+esc(t.name)+'</td><td>'+esc(t.subject||'—')+'</td><td><span class="pill '+(t.available?'':'no')+'">'+(t.available?'YES':'NO')+'</span></td><td><span class="pill '+(String(t.status).toLowerCase()==='active'?'':'no')+'">'+esc(t.status||'—')+'</span></td></tr>').join(''):'<tr><td colspan="5" class="empty-table">No teacher records yet. Upload a teacher CSV file or import the provided school data.</td></tr>'}
-function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}
-function applyTheme(t){document.body.classList.toggle('dark',t==='dark');let i=document.getElementById('theme-icon');i.classList.toggle('fa-moon',t!=='dark');i.classList.toggle('fa-sun',t==='dark');localStorage.setItem(KEYS.theme,t)}function toggleTheme(){applyTheme(document.body.classList.contains('dark')?'light':'dark')}function confirmLogout(){return confirm('Are you sure you want to log out?')}
-document.addEventListener('DOMContentLoaded',()=>{if(localStorage.getItem(KEYS.theme)==='dark')applyTheme('dark');document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());try{let u=JSON.parse(localStorage.getItem('eduplus_user')||'null');if(u){let n=u.name||'Administrator';document.getElementById('schoolName').textContent=u.school_name||'Your School';document.getElementById('adminName').textContent=n;document.getElementById('userAvatar').textContent=n.trim().charAt(0).toUpperCase()}}catch(e){}render()});
-</script></body></html>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
+
+let schoolTeachers = [];
+let schoolTimetable = [];
+
+function esc(value) {
+ return String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[char]);
+}
+
+function normalizeHeader(value) {
+ return String(value ?? "").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+}
+
+function rowsToObjects(rows) {
+ if (!Array.isArray(rows) || rows.length < 2) return [];
+
+ const headers = rows[0].map(normalizeHeader);
+
+ return rows.slice(1)
+  .filter(row => Array.isArray(row) && row.some(cell => String(cell ?? "").trim() !== ""))
+  .map(row => {
+   const object = {};
+   headers.forEach((header,index) => {
+    object[header] = String(row[index] ?? "").trim();
+   });
+   return object;
+  });
+}
+
+function pick(object, aliases) {
+ for (const alias of aliases) {
+  const key = normalizeHeader(alias);
+  if (object[key] !== undefined) return object[key];
+ }
+ return "";
+}
+
+function isYes(value) {
+ return ["yes","true","1","available","y"].includes(
+  String(value ?? "").trim().toLowerCase()
+ );
+}
+
+function normalizeTeachers(rows) {
+ return rowsToObjects(rows).map(row => ({
+  id:pick(row,["Teacher ID","ID","TeacherID"]),
+  name:pick(row,["Teacher Name","Name","Teacher"]),
+  subject:pick(row,["Subject","Subjects"]),
+  available:isYes(pick(row,["Available as Substitute","Available","Substitute"])),
+  status:pick(row,["Status"]) || "Active"
+ })).filter(teacher => teacher.name);
+}
+
+function normalizeTimetable(rows) {
+ return rowsToObjects(rows).map(row => ({
+  teacher:pick(row,["Teacher","Teacher Name"]),
+  class:pick(row,["Class","Class Name"]),
+  day:pick(row,["Day"]),
+  period:pick(row,["Period"]),
+  subject:pick(row,["Subject"])
+ })).filter(slot => slot.teacher || slot.class);
+}
+
+function setText(id,value) {
+ const element = document.getElementById(id);
+ if (element) element.textContent = value;
+}
+
+function setBar(id,value,total) {
+ const element = document.getElementById(id);
+ if (!element) return;
+ const percentage = total > 0 ? Math.min(100,(value / total) * 100) : 0;
+ element.style.width = percentage + "%";
+}
+
+function showStatus(message,type="success") {
+ const status = document.getElementById("dataStatus");
+ status.className = "status " + (type === "success" ? "" : type);
+ const icon = type === "success"
+  ? "fa-circle-check"
+  : type === "error" ? "fa-circle-exclamation" : "fa-circle-info";
+
+ status.innerHTML = `<i class="fa-solid ${icon}"></i><span>${esc(message)}</span>`;
+}
+
+function renderDashboard(teachers,timetable) {
+ schoolTeachers = teachers;
+ schoolTimetable = timetable;
+
+ const total = teachers.length;
+ const available = teachers.filter(t => t.available).length;
+ const active = teachers.filter(t => t.status.toLowerCase() === "active").length;
+
+ // A dash is a free period, not a lesson.
+ const freePeriods = timetable.filter(t => t.subject.trim() === "-").length;
+ const lessons = timetable.length - freePeriods;
+
+ setText("totalTeachers",total);
+ setText("availableTeachers",available);
+ setText("activeTeachers",active);
+ setText("timetableEntries",timetable.length);
+ setText("timetableFoot",`${lessons} lessons · ${freePeriods} free periods`);
+
+ setText("teacherBarValue",total);
+ setText("substituteBarValue",available);
+ setText("lessonBarValue",lessons);
+ setText("freeBarValue",freePeriods);
+
+ setBar("teacherBar",total,Math.max(total,1));
+ setBar("substituteBar",available,Math.max(total,1));
+ setBar("lessonBar",lessons,Math.max(timetable.length,1));
+ setBar("freeBar",freePeriods,Math.max(timetable.length,1));
+
+ const preview = document.getElementById("teacherPreview");
+
+ if (!teachers.length) {
+  preview.innerHTML = '<tr><td colspan="4" class="text-center">No teacher records found.</td></tr>';
+ } else {
+  preview.innerHTML = teachers.slice(0,6).map(teacher => `
+   <tr>
+    <td><span class="teacher-name">${esc(teacher.name)}</span><br>
+     <small style="color:var(--muted)">${esc(teacher.id)}</small>
+    </td>
+    <td>${esc(teacher.subject)}</td>
+    <td><span class="pill ${teacher.available ? "yes":"no"}">${teacher.available ? "Yes":"No"}</span></td>
+    <td><span class="pill ${teacher.status.toLowerCase()==="active" ? "active":"no"}">${esc(teacher.status)}</span></td>
+   </tr>
+  `).join("");
+ }
+
+ showStatus(
+  `Connected to Google Sheets: ${total} teachers, ${timetable.length} timetable slots (${lessons} lessons, ${freePeriods} free periods).`,
+  "success"
+ );
+}
+
+async function loadSchoolData() {
+ const token = localStorage.getItem("eduplus_token");
+
+ if (!token) {
+  showStatus("Your login session is missing. Please log in again.","error");
+  setTimeout(() => window.location.href = "login.html",1500);
+  return;
+ }
+
+ const refreshIcon = document.getElementById("refreshIcon");
+ refreshIcon.classList.add("fa-spin");
+
+ const status = document.getElementById("dataStatus");
+ status.className = "status empty";
+ status.innerHTML = '<span class="loading-spinner"></span><span>Loading school records from Google Sheets...</span>';
+
+ try {
+  const url = SCRIPT_URL
+   + "?action=getSchoolData&token="
+   + encodeURIComponent(token);
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+   throw new Error("Server returned HTTP " + response.status);
+  }
+
+  const result = await response.json();
+
+  if (result.result !== "success") {
+   if (String(result.message || "").toLowerCase().includes("session")) {
+    localStorage.removeItem("eduplus_token");
+    localStorage.removeItem("eduplus_user");
+    throw new Error("Session expired. Please log in again.");
+   }
+   throw new Error(result.message || "Unable to load school data.");
+  }
+
+  const teachers = normalizeTeachers(result.teachers);
+  const timetable = normalizeTimetable(result.timetable);
+
+  renderDashboard(teachers,timetable);
+
+ } catch(error) {
+  showStatus("Could not load Google Sheets: " + error.message,"error");
+  console.error("EduPlus database error:",error);
+ } finally {
+  refreshIcon.classList.remove("fa-spin");
+ }
+}
+
+function loadAccount() {
+ let account = {};
+
+ try {
+  account = JSON.parse(localStorage.getItem("eduplus_user") || "{}");
+ } catch(error) {
+  account = {};
+ }
+
+ const name = account.name || "Administrator";
+ const school = account.school_name || "EduPlus School";
+
+ setText("adminName",name);
+ setText("schoolName",school);
+ setText("adminAvatar",name.charAt(0).toUpperCase());
+}
+
+function applyTheme() {
+ const theme = localStorage.getItem("eduplus_theme") || "light";
+ document.body.classList.toggle("dark",theme === "dark");
+}
+
+function toggleTheme() {
+ const dark = document.body.classList.toggle("dark");
+ localStorage.setItem("eduplus_theme",dark ? "dark":"light");
+}
+
+function toggleSidebar() {
+ document.getElementById("sidebar").classList.toggle("show");
+}
+
+function confirmLogout() {
+ if (!confirm("Are you sure you want to logout?")) return false;
+
+ localStorage.removeItem("eduplus_token");
+ localStorage.removeItem("eduplus_user");
+ window.location.href = "login.html";
+ return true;
+}
+
+document.addEventListener("DOMContentLoaded",() => {
+ loadAccount();
+ applyTheme();
+
+ setText("todayDate",new Date().toLocaleDateString("en-PK",{
+  weekday:"short",
+  day:"numeric",
+  month:"short",
+  year:"numeric"
+ }));
+
+ loadSchoolData();
+});
+</script>
+
+</body>
+</html>
