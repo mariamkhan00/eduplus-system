@@ -16,7 +16,6 @@
 
     <style>
         :root {
-            /* EduPlus Home Page Colors */
             --navy: #102b4e;
             --deep: #0b203b;
             --blue: #1d568b;
@@ -27,8 +26,6 @@
             --soft: #f4f7fb;
             --line: #e6ebf1;
             --green: #176b4a;
-
-            /* Initial screen remains black */
             --bg-main: #050705;
         }
 
@@ -53,10 +50,10 @@
             position: relative;
             transition: background-color 1s ease;
 
-            /* Original cyber grid */
             background-image:
                 linear-gradient(rgba(242,182,50,.035) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(242,182,50,.035) 1px, transparent 1px);
+
             background-size: 50px 50px;
         }
 
@@ -64,7 +61,7 @@
             background-color: #0b203b;
         }
 
-        /* ================= TOP CORNER LOGO ================= */
+        /* TOP LOGO */
 
         .top-logo {
             position: absolute;
@@ -92,7 +89,7 @@
             color: var(--gold);
         }
 
-        /* ================= PARTICLES ================= */
+        /* PARTICLES */
 
         .particles-container {
             position: absolute;
@@ -124,7 +121,7 @@
             }
         }
 
-        /* ================= MAIN WRAPPER ================= */
+        /* MAIN WRAPPER */
 
         .main-wrapper {
             display: flex;
@@ -135,7 +132,7 @@
             z-index: 10;
         }
 
-        /* ================= LAMP SECTION ================= */
+        /* LAMP */
 
         .lamp-side {
             flex: 1;
@@ -287,7 +284,7 @@
             filter: blur(15px);
         }
 
-        /* Lamp ON effect */
+        /* LAMP ON */
 
         body.light-on .lamp-shade {
             box-shadow:
@@ -310,7 +307,7 @@
             display: none;
         }
 
-        /* ================= LOGIN FORM ================= */
+        /* LOGIN FORM */
 
         .form-side {
             flex: 1;
@@ -422,7 +419,7 @@
             color: var(--gold-dark);
         }
 
-        /* ================= LOGIN BUTTON ================= */
+        /* LOGIN BUTTON */
 
         .btn-login {
             width: 100%;
@@ -474,17 +471,7 @@
             text-decoration: underline;
         }
 
-        .row-inputs {
-            display: flex;
-            gap: 10px;
-        }
-
-        .row-inputs .input-group {
-            flex: 1;
-            min-width: 0;
-        }
-
-        /* ================= MOBILE RESPONSIVE ================= */
+        /* MOBILE */
 
         @media (max-width: 991px) {
             .main-wrapper {
@@ -525,11 +512,6 @@
                 padding: 25px 20px;
             }
 
-            .row-inputs {
-                flex-direction: column;
-                gap: 0;
-            }
-
             .top-logo {
                 top: 20px;
                 left: 20px;
@@ -567,10 +549,10 @@
 
 <body id="bodyElement">
 
-    <!-- Particles Background -->
+    <!-- PARTICLES -->
     <div class="particles-container" id="particles"></div>
 
-    <!-- Corner Logo -->
+    <!-- CORNER LOGO -->
     <a href="index.html" class="top-logo">
         <i class="fas fa-graduation-cap"></i>
         EduPlus
@@ -606,109 +588,32 @@
                 <h2>Welcome Back</h2>
                 <p>Sign in to access your EduPlus account</p>
 
-                
-async function handleLogin(event) {
-  event.preventDefault();
-
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
-  const button = document.getElementById("loginBtn");
-
-  const email = emailInput.value.trim().toLowerCase();
-  const password = passwordInput.value;
-
-  if (!email || !password) {
-    alert("Please enter your email address and password.");
-    return;
-  }
-
-  button.disabled = true;
-  button.innerHTML =
-    '<i class="fas fa-spinner fa-spin"></i> Signing in...';
-
-  try {
-    const response = await fetch(SCRIPT_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8"
-      },
-      body: JSON.stringify({
-        action: "login",
-        email: email,
-        password: password
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error("Server error. Please try again.");
-    }
-
-    const result = await response.json();
-
-    if (result.result === "success") {
-
-      // Token is required for private dashboard data.
-      if (!result.token) {
-        throw new Error(
-          "Login succeeded, but no session token was received. Please contact the administrator."
-        );
-      }
-
-      const account = {
-        email: email,
-        school_name: result.schoolName || result.school_name || "",
-        name: result.adminName || result.admin_name || "Admin"
-      };
-
-      localStorage.setItem(
-        "eduplus_user",
-        JSON.stringify(account)
-      );
-
-      localStorage.setItem("eduplus_token", result.token);
-
-      button.innerHTML =
-        '<i class="fas fa-check"></i> Signed in';
-
-      alert(
-        `Welcome${account.school_name ? " to " + account.school_name : ""}! Login successful.`
-      );
-
-      window.location.href = "dashboard.html";
-      return;
-    }
-
-    throw new Error(
-      result.message ||
-      "Invalid email or password, or your account has not been verified."
-    );
-
-  } catch (error) {
-    console.error("EduPlus login error:", error);
-
-    alert(
-      "Login could not be completed. " +
-      (error.message || "Please try again.")
-    );
-
-    button.disabled = false;
-    button.innerHTML = "Sign In";
-  }
-}
-
+                <form id="loginForm">
 
                     <div class="input-group">
-                        <input type="email" id="email" placeholder="Email Address" required>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email Address"
+                            autocomplete="email"
+                            required
+                        >
                         <i class="fas fa-envelope"></i>
                     </div>
 
                     <div class="input-group">
-                        <input type="password" id="password" placeholder="Password" required>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                            required
+                        >
                         <i class="fas fa-lock"></i>
                     </div>
 
                     <button type="submit" class="btn-login" id="loginBtn">
-                        Sign In
+                        <i class="fas fa-sign-in-alt"></i> Sign In
                     </button>
 
                 </form>
@@ -723,114 +628,341 @@ async function handleLogin(event) {
 
     </div>
 
-    <!-- EduPlus Login Logic: Google Apps Script backend -->
+    <!-- EDUPLUS LOGIN LOGIC -->
     <script>
-      // Keep this URL identical to the active EduPlus Google Apps Script Web App URL.
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
 
-      // Generate background particles once.
-      const particlesContainer = document.getElementById("particles");
-      if (particlesContainer) {
-        for (let i = 0; i < 15; i++) {
-          const particle = document.createElement("div");
-          particle.className = "particle";
-          const size = Math.random() * 4 + 1;
-          particle.style.width = `${size}px`;
-          particle.style.height = `${size}px`;
-          particle.style.left = `${Math.random() * 100}%`;
-          particle.style.top = `${Math.random() * 100}%`;
-          particle.style.animationDelay = `${Math.random() * 5}s`;
-          particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
-          particlesContainer.appendChild(particle);
+        // ======================================
+        // GOOGLE APPS SCRIPT BACKEND URL
+        // ======================================
+
+        const SCRIPT_URL =
+            "https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
+
+
+        // ======================================
+        // BACKGROUND PARTICLES
+        // ======================================
+
+        const particlesContainer =
+            document.getElementById("particles");
+
+        if (particlesContainer) {
+
+            for (let i = 0; i < 15; i++) {
+
+                const particle =
+                    document.createElement("div");
+
+                particle.className = "particle";
+
+                const size = Math.random() * 4 + 1;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                particle.style.left =
+                    `${Math.random() * 100}%`;
+
+                particle.style.top =
+                    `${Math.random() * 100}%`;
+
+                particle.style.animationDelay =
+                    `${Math.random() * 5}s`;
+
+                particle.style.animationDuration =
+                    `${Math.random() * 10 + 5}s`;
+
+                particlesContainer.appendChild(particle);
+            }
         }
-      }
 
-      // Lamp: one click handler only. The string remains clickable.
-      const pullString = document.getElementById("pullString");
-      const pageBody = document.body;
-      if (pullString && pageBody) {
-        pullString.addEventListener("click", () => {
-          pageBody.classList.toggle("light-on");
-        });
-        pullString.setAttribute("role", "button");
-        pullString.setAttribute("tabindex", "0");
-        pullString.setAttribute("aria-label", "Toggle lamp light");
-        pullString.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
+
+        // ======================================
+        // LAMP INTERACTION
+        // ======================================
+
+        const pullString =
+            document.getElementById("pullString");
+
+        const pageBody = document.body;
+
+        function toggleLamp() {
             pageBody.classList.toggle("light-on");
-          }
-        });
-      }
-
-      // Optional automatic light effect on scroll/touch.
-      window.addEventListener("scroll", () => pageBody.classList.add("light-on"), { once: true });
-      window.addEventListener("touchstart", () => pageBody.classList.add("light-on"), { once: true, passive: true });
-
-      // Login uses the same Google Sheets / Apps Script backend as registration.
-      async function handleLogin(event) {
-        event.preventDefault();
-
-        const emailInput = document.getElementById("email");
-        const passwordInput = document.getElementById("password");
-        const button = document.getElementById("loginBtn");
-        const email = emailInput.value.trim().toLowerCase();
-        const password = passwordInput.value;
-        const originalButtonHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
-
-        if (!email || !password) {
-          alert("Please enter your email address and password.");
-          return;
         }
 
-        button.disabled = true;
-        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+        if (pullString) {
 
-        try {
-          const response = await fetch(SCRIPT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "login", email, password })
-          });
+            pullString.addEventListener(
+                "click",
+                toggleLamp
+            );
 
-          if (!response.ok) {
-            throw new Error(`Server returned HTTP ${response.status}. Please try again.`);
-          }
+            pullString.setAttribute("role", "button");
 
-          const result = await response.json();
+            pullString.setAttribute("tabindex", "0");
 
-          if (result.result === "success") {
-            const account = {
-              email,
-              school_name: result.schoolName || result.school_name || "",
-              name: result.adminName || result.admin_name || "Admin"
-            };
-            localStorage.setItem("eduplus_user", JSON.stringify(account));
-            button.innerHTML = '<i class="fas fa-check"></i> Signed in';
-            alert(`Welcome${account.school_name ? " to " + account.school_name : ""}! Login successful.`);
-            window.location.href = "dashboard.html";
-            return;
-          }
+            pullString.setAttribute(
+                "aria-label",
+                "Toggle lamp light"
+            );
 
-          if (result.result === "failed") {
-            throw new Error(result.message || "Invalid email or password, or your account has not been verified yet.");
-          }
+            pullString.addEventListener(
+                "keydown",
+                function(event) {
 
-          throw new Error(result.message || result.error || "Unexpected server response. Please try again.");
-        } catch (error) {
-          console.error("EduPlus login error:", error);
-          alert("Login could not be completed. " + (error.message || "Please try again."));
-          button.disabled = false;
-          button.innerHTML = originalButtonHTML;
+                    if (
+                        event.key === "Enter" ||
+                        event.key === " "
+                    ) {
+                        event.preventDefault();
+                        toggleLamp();
+                    }
+
+                }
+            );
         }
-      }
 
-      // Attach the form handler once (avoid duplicate declarations/handlers).
-      const loginForm = document.getElementById("loginForm");
-      if (loginForm) {
-        loginForm.addEventListener("submit", handleLogin);
-        loginForm.removeAttribute("onsubmit");
-      }
+
+        // Automatically turn light on after interaction.
+
+        window.addEventListener(
+            "scroll",
+            () => pageBody.classList.add("light-on"),
+            { once: true }
+        );
+
+        window.addEventListener(
+            "touchstart",
+            () => pageBody.classList.add("light-on"),
+            { once: true, passive: true }
+        );
+
+
+        // ======================================
+        // LOGIN FUNCTION
+        // ======================================
+
+        async function handleLogin(event) {
+
+            event.preventDefault();
+
+            const emailInput =
+                document.getElementById("email");
+
+            const passwordInput =
+                document.getElementById("password");
+
+            const button =
+                document.getElementById("loginBtn");
+
+            const email =
+                emailInput.value.trim().toLowerCase();
+
+            const password =
+                passwordInput.value;
+
+            const originalButtonHTML =
+                '<i class="fas fa-sign-in-alt"></i> Sign In';
+
+
+            // Validate inputs.
+
+            if (!email || !password) {
+
+                alert(
+                    "Please enter your email address and password."
+                );
+
+                return;
+            }
+
+
+            // Disable button during request.
+
+            button.disabled = true;
+
+            button.innerHTML =
+                '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+
+
+            try {
+
+                // Send login request.
+
+                const response = await fetch(SCRIPT_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+
+                    body: JSON.stringify({
+
+                        action: "login",
+
+                        email: email,
+
+                        password: password
+
+                    })
+
+                });
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Server error. Please try again."
+                    );
+
+                }
+
+
+                const result = await response.json();
+
+
+                // ==================================
+                // SUCCESSFUL LOGIN
+                // ==================================
+
+                if (result.result === "success") {
+
+
+                    // A session token is required.
+
+                    if (!result.token) {
+
+                        throw new Error(
+                            "Login succeeded, but no session token was received. Please update and redeploy Google Apps Script."
+                        );
+
+                    }
+
+
+                    // Prepare account information.
+
+                    const account = {
+
+                        email: email,
+
+                        school_name:
+                            result.schoolName ||
+                            result.school_name ||
+                            "",
+
+                        name:
+                            result.adminName ||
+                            result.admin_name ||
+                            "Admin"
+
+                    };
+
+
+                    // Save account details.
+
+                    localStorage.setItem(
+                        "eduplus_user",
+                        JSON.stringify(account)
+                    );
+
+
+                    // Save authentication token.
+
+                    localStorage.setItem(
+                        "eduplus_token",
+                        result.token
+                    );
+
+
+                    // Remove old browser-only school data.
+
+                    localStorage.removeItem(
+                        "eduplus_teachers"
+                    );
+
+                    localStorage.removeItem(
+                        "eduplus_timetable"
+                    );
+
+
+                    // Update button.
+
+                    button.innerHTML =
+                        '<i class="fas fa-check"></i> Signed in';
+
+
+                    // Welcome message.
+
+                    alert(
+                        `Welcome${account.school_name ? " to " + account.school_name : ""}! Login successful.`
+                    );
+
+
+                    // Redirect to dashboard.
+
+                    window.location.href =
+                        "dashboard.html";
+
+                    return;
+
+                }
+
+
+                // ==================================
+                // FAILED LOGIN
+                // ==================================
+
+                throw new Error(
+
+                    result.message ||
+
+                    "Invalid email or password, or your account has not been verified."
+
+                );
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "EduPlus Login Error:",
+                    error
+                );
+
+
+                alert(
+                    "Login could not be completed.\n\n" +
+                    (error.message || "Please try again.")
+                );
+
+
+                button.disabled = false;
+
+                button.innerHTML =
+                    originalButtonHTML;
+
+            }
+
+        }
+
+
+        // ======================================
+        // ATTACH LOGIN FORM EVENT
+        // ======================================
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        if (loginForm) {
+
+            loginForm.addEventListener(
+                "submit",
+                handleLogin
+            );
+
+        }
+
     </script>
 
 </body>
