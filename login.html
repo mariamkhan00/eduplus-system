@@ -634,284 +634,114 @@
 
     </div>
 
-    <!-- Supabase Library -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- JavaScript Logic -->
+    <!-- EduPlus Login Logic: Google Apps Script backend -->
     <script>
+      // Keep this URL identical to the active EduPlus Google Apps Script Web App URL.
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
 
-// ================= GOOGLE APPS SCRIPT URL =================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
-
-async function handleLogin(event) {
-    event.preventDefault();
-    
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const btn = document.getElementById('loginBtn');
-
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
-    btn.disabled = true;
-
-    try {
-        const response = await fetch(SCRIPT_URL, {
-            method: 'POST',
-            body: JSON.stringify({
-                action: "login",
-                email: email,
-                password: password
-            })
-        });
-        
-        const result = await response.json();
-
-        if (result.result === "success") {
-            localStorage.setItem('eduplus_user', JSON.stringify({
-                email: email,
-                school_name: result.schoolName,
-                name: result.adminName
-            }));
-            
-            alert("✅ Login Successful!");
-            window.location.href = "dashboard.html";
-        } else {
-            alert("❌ " + (result.message || "Invalid email or password."));
-        }
-    } catch (error) {
-        alert("Network Error: " + error.message);
-    } finally {
-        btn.innerHTML = 'Sign In';
-        btn.disabled = false;
-    }
-}
-
-// Particles generation
-const particlesContainer = document.getElementById("particles");
-for (let i = 0; i < 15; i++) {
-    let particle = document.createElement("div");
-    particle.classList.add("particle");
-    let size = Math.random() * 4 + 1;
-    particle.style.width = `${size}px`;
-    particle.style.height = `${size}px`;
-    particle.style.left = `${Math.random() * 100}%`;
-    particle.style.top = `${Math.random() * 100}%`;
-    particle.style.animationDelay = `${Math.random() * 5}s`;
-    particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
-    particlesContainer.appendChild(particle);
-}
-
-// Lamp interaction
-const pullString = document.getElementById("pullString");
-const body = document.body;
-pullString.addEventListener("click", () => { body.classList.toggle("light-on"); });
-window.addEventListener("scroll", () => { body.classList.add("light-on"); }, { once: true });
-window.addEventListener("touchstart", () => { if (!body.classList.contains("light-on")) body.classList.add("light-on"); }, { once: true });
-
-        // ================= GENERATE PARTICLES =================
-
-        const particlesContainer = document.getElementById("particles");
-
+      // Generate background particles once.
+      const particlesContainer = document.getElementById("particles");
+      if (particlesContainer) {
         for (let i = 0; i < 15; i++) {
-
-            let particle = document.createElement("div");
-            particle.classList.add("particle");
-
-            let size = Math.random() * 4 + 1;
-
-            particle.style.width = `${size}px`;
-            particle.style.height = `${size}px`;
-            particle.style.left = `${Math.random() * 100}%`;
-            particle.style.top = `${Math.random() * 100}%`;
-            particle.style.animationDelay = `${Math.random() * 5}s`;
-            particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
-
-            particlesContainer.appendChild(particle);
+          const particle = document.createElement("div");
+          particle.className = "particle";
+          const size = Math.random() * 4 + 1;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.top = `${Math.random() * 100}%`;
+          particle.style.animationDelay = `${Math.random() * 5}s`;
+          particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+          particlesContainer.appendChild(particle);
         }
+      }
 
-
-        // ================= LAMP INTERACTION =================
-
-        const pullString = document.getElementById("pullString");
-        const body = document.body;
-
-        // Manual lamp click
+      // Lamp: one click handler only. The string remains clickable.
+      const pullString = document.getElementById("pullString");
+      const pageBody = document.body;
+      if (pullString && pageBody) {
         pullString.addEventListener("click", () => {
-            body.classList.toggle("light-on");
+          pageBody.classList.toggle("light-on");
         });
-
-        // Auto light on scroll
-        window.addEventListener("scroll", () => {
-            body.classList.add("light-on");
-        }, { once: true });
-
-        // Auto light on mobile touch
-        window.addEventListener("touchstart", () => {
-            if (!body.classList.contains("light-on")) {
-                body.classList.add("light-on");
-            }
-        }, { once: true });
-
-
-        // ================= REAL SUPABASE LOGIN =================
-
-        async function handleLogin(event) {
-
+        pullString.setAttribute("role", "button");
+        pullString.setAttribute("tabindex", "0");
+        pullString.setAttribute("aria-label", "Toggle lamp light");
+        pullString.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
+            pageBody.classList.toggle("light-on");
+          }
+        });
+      }
 
-            const btn = document.getElementById("loginBtn");
+      // Optional automatic light effect on scroll/touch.
+      window.addEventListener("scroll", () => pageBody.classList.add("light-on"), { once: true });
+      window.addEventListener("touchstart", () => pageBody.classList.add("light-on"), { once: true, passive: true });
 
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value;
+      // Login uses the same Google Sheets / Apps Script backend as registration.
+      async function handleLogin(event) {
+        event.preventDefault();
 
-            if (!email || !password) {
-                alert("Please enter your email and password.");
-                return;
-            }
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const button = document.getElementById("loginBtn");
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+        const originalButtonHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
 
-            btn.disabled = true;
-
-            btn.innerHTML =
-                '<i class="fas fa-spinner fa-spin"></i> Logging in...';
-
-            btn.style.color = "#fff";
-
-            let authenticated = false;
-
-            try {
-
-                // STEP 1: Authenticate user
-
-                const { data: loginData, error: loginError } =
-                    await supabaseClient.auth.signInWithPassword({
-                        email: email,
-                        password: password
-                    });
-
-                if (loginError) {
-                    throw loginError;
-                }
-
-                if (!loginData.user) {
-                    throw new Error("User authentication failed.");
-                }
-
-                authenticated = true;
-
-                const user = loginData.user;
-
-
-                // STEP 2: Get school membership
-
-                const { data: membership, error: memberError } =
-                    await supabaseClient
-                        .from("school_members")
-                        .select("school_id, role")
-                        .eq("user_id", user.id)
-                        .maybeSingle();
-
-                if (memberError) {
-                    throw memberError;
-                }
-
-                if (!membership) {
-                    throw new Error(
-                        "School membership not found. Please contact support."
-                    );
-                }
-
-
-                // STEP 3: Get school information
-
-                const { data: school, error: schoolError } =
-                    await supabaseClient
-                        .from("schools")
-                        .select("*")
-                        .eq("id", membership.school_id)
-                        .single();
-
-                if (schoolError) {
-                    throw schoolError;
-                }
-
-                if (!school) {
-                    throw new Error("School information could not be found.");
-                }
-
-
-                // STEP 4: Save account information locally
-
-                localStorage.setItem(
-                    "eduplus_user",
-                    JSON.stringify({
-
-                        id: user.id,
-
-                        email: user.email,
-
-                        name: school.admin_name || "Admin",
-
-                        school_name: school.school_name,
-
-                        school_id: school.id,
-
-                        institution_type: school.institution_type,
-
-                        phone: school.contact_phone,
-
-                        role: membership.role
-
-                    })
-                );
-
-
-                // STEP 5: Show success
-
-                btn.innerHTML =
-                    '<i class="fas fa-check"></i> Success!';
-
-                btn.style.background = "var(--green)";
-                btn.style.borderColor = "var(--green)";
-                btn.style.color = "#fff";
-
-
-                alert(
-                    "Login successful!\n\n" +
-                    "Welcome to " + school.school_name + "!"
-                );
-
-
-                // STEP 6: Open dashboard
-
-                window.location.href = "dashboard.html";
-
-
-            } catch (error) {
-
-                console.error("Login error:", error);
-
-                // Sign out if authentication worked
-                // but school information could not be loaded
-
-                if (authenticated) {
-                    await supabaseClient.auth.signOut();
-                }
-
-                alert(
-                    "Login failed:\n\n" +
-                    (error.message || "Please check your details and try again.")
-                );
-
-                btn.disabled = false;
-
-                btn.innerHTML = "Sign In";
-
-                btn.style.background = "";
-                btn.style.borderColor = "";
-                btn.style.color = "";
-
-            }
+        if (!email || !password) {
+          alert("Please enter your email address and password.");
+          return;
         }
 
+        button.disabled = true;
+        button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in...';
+
+        try {
+          const response = await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "login", email, password })
+          });
+
+          if (!response.ok) {
+            throw new Error(`Server returned HTTP ${response.status}. Please try again.`);
+          }
+
+          const result = await response.json();
+
+          if (result.result === "success") {
+            const account = {
+              email,
+              school_name: result.schoolName || result.school_name || "",
+              name: result.adminName || result.admin_name || "Admin"
+            };
+            localStorage.setItem("eduplus_user", JSON.stringify(account));
+            button.innerHTML = '<i class="fas fa-check"></i> Signed in';
+            alert(`Welcome${account.school_name ? " to " + account.school_name : ""}! Login successful.`);
+            window.location.href = "dashboard.html";
+            return;
+          }
+
+          if (result.result === "failed") {
+            throw new Error(result.message || "Invalid email or password, or your account has not been verified yet.");
+          }
+
+          throw new Error(result.message || result.error || "Unexpected server response. Please try again.");
+        } catch (error) {
+          console.error("EduPlus login error:", error);
+          alert("Login could not be completed. " + (error.message || "Please try again."));
+          button.disabled = false;
+          button.innerHTML = originalButtonHTML;
+        }
+      }
+
+      // Attach the form handler once (avoid duplicate declarations/handlers).
+      const loginForm = document.getElementById("loginForm");
+      if (loginForm) {
+        loginForm.addEventListener("submit", handleLogin);
+        loginForm.removeAttribute("onsubmit");
+      }
     </script>
 
 </body>
