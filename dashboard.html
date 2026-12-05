@@ -48,7 +48,43 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
   <div class="d-flex align-items-start gap-3"><button class="icon-btn mobile-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><div class="welcome"><h1>Dashboard</h1><p id="welcomeLine">Your school's live overview and management centre.</p></div></div>
   <div class="top-actions"><div class="date-pill"><i class="fa-regular fa-calendar me-2"></i><span id="todayDate"></span></div><button class="icon-btn" onclick="loadSchoolData()" title="Refresh"><i class="fa-solid fa-rotate" id="refreshIcon"></i></button></div>
  </header>
+ <section class="stats dashboard-stats">
+    <article class="stat">
+        <span class="stat-icon blue-bg">
+            <i class="fa-solid fa-chalkboard-user"></i>
+        </span>
+        <div class="stat-label">Total Teachers</div>
+        <div class="stat-number" id="totalTeachers">15</div>
+        <div class="stat-note">Uploaded teacher records</div>
+    </article>
 
+    <article class="stat">
+        <span class="stat-icon gold-bg">
+            <i class="fa-solid fa-user-check"></i>
+        </span>
+        <div class="stat-label">Available Substitutes</div>
+        <div class="stat-number" id="availableSubstitutes">6</div>
+        <div class="stat-note">Marked available in teacher list</div>
+    </article>
+
+    <article class="stat">
+        <span class="stat-icon green-bg">
+            <i class="fa-solid fa-users"></i>
+        </span>
+        <div class="stat-label">Active Teachers</div>
+        <div class="stat-number" id="activeTeachers">15</div>
+        <div class="stat-note">Currently active teachers</div>
+    </article>
+
+    <article class="stat">
+        <span class="stat-icon purple-bg">
+            <i class="fa-solid fa-calendar-check"></i>
+        </span>
+        <div class="stat-label">Timetable Slots</div>
+        <div class="stat-number" id="timetableSlots">210</div>
+        <div class="stat-note">180 lessons · 30 free periods</div>
+    </article>
+</section>
  <section class="stats-grid">
   <div class="stat-card"><div class="stat-top"><div class="stat-label">Total Teachers</div><div class="stat-icon blue"><i class="fa-solid fa-chalkboard-user"></i></div></div><div class="stat-value" id="totalTeachers">0</div><div class="stat-foot">Uploaded teacher records</div></div>
   <div class="stat-card"><div class="stat-top"><div class="stat-label">Available Substitutes</div><div class="stat-icon gold"><i class="fa-solid fa-user-check"></i></div></div><div class="stat-value" id="availableTeachers">0</div><div class="stat-foot">Marked available in teacher list</div></div>
