@@ -33,6 +33,126 @@ body.dark-mode{--soft:#0b203b;--white:#102b4e;--ink:#eaf0f6;--line:#29415c;color
 @media print{.sidebar,.topbar,.hero,.stats,.section-head,.toolbar,.tip-card,.footer-note,.action-col{display:none!important}.main{margin:0;max-width:100%;padding:0}.table-card{border:0;box-shadow:none}.schedule-table{min-width:0}.schedule-table th,.schedule-table td{color:#111!important}}
 
 .pdf-upload-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px dashed #d9a82f;border-radius:30px;background:#fffaf0;color:#805d0b;font-size:11px;font-weight:800;cursor:pointer}.pdf-upload-btn:hover{background:#fff1c9}.pdf-upload-note{font-size:10px;color:#8996a5;margin:8px 2px 0;line-height:1.5}.pdf-preview-wrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}.pdf-preview-table{width:100%;border-collapse:collapse;font-size:11px}.pdf-preview-table th,.pdf-preview-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.pdf-preview-table th{position:sticky;top:0;background:#f4f7fb;color:#687789;font-size:9px;letter-spacing:.5px}.pdf-progress{height:7px;border-radius:20px;background:#edf1f5;overflow:hidden;margin-top:10px}.pdf-progress>span{display:block;height:100%;width:0;background:#f2b632;transition:width .2s}.pdf-status{font-size:11px;color:#687789;margin-top:8px}body.dark-mode .pdf-upload-btn{background:#263b51;color:#f7d47e;border-color:#9e7a2c}body.dark-mode .pdf-preview-table th{background:#1b3b5e;color:#d5e1ed}body.dark-mode .pdf-preview-table td{color:#eaf0f6}
+
+/* ===== Dashboard theme: applied consistently across Timetable ===== */
+:root{
+ --navy:#102b4e;--deep:#0b203b;--blue:#1d568b;--gold:#f2b632;
+ --gold-dark:#d99a12;--ink:#24364b;--muted:#8290a2;--soft:#f4f7fb;
+ --line:#e8edf3;--green:#20a779;--white:#fff;
+ --shadow:0 5px 22px rgba(16,43,78,.07);
+}
+body{background:var(--soft);color:var(--ink);font-family:'DM Sans',sans-serif}
+.sidebar{
+ background:var(--deep)!important;color:#fff;border:0;
+ box-shadow:none;
+}
+.brand{color:#fff;border-color:rgba(255,255,255,.13)}
+.brand-icon{background:var(--gold);color:var(--deep)}
+.brand-name{color:#fff}
+.brand-sub{color:#b7c4d5}
+.menu-label{color:#8297b0}
+.side-menu a{color:#c3d0df}
+.side-menu a i{color:#c3d0df}
+.side-menu a:hover,.side-menu a.active{
+ background:rgba(255,255,255,.10);color:#fff;box-shadow:none
+}
+.side-menu a.active{border-left:3px solid var(--gold)}
+.side-menu a.active i{color:var(--gold)}
+.side-bottom{border-color:rgba(255,255,255,.13)}
+.help-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10)}
+.help-card i,.help-card a{color:var(--gold)}
+.help-card p{color:#b7c4d5}
+.main{background:var(--soft)}
+.school-name,.section-head h2,.stat-number,.subject-name,.empty-state strong,
+.modal-title,.form-label{color:var(--navy)}
+.breadcrumb-line span{color:var(--blue)}
+.date-chip,.round-btn,.profile,.mobile-toggle,.btn-outline,
+.toolbar,.stat,.table-card,.modal-content{
+ background:#fff;border-color:var(--line);box-shadow:var(--shadow)
+}
+.date-chip{color:var(--muted)}
+.date-chip i{color:var(--blue)}
+.avatar{background:var(--gold);color:var(--deep)}
+.profile-name{color:var(--navy)}
+.profile-role{color:var(--muted)}
+.hero{background:linear-gradient(110deg,var(--deep),var(--navy) 64%,var(--blue));box-shadow:var(--shadow)}
+.hero .kicker{color:#f2c85f}
+.hero h1{font-family:'Playfair Display',serif}
+.hero-icon{color:var(--gold)}
+.stat{box-shadow:var(--shadow)}
+.stat-icon.blue-bg{background:#e8f1fc;color:var(--blue)}
+.stat-icon.gold-bg{background:#fff5dc;color:#c38b12}
+.stat-icon.green-bg{background:#e4f7ef;color:var(--green)}
+.stat-label{color:var(--muted)}
+.stat-note{color:#9aa7b6}
+.btn-gold{background:var(--gold);color:var(--deep);border-radius:8px}
+.btn-gold:hover{background:#ffd16a;color:var(--deep)}
+.btn-outline{color:var(--navy);border-radius:8px}
+.toolbar{box-shadow:var(--shadow)}
+.filter-select,.search-input,.form-control,.form-select{
+ border-color:var(--line);border-radius:8px;color:var(--ink)
+}
+.filter-select:focus,.search-input:focus,.form-control:focus,.form-select:focus{
+ border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,182,50,.15)
+}
+.day-tab{border-color:var(--line);background:#fff;color:var(--muted);border-radius:10px}
+.day-tab strong{color:var(--navy)}
+.day-tab span{color:var(--muted)}
+.day-tab.active{background:var(--navy);border-color:var(--navy);box-shadow:none}
+.day-tab.active strong,.day-tab.active span{color:#fff}
+.day-tab:hover:not(.active){border-color:var(--gold);background:#fffbef}
+.table-card{box-shadow:var(--shadow)}
+.schedule-table th{color:#8997a8;background:#f7f9fc;border-color:var(--line)}
+.schedule-table td{color:var(--ink);border-color:var(--line)}
+.schedule-table tbody tr:hover{background:#f7f9fc}
+.period-badge{background:#e8f1fc;color:var(--blue)}
+.class-badge{background:#fff5dc;color:#a87512}
+.teacher-avatar{background:#e8f1fc;color:var(--navy)}
+.action-btn{background:#f1f5f9;color:#56708c}
+.action-btn:hover{background:#e8f1fc;color:var(--navy)}
+.tip-card{background:#f5f8fc;border-color:var(--line)}
+.tip-card i{color:var(--blue)}
+.tip-card strong{color:var(--navy)}
+.tip-card p{color:#6f7e90}
+.modal-content{box-shadow:var(--shadow)}
+.modal-header,.modal-footer{border-color:var(--line)}
+.pdf-upload-btn{background:#fff5dc;border-color:var(--gold);color:#805d0b;border-radius:8px}
+.pdf-upload-btn:hover{background:#ffefc4}
+.pdf-preview-table th{background:#f7f9fc;color:#8997a8}
+.pdf-preview-table td{color:var(--ink);border-color:var(--line)}
+.pdf-progress>span{background:var(--gold)}
+.footer-note{color:#9aa7b6}
+
+/* Keep the existing dark-mode switch, but match the dashboard's dark palette. */
+body.dark-mode{--soft:#101c2b;--ink:#e2eaf3;--line:#2a3b50;--muted:#a0afc1;--white:#17283b}
+body.dark-mode .sidebar{background:var(--deep)!important}
+body.dark-mode .stat,body.dark-mode .toolbar,body.dark-mode .table-card,
+body.dark-mode .date-chip,body.dark-mode .profile,body.dark-mode .round-btn,
+body.dark-mode .mobile-toggle,body.dark-mode .filter-select,body.dark-mode .search-input,
+body.dark-mode .modal-content,body.dark-mode .day-tab,body.dark-mode .btn-outline{
+ background:#17283b;border-color:#2a3b50;color:var(--ink)
+}
+body.dark-mode .school-name,body.dark-mode .section-head h2,body.dark-mode .stat-number,
+body.dark-mode .subject-name,body.dark-mode .empty-state strong,body.dark-mode .modal-title,
+body.dark-mode .form-label,body.dark-mode .day-tab strong{color:#e8eff8}
+body.dark-mode .schedule-table th{background:#20344a;color:#c4d1df;border-color:#2a3b50}
+body.dark-mode .schedule-table td{color:#c4d1df;border-color:#2a3b50}
+body.dark-mode .schedule-table tbody tr:hover{background:#20344a}
+body.dark-mode .day-tab span,body.dark-mode .stat-label,body.dark-mode .stat-note,
+body.dark-mode .section-head p{color:#a0afc1}
+body.dark-mode .day-tab.active{background:var(--blue);border-color:var(--blue)}
+body.dark-mode .teacher-avatar{background:#20344a;color:var(--gold)}
+body.dark-mode .tip-card,body.dark-mode .pdf-upload-btn,body.dark-mode .pdf-preview-table th{
+ background:#20344a;border-color:#2a3b50;color:#e2eaf3
+}
+body.dark-mode .tip-card strong,body.dark-mode .tip-card p,
+body.dark-mode .pdf-preview-table td{color:#c4d1df}
+body.dark-mode .form-control,body.dark-mode .form-select{
+ background:#17283b;color:#fff;border-color:#2a3b50
+}
+body.dark-mode .btn-close{filter:invert(1)}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}}
+
 </style>
 </head>
 <body data-pdf-kind="timetable">
