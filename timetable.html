@@ -65,7 +65,7 @@ body.dark-mode{--soft:#0b203b;--white:#102b4e;--ink:#eaf0f6;--line:#29415c;color
 <div class="week-strip" id="weekStrip"></div>
 <section class="toolbar"><div class="toolbar-left"><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="search-input" id="searchInput" type="search" placeholder="Search class, subject or teacher..." oninput="renderTimetable()"></div></div><div class="toolbar-right"><select class="filter-select" id="dayFilter" onchange="setDayFilter(this.value)"><option value="all">All days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><button class="pdf-upload-btn" onclick="showPdfImport()"><i class="fa-solid fa-file-pdf"></i> Upload Timetable PDF</button><button class="btn-gold" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Add Class</button></div></section>
 <section class="table-card"><div class="table-wrap"><table class="schedule-table"><thead><tr><th>DAY</th><th>PERIOD</th><th>CLASS</th><th>SUBJECT</th><th>TEACHER</th><th class="action-col">ACTIONS</th></tr></thead><tbody id="timetableBody"></tbody></table></div><div class="empty-state" id="emptyState" hidden><i class="fa-regular fa-calendar-xmark"></i><strong>No classes found</strong><p>Add a lesson or change your search and day filter.</p></div></section>
-<div class="tip-card"><i class="fa-regular fa-lightbulb"></i><div><strong>Keep your timetable up to date</strong><p>Choose the day, period, class, subject and teacher when adding a lesson. Your changes are saved in this browser on this device. They are not automatically shared with other devices.</p></div></div>
+<div class="tip-card"><i class="fa-regular fa-lightbulb"></i><div><strong>Keep your timetable up to date</strong><p>Choose the day, period, class, subject and teacher when adding a lesson. Your changes are saved to your school's private EduPlus account and shared across devices.</p></div></div>
 <footer class="footer-note">© 2026 EduPlus · Smart School Management System · Developed by Mariam Khan</footer>
 </main>
 
@@ -73,8 +73,206 @@ body.dark-mode{--soft:#0b203b;--white:#102b4e;--ink:#eaf0f6;--line:#29415c;color
 <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden>
 
 <div class="modal fade" id="classModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header px-4 py-3"><div><div class="kicker" style="color:#b77d06;margin:0 0 3px">CLASS SCHEDULE</div><h5 class="modal-title mb-0" id="modalTitle">Add a Class</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body p-4"><form id="timetableForm" onsubmit="saveClass(event)"><input type="hidden" id="editIndex" value="-1"><div class="row g-3"><div class="col-md-6"><label class="form-label" for="day">Day *</label><select class="form-select" id="day" required><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class="col-md-6"><label class="form-label" for="period">Period *</label><select class="form-select" id="period" required><option value="1">1st Period</option><option value="2">2nd Period</option><option value="3">3rd Period</option><option value="4">4th Period</option><option value="5">5th Period</option><option value="6">6th Period</option><option value="7">7th Period</option><option value="8">8th Period</option></select></div><div class="col-md-6"><label class="form-label" for="className">Class / Section *</label><input class="form-control" id="className" type="text" placeholder="e.g. 10-A" maxlength="35" required></div><div class="col-md-6"><label class="form-label" for="subject">Subject *</label><input class="form-control" id="subject" type="text" placeholder="e.g. Mathematics" maxlength="50" required></div><div class="col-12"><label class="form-label" for="teacher">Teacher *</label><select class="form-select" id="teacher" required><option value="">Select a teacher</option></select><div class="form-text" id="teacherHint">Teachers are loaded from your EduPlus teacher directory.</div></div></div></form></div><div class="modal-footer px-4 py-3"><button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button><button type="submit" form="timetableForm" class="btn-gold"><i class="fa-solid fa-check"></i> Save Class</button></div></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+// ===== EduPlus cloud database connection (per logged-in school) =====
+const EDUPLUS_API="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
+function getEduPlusToken(){return localStorage.getItem("eduplus_token")||""}
+function rowsToObjectsForTimetable(rows){
+ if(!Array.isArray(rows)||!rows.length)return [];
+ if(!Array.isArray(rows[0]))return rows;
+ const headers=rows[0].map(x=>String(x||"").trim().toLowerCase());
+ return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>{
+  const o={};headers.forEach((h,i)=>o[h]=r[i]??"");
+  return {day:String(o.day||""),period:String(o.period||""),class:String(o.class||o.section||""),subject:String(o.subject||""),teacher:String(o.teacher||"")};
+ });
+}
+async function cloudGetTimetableData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return}
+ const response=await fetch(EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token));
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not load school data");
+ return data;
+}
+async function loadData(){
+ try{
+  const data=await cloudGetTimetableData();
+  const raw=Array.isArray(data.timetable)?data.timetable:[];
+  timetableData=rowsToObjectsForTimetable(raw).filter(x=>x.day&&x.period!==undefined&&x.class&&x.subject!==undefined&&x.teacher!==undefined);
+  const tr=Array.isArray(data.teachers)?data.teachers:[];
+  teachersData=tr.filter(t=>t&&t.name&&String(t.status||"Active").toLowerCase()==="active");
+  renderTimetable();
+  const note=document.querySelector(".tip-card p");
+  if(note)note.textContent="Your timetable is securely saved to your school's EduPlus account and shared across devices.";
+ }catch(err){
+  timetableData=[];teachersData=[];renderTimetable();
+  const empty=document.getElementById("emptyState");
+  if(empty){empty.hidden=false;empty.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i><strong>Could not load timetable</strong><p>'+escapeHTML(err.message)+'</p>';}
+ }
+}
+async function saveData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return false}
+ const response=await fetch(EDUPLUS_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveSchoolData",token,timetable:timetableData})});
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not save timetable");
+ return true;
+}
+async function saveClass(e){
+ e.preventDefault();
+ const day=document.getElementById("day").value,period=document.getElementById("period").value,className=document.getElementById("className").value.trim(),subject=document.getElementById("subject").value.trim(),teacher=document.getElementById("teacher").value,index=Number(document.getElementById("editIndex").value);
+ if(!className||!subject||!teacher){alert("Please complete all required fields.");return}
+ const duplicate=timetableData.some((x,i)=>i!==index&&x.day===day&&String(x.period)===String(period)&&String(x.class).toLowerCase()===className.toLowerCase());
+ if(duplicate){alert("This class already has an entry for the selected day and period.");return}
+ const old=[...timetableData],entry={day,period,class:className,subject,teacher};
+ if(index>=0&&timetableData[index])timetableData[index]=entry;else timetableData.push(entry);
+ try{await saveData();selectedDay=day;document.getElementById("dayFilter").value=day;document.getElementById("searchInput").value="";classModal.hide();renderTimetable();}
+ catch(err){timetableData=old;renderTimetable();alert("Save failed: "+err.message)}
+}
+async function deleteEntry(index){
+ const x=timetableData[index];if(!x||!confirm(`Remove ${x.subject} for ${x.class} on ${x.day}?`))return;
+ const old=[...timetableData];timetableData.splice(index,1);
+ try{await saveData();renderTimetable()}catch(err){timetableData=old;renderTimetable();alert("Delete failed: "+err.message)}
+}
+async function importTimetablePdfRecords(records){
+ const old=[...timetableData];let added=0,skipped=0;
+ records.forEach(r=>{const dup=timetableData.some(x=>x.day===r.day&&String(x.period)===String(r.period)&&String(x.class).toLowerCase()===String(r.class).toLowerCase());if(dup){skipped++;return}timetableData.push(r);added++});
+ try{await saveData();selectedDay="all";document.getElementById("dayFilter").value="all";document.getElementById("searchInput").value="";renderTimetable();alert(`${added} timetable record(s) saved to your school account.${skipped?` ${skipped} duplicate(s) skipped.`:""}`)}
+ catch(err){timetableData=old;renderTimetable();alert("PDF import could not be saved: "+err.message)}
+}
+
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js">
+// ===== EduPlus cloud database connection (per logged-in school) =====
+const EDUPLUS_API="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
+function getEduPlusToken(){return localStorage.getItem("eduplus_token")||""}
+function rowsToObjectsForTimetable(rows){
+ if(!Array.isArray(rows)||!rows.length)return [];
+ if(!Array.isArray(rows[0]))return rows;
+ const headers=rows[0].map(x=>String(x||"").trim().toLowerCase());
+ return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>{
+  const o={};headers.forEach((h,i)=>o[h]=r[i]??"");
+  return {day:String(o.day||""),period:String(o.period||""),class:String(o.class||o.section||""),subject:String(o.subject||""),teacher:String(o.teacher||"")};
+ });
+}
+async function cloudGetTimetableData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return}
+ const response=await fetch(EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token));
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not load school data");
+ return data;
+}
+async function loadData(){
+ try{
+  const data=await cloudGetTimetableData();
+  const raw=Array.isArray(data.timetable)?data.timetable:[];
+  timetableData=rowsToObjectsForTimetable(raw).filter(x=>x.day&&x.period!==undefined&&x.class&&x.subject!==undefined&&x.teacher!==undefined);
+  const tr=Array.isArray(data.teachers)?data.teachers:[];
+  teachersData=tr.filter(t=>t&&t.name&&String(t.status||"Active").toLowerCase()==="active");
+  renderTimetable();
+  const note=document.querySelector(".tip-card p");
+  if(note)note.textContent="Your timetable is securely saved to your school's EduPlus account and shared across devices.";
+ }catch(err){
+  timetableData=[];teachersData=[];renderTimetable();
+  const empty=document.getElementById("emptyState");
+  if(empty){empty.hidden=false;empty.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i><strong>Could not load timetable</strong><p>'+escapeHTML(err.message)+'</p>';}
+ }
+}
+async function saveData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return false}
+ const response=await fetch(EDUPLUS_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveSchoolData",token,timetable:timetableData})});
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not save timetable");
+ return true;
+}
+async function saveClass(e){
+ e.preventDefault();
+ const day=document.getElementById("day").value,period=document.getElementById("period").value,className=document.getElementById("className").value.trim(),subject=document.getElementById("subject").value.trim(),teacher=document.getElementById("teacher").value,index=Number(document.getElementById("editIndex").value);
+ if(!className||!subject||!teacher){alert("Please complete all required fields.");return}
+ const duplicate=timetableData.some((x,i)=>i!==index&&x.day===day&&String(x.period)===String(period)&&String(x.class).toLowerCase()===className.toLowerCase());
+ if(duplicate){alert("This class already has an entry for the selected day and period.");return}
+ const old=[...timetableData],entry={day,period,class:className,subject,teacher};
+ if(index>=0&&timetableData[index])timetableData[index]=entry;else timetableData.push(entry);
+ try{await saveData();selectedDay=day;document.getElementById("dayFilter").value=day;document.getElementById("searchInput").value="";classModal.hide();renderTimetable();}
+ catch(err){timetableData=old;renderTimetable();alert("Save failed: "+err.message)}
+}
+async function deleteEntry(index){
+ const x=timetableData[index];if(!x||!confirm(`Remove ${x.subject} for ${x.class} on ${x.day}?`))return;
+ const old=[...timetableData];timetableData.splice(index,1);
+ try{await saveData();renderTimetable()}catch(err){timetableData=old;renderTimetable();alert("Delete failed: "+err.message)}
+}
+async function importTimetablePdfRecords(records){
+ const old=[...timetableData];let added=0,skipped=0;
+ records.forEach(r=>{const dup=timetableData.some(x=>x.day===r.day&&String(x.period)===String(r.period)&&String(x.class).toLowerCase()===String(r.class).toLowerCase());if(dup){skipped++;return}timetableData.push(r);added++});
+ try{await saveData();selectedDay="all";document.getElementById("dayFilter").value="all";document.getElementById("searchInput").value="";renderTimetable();alert(`${added} timetable record(s) saved to your school account.${skipped?` ${skipped} duplicate(s) skipped.`:""}`)}
+ catch(err){timetableData=old;renderTimetable();alert("PDF import could not be saved: "+err.message)}
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js">
+// ===== EduPlus cloud database connection (per logged-in school) =====
+const EDUPLUS_API="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
+function getEduPlusToken(){return localStorage.getItem("eduplus_token")||""}
+function rowsToObjectsForTimetable(rows){
+ if(!Array.isArray(rows)||!rows.length)return [];
+ if(!Array.isArray(rows[0]))return rows;
+ const headers=rows[0].map(x=>String(x||"").trim().toLowerCase());
+ return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>{
+  const o={};headers.forEach((h,i)=>o[h]=r[i]??"");
+  return {day:String(o.day||""),period:String(o.period||""),class:String(o.class||o.section||""),subject:String(o.subject||""),teacher:String(o.teacher||"")};
+ });
+}
+async function cloudGetTimetableData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return}
+ const response=await fetch(EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token));
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not load school data");
+ return data;
+}
+async function loadData(){
+ try{
+  const data=await cloudGetTimetableData();
+  const raw=Array.isArray(data.timetable)?data.timetable:[];
+  timetableData=rowsToObjectsForTimetable(raw).filter(x=>x.day&&x.period!==undefined&&x.class&&x.subject!==undefined&&x.teacher!==undefined);
+  const tr=Array.isArray(data.teachers)?data.teachers:[];
+  teachersData=tr.filter(t=>t&&t.name&&String(t.status||"Active").toLowerCase()==="active");
+  renderTimetable();
+  const note=document.querySelector(".tip-card p");
+  if(note)note.textContent="Your timetable is securely saved to your school's EduPlus account and shared across devices.";
+ }catch(err){
+  timetableData=[];teachersData=[];renderTimetable();
+  const empty=document.getElementById("emptyState");
+  if(empty){empty.hidden=false;empty.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i><strong>Could not load timetable</strong><p>'+escapeHTML(err.message)+'</p>';}
+ }
+}
+async function saveData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return false}
+ const response=await fetch(EDUPLUS_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveSchoolData",token,timetable:timetableData})});
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not save timetable");
+ return true;
+}
+async function saveClass(e){
+ e.preventDefault();
+ const day=document.getElementById("day").value,period=document.getElementById("period").value,className=document.getElementById("className").value.trim(),subject=document.getElementById("subject").value.trim(),teacher=document.getElementById("teacher").value,index=Number(document.getElementById("editIndex").value);
+ if(!className||!subject||!teacher){alert("Please complete all required fields.");return}
+ const duplicate=timetableData.some((x,i)=>i!==index&&x.day===day&&String(x.period)===String(period)&&String(x.class).toLowerCase()===className.toLowerCase());
+ if(duplicate){alert("This class already has an entry for the selected day and period.");return}
+ const old=[...timetableData],entry={day,period,class:className,subject,teacher};
+ if(index>=0&&timetableData[index])timetableData[index]=entry;else timetableData.push(entry);
+ try{await saveData();selectedDay=day;document.getElementById("dayFilter").value=day;document.getElementById("searchInput").value="";classModal.hide();renderTimetable();}
+ catch(err){timetableData=old;renderTimetable();alert("Save failed: "+err.message)}
+}
+async function deleteEntry(index){
+ const x=timetableData[index];if(!x||!confirm(`Remove ${x.subject} for ${x.class} on ${x.day}?`))return;
+ const old=[...timetableData];timetableData.splice(index,1);
+ try{await saveData();renderTimetable()}catch(err){timetableData=old;renderTimetable();alert("Delete failed: "+err.message)}
+}
+async function importTimetablePdfRecords(records){
+ const old=[...timetableData];let added=0,skipped=0;
+ records.forEach(r=>{const dup=timetableData.some(x=>x.day===r.day&&String(x.period)===String(r.period)&&String(x.class).toLowerCase()===String(r.class).toLowerCase());if(dup){skipped++;return}timetableData.push(r);added++});
+ try{await saveData();selectedDay="all";document.getElementById("dayFilter").value="all";document.getElementById("searchInput").value="";renderTimetable();alert(`${added} timetable record(s) saved to your school account.${skipped?` ${skipped} duplicate(s) skipped.`:""}`)}
+ catch(err){timetableData=old;renderTimetable();alert("PDF import could not be saved: "+err.message)}
+}
+
+</script>
 <script>
 const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const DAY_ORDER=Object.fromEntries(DAYS.map((d,i)=>[d,i]));
@@ -129,6 +327,72 @@ function parseTimetablePdf(lines){let out=[];const teacherNames=(typeof teachers
 function renderPdfPreview(kind,records){pdfParsedRecords=records;const head=document.getElementById('pdfPreviewHead'),body=document.getElementById('pdfPreviewBody');const cols=kind==='teachers'?['Teacher Name','Subject','Phone','Status']:['Day','Period','Class / Section','Subject','Teacher'];head.innerHTML='<tr>'+cols.map(x=>`<th>${x}</th>`).join('')+'</tr>';body.innerHTML=records.length?records.map((r,i)=>'<tr>'+ (kind==='teachers'?[r.name,r.subject,r.phone,r.status]:[r.day,r.period,r.class,r.subject,r.teacher]).map(v=>`<td>${escapeHtmlPdf(v)}</td>`).join('')+'</tr>').join(''):'<tr><td colspan="5">No clear records were detected. Please use a clearer PDF or enter records manually.</td></tr>';document.getElementById('pdfCount').textContent=`${records.length} record(s) detected`;document.getElementById('pdfImportConfirm').disabled=!records.length;document.getElementById('pdfImportConfirm').dataset.kind=kind}
 function escapeHtmlPdf(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.addEventListener('DOMContentLoaded',()=>{pdfImportModal=new bootstrap.Modal(document.getElementById('pdfImportModal'));document.getElementById('pdfFileInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return}pdfImportModal.show();document.getElementById('pdfImportConfirm').disabled=true;document.getElementById('pdfPreviewBody').innerHTML='<tr><td>Extracting PDF content...</td></tr>';try{const lines=await extractPdfLines(file);const kind=document.body.dataset.pdfKind;const records=kind==='teachers'?parseTeacherPdf(lines):parseTimetablePdf(lines);setPdfProgress(100,`Finished reading ${file.name}. Please review the detected records.`);renderPdfPreview(kind,records)}catch(err){setPdfProgress(0,err.message||'Could not read this PDF.');document.getElementById('pdfPreviewBody').innerHTML='<tr><td>Unable to extract records from this PDF.</td></tr>';console.error(err)}});document.getElementById('pdfImportConfirm').addEventListener('click',()=>{const kind=document.getElementById('pdfImportConfirm').dataset.kind;if(!pdfParsedRecords.length)return;if(kind==='teachers')importTeacherPdfRecords(pdfParsedRecords);else importTimetablePdfRecords(pdfParsedRecords);pdfImportModal.hide()})});
+
+
+// ===== EduPlus cloud database connection (per logged-in school) =====
+const EDUPLUS_API="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
+function getEduPlusToken(){return localStorage.getItem("eduplus_token")||""}
+function rowsToObjectsForTimetable(rows){
+ if(!Array.isArray(rows)||!rows.length)return [];
+ if(!Array.isArray(rows[0]))return rows;
+ const headers=rows[0].map(x=>String(x||"").trim().toLowerCase());
+ return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>{
+  const o={};headers.forEach((h,i)=>o[h]=r[i]??"");
+  return {day:String(o.day||""),period:String(o.period||""),class:String(o.class||o.section||""),subject:String(o.subject||""),teacher:String(o.teacher||"")};
+ });
+}
+async function cloudGetTimetableData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return}
+ const response=await fetch(EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token));
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not load school data");
+ return data;
+}
+async function loadData(){
+ try{
+  const data=await cloudGetTimetableData();
+  const raw=Array.isArray(data.timetable)?data.timetable:[];
+  timetableData=rowsToObjectsForTimetable(raw).filter(x=>x.day&&x.period!==undefined&&x.class&&x.subject!==undefined&&x.teacher!==undefined);
+  const tr=Array.isArray(data.teachers)?data.teachers:[];
+  teachersData=tr.filter(t=>t&&t.name&&String(t.status||"Active").toLowerCase()==="active");
+  renderTimetable();
+  const note=document.querySelector(".tip-card p");
+  if(note)note.textContent="Your timetable is securely saved to your school's EduPlus account and shared across devices.";
+ }catch(err){
+  timetableData=[];teachersData=[];renderTimetable();
+  const empty=document.getElementById("emptyState");
+  if(empty){empty.hidden=false;empty.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i><strong>Could not load timetable</strong><p>'+escapeHTML(err.message)+'</p>';}
+ }
+}
+async function saveData(){
+ const token=getEduPlusToken();if(!token){location.href="login.html";return false}
+ const response=await fetch(EDUPLUS_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveSchoolData",token,timetable:timetableData})});
+ const data=await response.json();
+ if(data.result!=="success")throw new Error(data.message||"Could not save timetable");
+ return true;
+}
+async function saveClass(e){
+ e.preventDefault();
+ const day=document.getElementById("day").value,period=document.getElementById("period").value,className=document.getElementById("className").value.trim(),subject=document.getElementById("subject").value.trim(),teacher=document.getElementById("teacher").value,index=Number(document.getElementById("editIndex").value);
+ if(!className||!subject||!teacher){alert("Please complete all required fields.");return}
+ const duplicate=timetableData.some((x,i)=>i!==index&&x.day===day&&String(x.period)===String(period)&&String(x.class).toLowerCase()===className.toLowerCase());
+ if(duplicate){alert("This class already has an entry for the selected day and period.");return}
+ const old=[...timetableData],entry={day,period,class:className,subject,teacher};
+ if(index>=0&&timetableData[index])timetableData[index]=entry;else timetableData.push(entry);
+ try{await saveData();selectedDay=day;document.getElementById("dayFilter").value=day;document.getElementById("searchInput").value="";classModal.hide();renderTimetable();}
+ catch(err){timetableData=old;renderTimetable();alert("Save failed: "+err.message)}
+}
+async function deleteEntry(index){
+ const x=timetableData[index];if(!x||!confirm(`Remove ${x.subject} for ${x.class} on ${x.day}?`))return;
+ const old=[...timetableData];timetableData.splice(index,1);
+ try{await saveData();renderTimetable()}catch(err){timetableData=old;renderTimetable();alert("Delete failed: "+err.message)}
+}
+async function importTimetablePdfRecords(records){
+ const old=[...timetableData];let added=0,skipped=0;
+ records.forEach(r=>{const dup=timetableData.some(x=>x.day===r.day&&String(x.period)===String(r.period)&&String(x.class).toLowerCase()===String(r.class).toLowerCase());if(dup){skipped++;return}timetableData.push(r);added++});
+ try{await saveData();selectedDay="all";document.getElementById("dayFilter").value="all";document.getElementById("searchInput").value="";renderTimetable();alert(`${added} timetable record(s) saved to your school account.${skipped?` ${skipped} duplicate(s) skipped.`:""}`)}
+ catch(err){timetableData=old;renderTimetable();alert("PDF import could not be saved: "+err.message)}
+}
 
 </script>
 </body>
