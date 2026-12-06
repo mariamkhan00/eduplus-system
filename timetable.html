@@ -22,7 +22,7 @@
 .nav-label{color:#8297b0;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:14px 12px 9px}
 .side-menu{list-style:none;padding:0;margin:0;overflow-y:auto;flex:1}
 .side-menu li{margin:3px 0}
-.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:13px;font-weight:600;transition:.2s}
+.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:14px;font-weight:600;transition:.2s}
 .side-menu a i{width:19px;text-align:center}
 .side-menu a:hover,.side-menu a.active{background:rgba(255,255,255,.10);color:#fff}
 .side-menu a.active{border-left:3px solid var(--gold)}
@@ -177,22 +177,36 @@ body.dark-mode .brand h2,body.dark-mode .brand small{color:#fff}
   </span>
  </a>
  <div class="nav-label">MAIN MENU</div>
- <a class="nav-link" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
- <a class="nav-link active" href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
- <a class="nav-link" href="timetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
- <a class="nav-link" href="find-substitute.html"><i class="fa-solid fa-user-check"></i> Find Substitute</a>
- <div class="nav-label">MANAGEMENT</div><a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a><a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+ <ul class="side-menu">
+  <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
+  <li><a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a></li>
+  <li><a class="active" href="timetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a></li>
+  <li><a href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li>
+  <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
+  <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+ </ul>
  <div class="sidebar-bottom">
-  <a class="nav-link" href="#" onclick="toggleTheme();return false"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</a>
-  <a class="nav-link" href="#" onclick="confirmLogout();return false"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-  <div class="admin-mini"><div class="avatar" id="adminAvatar">A</div><div><strong id="adminName">Administrator</strong><small id="schoolName">Your School</small></div></div>
+  <div class="sidebar-tools">
+    <button type="button" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</button>
+    <a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+  <div class="admin-mini">
+   <div class="avatar" id="userAvatar">M</div>
+   <div class="admin-details"><strong id="adminName">Administrator</strong><small id="schoolName">School Administrator</small></div>
+  </div>
  </div>
 </aside>
 <main class="main">
- <header class="topbar">
-  <div class="top-left"><button class="icon-btn mobile-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><div class="welcome"><h1>Teachers</h1><p id="welcomeLine">Manage your school's teaching staff records.</p></div></div>
-  <div class="top-actions"><div class="date-pill"><i class="fa-regular fa-calendar me-2"></i><span id="todayDate"></span></div><button class="icon-btn" onclick="loadTeachers()" title="Refresh teachers"><i class="fa-solid fa-rotate" id="refreshIcon"></i></button></div>
- </header>
+<header class="topbar">
+ <div class="top-left">
+  <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+  <div class="page-heading"><h1>Timetable</h1><p id="welcomeSubtitle">Manage your school's weekly class schedule.</p></div>
+ </div>
+ <div class="top-right">
+  <div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div>
+  <button class="round-btn" onclick="loadData()" title="Refresh timetable" aria-label="Refresh timetable"><i class="fa-solid fa-rotate-right"></i></button>
+ </div>
+</header>
 <section class="hero"><div class="hero-inner"><div class="kicker">PLAN · ORGANISE · TEACH</div><h1>Your School, <span style="color:#f2b632">In Sync.</span></h1><p>Create and manage your weekly class timetable in one simple place. Add lessons, assign teachers, filter by day and print a clean schedule for your staff.</p></div><div class="hero-icon"><i class="fa-solid fa-calendar-days"></i></div></section>
 <section class="stats">
  <article class="stat"><span class="stat-icon blue-bg"><i class="fa-solid fa-calendar-check"></i></span><div class="stat-label">Scheduled Classes</div><div class="stat-number" id="totalClasses">0</div><div class="stat-note">Entries in your timetable</div></article>
