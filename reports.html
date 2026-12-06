@@ -1,11 +1,15 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b203b">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reports & Analytics | EduPlus</title>
 <link rel="icon" href="https://raw.githubusercontent.com/mariamkhan00/eduplus-system/main/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 /* ===== DASHBOARD STYLE THEME ===== */
 :root{--navy:#102b4e;--deep:#0b203b;--blue:#1d568b;--gold:#f2b632;--bg:#f4f7fb;--text:#24364b;--muted:#8290a2;--border:#e8edf3;--green:#20a779;--red:#dc5965;--shadow:0 5px 22px rgba(16,43,78,.07)}
@@ -33,22 +37,29 @@
 .admin-details strong{display:block;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-details small{display:block;color:#aebdd0;font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.main{margin-left:264px;min-height:100vh;padding:28px 32px 45px;max-width:calc(100% - 264px)}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
-.welcome h1{font-family:'Playfair Display',serif;font-size:29px;color:var(--navy);margin:0 0 5px}
-.welcome p{font-size:12px;color:var(--muted);margin:0}
-.top-actions{display:flex;align-items:center;gap:12px}
-.icon-btn{border:1px solid var(--border);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
-.date-pill{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--muted);font-size:12px}
-.mobile-toggle{display:none}
+.main{margin-left:264px;min-height:100vh;padding:25px 30px 35px;max-width:calc(100% - 264px)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
+.top-left{display:flex;align-items:center;gap:13px}
+.mobile-toggle{display:none;border:1px solid var(--border);background:#fff;color:var(--navy);width:42px;height:42px;border-radius:12px}
+.breadcrumb-line{font-size:11px;color:#8996a5;margin-bottom:4px}
+.breadcrumb-line span{color:var(--gold-dark);font-weight:800}
+.school-name{font-size:16px;font-weight:800;color:var(--navy);margin:0}
+.top-right{display:flex;align-items:center;gap:12px}
+.date-chip,.profile{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--border);border-radius:30px;padding:9px 13px;color:#627187;font-size:11px;font-weight:700}
+.date-chip i{color:var(--gold-dark)}
+.round-btn{width:41px;height:41px;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800}
+.profile-name{font-size:11px;color:var(--navy);font-weight:800}
+.profile-role{font-size:9px;color:#8a97a7;margin-top:3px}
 
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:27px 30px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px rgba(16,43,78,.13);margin-bottom:20px}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:40px;top:-135px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
-.hero-inner{position:relative;z-index:1;max-width:690px}
-.kicker{color:#f7d47e;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-.hero h1{font-family:"Playfair Display",serif;font-size:clamp(27px,3vw,37px);font-weight:700;margin:0 0 8px;color:#fff}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:29px 32px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px #102b4e22;margin-bottom:21px}
+.hero:after{content:'';position:absolute;width:270px;height:270px;border:1px solid #ffffff20;border-radius:50%;right:25px;top:-155px;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05}
+.hero-inner{position:relative;z-index:1;max-width:700px}
+.kicker{color:#f7d47e;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:9px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(27px,3vw,38px);font-weight:700;margin:0 0 9px}
+.hero h1 span{color:var(--gold)}
 .hero p{font-size:12px;line-height:1.7;color:#d8e4ef;max-width:570px;margin:0}
-.hero-icon{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--gold);font-size:43px}
+.hero-icon{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:115px;height:115px;border-radius:50%;background:#ffffff12;border:1px solid #ffffff25;display:grid;place-items:center;color:var(--gold);font-size:48px}
 
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:17px}
 .toolbar-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -60,21 +71,21 @@
 
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 13px}
 .section-heading h2{font-size:16px;font-weight:800;color:var(--navy);margin:0}
-.section-heading p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.section-heading p{font-size:10px;color:#8a97a7;margin:4px 0 0}
 
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.stat{background:#fff;border:1px solid var(--border);border-radius:15px;padding:16px;box-shadow:var(--shadow)}
+.stat{background:#fff;border:1px solid var(--border);border-radius:15px;padding:16px;box-shadow:0 5px 18px #102b4e08}
 .stat-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center}
-.blue-bg{background:#e8f1fc;color:var(--blue)}
-.gold-bg{background:#fff5dc;color:#c38b12}
-.green-bg{background:#e4f7ef;color:var(--green)}
-.red-bg{background:#fff0ef;color:#dc5965}
-.stat-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:10px}
+.blue-bg{background:#eaf2fa;color:#1d568b}
+.gold-bg{background:#fff4d9;color:#b77d06}
+.green-bg{background:#eaf6ef;color:#258158}
+.red-bg{background:#fff0ef;color:#d65b57}
+.stat-label{font-size:10px;color:#7d8a99;font-weight:700;margin-top:10px}
 .stat-number{font-size:26px;color:var(--navy);font-weight:800;line-height:1.2}
 .stat-note{font-size:9px;color:#8996a5;margin-top:3px}
 
 .grid-two{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}
-.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 5px 18px #102b4e08;min-width:0}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
 .panel-head h3{font-size:13px;font-weight:800;color:var(--navy);margin:0}
 .panel-head span{font-size:9px;color:#8996a5}
@@ -95,25 +106,65 @@
 .status-line.loading{background:#eef4fa;color:#315d85}
 .report-head-print{display:none}
 
-body.dark-mode{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark-mode,body.dark-mode .main{background:var(--bg);color:var(--text)}body.dark-mode .panel,body.dark-mode .stat,body.dark-mode .toolbar,body.dark-mode .date-pill,body.dark-mode .round-btn,body.dark-mode .mobile-toggle,body.dark-mode .filter,body.dark-mode .btn-outline{background:#17283b;border-color:#2a3b50;color:var(--text)}body.dark-mode .welcome h1,body.dark-mode .stat-number,body.dark-mode .panel-head h3,body.dark-mode .teacher-name,body.dark-mode .field-label,body.dark-mode .school-name{color:#e8eff8}body.dark-mode th{background:#20344a;color:#c4d1df}body.dark-mode td{border-color:#2a3b50}body.dark-mode .note{background:#1c3550;border-color:#42516a;color:#bfccda}body.dark-mode .note strong{color:#f2f6fb}body.dark-mode .btn-close{filter:invert(1)}
+body.dark-mode{--bg:#0b203b;--ink:#eaf0f6;--line:#29415c;background:var(--bg);color:#eaf0f6}
+body.dark-mode .stat,body.dark-mode .toolbar,body.dark-mode .panel,body.dark-mode .date-chip,body.dark-mode .profile,body.dark-mode .round-btn,body.dark-mode .mobile-toggle,body.dark-mode .filter,body.dark-mode .btn-outline{background:#102b4e;border-color:#29415c;color:#eaf0f6}
+body.dark-mode .school-name,body.dark-mode .section-heading h2,body.dark-mode .panel-head h3,body.dark-mode .stat-number,body.dark-mode .report-table strong{color:#f2f6fb}
+body.dark-mode .stat-label,body.dark-mode .stat-note,body.dark-mode .section-heading p,body.dark-mode .report-table td{color:#afbdcb}
+body.dark-mode .report-table td,body.dark-mode .report-table th{border-color:#29415c}
+body.dark-mode .note{background:#1c3550;border-color:#42516a;color:#bfccda}
+body.dark-mode .note strong{color:#f2f6fb}
 
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.main{padding:22px}.grid-two{grid-template-columns:1fr}}
 @media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;max-width:100%;padding:18px}.mobile-toggle{display:grid;place-items:center}}
 @media(max-width:600px){.main{padding:13px}.topbar{align-items:flex-start;margin-bottom:17px}.date-chip{display:none}.profile-name,.profile-role{display:none}.hero{padding:23px 20px}.hero h1{font-size:29px;max-width:250px}.hero p{max-width:270px}.hero-icon{width:78px;height:78px;font-size:31px;right:12px;opacity:.45}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px}.stat-number{font-size:22px}.toolbar-group{width:100%}.filter{flex:1;min-width:0}.section-heading{align-items:flex-start}.panel{padding:14px}}
 @media print{@page{size:A4 landscape;margin:12mm}body{background:#fff!important;color:#111!important;font-size:10pt}.sidebar,.topbar,.hero,.toolbar,.no-print,.footer-note,.status-line{display:none!important}.main{margin:0!important;padding:0!important;max-width:100%!important}.report-head-print{display:block!important;margin-bottom:18px;border-bottom:2px solid #102b4e;padding-bottom:10px}.report-head-print h1{font:700 22pt 'Playfair Display',serif;color:#102b4e;margin:0}.report-head-print p{font:9pt 'DM Sans',sans-serif;color:#555;margin:5px 0}.section-heading{margin:12px 0 8px!important}.stats{grid-template-columns:repeat(4,1fr)!important;gap:8px}.stat,.panel{box-shadow:none!important;break-inside:avoid;border:1px solid #ddd!important}.stat{padding:9px!important}.stat-number{font-size:18pt!important}.grid-two{grid-template-columns:1.2fr 1fr!important;gap:10px}.chart-wrap{height:190px!important}.panel{padding:12px!important}.report-table th,.report-table td{color:#222!important;border-color:#ddd!important}.note{display:none!important}}
-</style></head><body>
-<div class="overlay" id="overlay" onclick="closeSidebar()"></div><aside class="sidebar" id="sidebar"><a class="brand" href="dashboard.html"><span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span><span><span class="brand-name">EduPlus</span><span class="brand-sub">SMART SCHOOL SYSTEM</span></span></a><div class="menu-label">MAIN MENU</div><ul class="side-menu"><li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> Dashboard</a></li><li><a href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li><li><a href="teachers.html"><i class="fa-solid fa-users"></i> All Teachers</a></li><li><a href="timetable.html"><i class="fa-regular fa-calendar-days"></i> Timetable</a></li><li><a class="active" href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports &amp; Analytics</a></li><li><a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings</a></li><div class="menu-label">ACCOUNT</div><li><a href="index.html"><i class="fa-solid fa-globe"></i> Visit Website</a></li><li><a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li></ul><div class="side-bottom"><div class="help-card"><i class="fa-regular fa-envelope"></i><strong>Need assistance?</strong><p>Understand school activity and keep your records organised.</p><a href="index.html#contact">Contact Us <i class="fa-solid fa-arrow-right"></i></a></div></div></aside>
-<main class="main"><header class="topbar"><div class="top-left"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="breadcrumb-line">Workspace / <span>Reports &amp; Analytics</span></div><h2 class="school-name" id="schoolName">Your School</h2></div></div><div class="top-right"><div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div><button class="round-btn" onclick="toggleTheme()" title="Toggle theme"><i class="fa-regular fa-moon" id="theme-icon"></i></button><div class="profile"><div class="avatar" id="userAvatar">A</div><div><div class="profile-name" id="adminName">Administrator</div><div class="profile-role">School Administrator</div></div></div></div></header>
-<section class="hero"><div class="hero-inner"><div class="kicker">INSIGHTS · PERFORMANCE · PROGRESS</div><h1>Your School Data. <span>Clear Insights.</span></h1><p>Live reports generated from the teachers and timetable uploaded to your EduPlus dashboard.</p></div><div class="hero-icon"><i class="fa-solid fa-chart-line"></i></div></section>
-<div class="status-line loading" id="dataStatus"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading your school's latest dashboard data...</div>
-<div class="toolbar no-print"><div class="toolbar-group"><select class="filter" id="periodFilter" onchange="refreshReports()"><option value="all">All timetable records</option><option value="current">Current week</option></select><select class="filter" id="classFilter" onchange="refreshReports()"><option value="all">All classes</option></select></div><div class="toolbar-group"><button class="btn-outline" onclick="loadCloudData()"><i class="fa-solid fa-rotate"></i> Refresh Data</button><button class="btn-gold" onclick="printReport()"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button></div></div>
-<div class="report-head-print"><h1 id="printSchool">EduPlus School Report</h1><p id="printSubtitle">Teachers and timetable analytics</p><p id="printGenerated"></p></div>
-<div class="section-heading"><div><h2>School Overview</h2><p>Summary calculated from your dashboard's uploaded records</p></div></div><section class="stats"><article class="stat"><span class="stat-icon blue-bg"><i class="fa-solid fa-users"></i></span><div class="stat-label">Total Teachers</div><div class="stat-number" id="totalTeachers">0</div><div class="stat-note">Uploaded teacher records</div></article><article class="stat"><span class="stat-icon green-bg"><i class="fa-solid fa-user-check"></i></span><div class="stat-label">Active Teachers</div><div class="stat-number" id="activeTeachers">0</div><div class="stat-note">Status marked active</div></article><article class="stat"><span class="stat-icon gold-bg"><i class="fa-solid fa-book-open"></i></span><div class="stat-label">Total Lessons</div><div class="stat-number" id="totalLessons">0</div><div class="stat-note">Timetable entries excluding free periods</div></article><article class="stat"><span class="stat-icon red-bg"><i class="fa-regular fa-clock"></i></span><div class="stat-label">Free Periods</div><div class="stat-number" id="freePeriods">0</div><div class="stat-note">Timetable entries marked “-”</div></article></section>
-<div class="section-heading"><div><h2>Timetable Analytics</h2><p>Distribution calculated from the uploaded timetable</p></div></div><section class="grid-two"><article class="panel"><div class="panel-head"><h3><i class="fa-solid fa-chart-column" style="color:var(--gold-dark);margin-right:7px"></i> Lessons by Day</h3><span>Selected records</span></div><div class="chart-wrap"><canvas id="dayChart"></canvas></div></article><article class="panel"><div class="panel-head"><h3><i class="fa-solid fa-chart-pie" style="color:var(--gold-dark);margin-right:7px"></i> Lesson / Free Periods</h3><span>Selected records</span></div><div class="chart-wrap short"><canvas id="freeChart"></canvas></div></article></section>
-<div class="section-heading"><div><h2>Class-wise Timetable Summary</h2><p>Lessons for each class</p></div></div><section class="panel"><div class="chart-wrap"><canvas id="classChart"></canvas></div></section>
-<div class="section-heading"><div><h2>Teacher Workload</h2><p>Lesson count calculated from the uploaded timetable</p></div><span class="panel-head" style="margin:0"><span id="teacherCountLabel">0 teachers</span></span></div><section class="panel"><div class="table-wrap"><table class="report-table"><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>STATUS</th><th>LESSONS</th></tr></thead><tbody id="teacherRows"><tr><td colspan="4" class="empty">Loading dashboard data...</td></tr></tbody></table></div></section>
-<div class="section-heading"><div><h2>Timetable Records</h2><p>Detailed view of the same timetable uploaded on the dashboard</p></div><span class="panel-head" style="margin:0"><span id="recordCount">0 records</span></span></div><section class="panel"><div class="table-wrap"><table class="report-table"><thead><tr><th>DAY</th><th>CLASS</th><th>PERIOD</th><th>SUBJECT</th><th>TEACHER</th></tr></thead><tbody id="logRows"><tr><td colspan="5" class="empty">Loading dashboard data...</td></tr></tbody></table></div></section>
-<div class="note"><strong><i class="fa-solid fa-circle-info me-1"></i> Data source:</strong> This page reads the logged-in school's teacher and timetable records directly from the EduPlus Google Apps Script backend using the same session token as the dashboard. It does not use old sample data or browser localStorage. Historical substitution analytics will appear only after substitution events are stored by the system.</div><footer class="footer-note">© 2026 EduPlus · Smart School Management System</footer></main>
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="dashboard.html">
+  <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+  <span>
+    <h2>EduPlus</h2>
+    <small>SMART SCHOOL SYSTEM</small>
+  </span>
+ </a>
+ <div class="nav-label">MAIN MENU</div>
+ <ul class="side-menu">
+  <li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> Dashboard</a></li>
+  <li><a href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li>
+  <li><a href="teachers.html"><i class="fa-solid fa-users"></i> All Teachers</a></li>
+  <li><a href="timetable.html"><i class="fa-regular fa-calendar-days"></i> Timetable</a></li>
+  <li><a class="active" href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports &amp; Analytics</a></li>
+  <li><a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings</a></li>
+ </ul>
+ <div class="sidebar-bottom">
+  <div class="sidebar-tools">
+    <button type="button" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</button>
+    <a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+  </div>
+  <div class="admin-mini">
+   <div class="avatar" id="userAvatar">M</div>
+   <div class="admin-details"><strong id="adminName">Administrator</strong><small id="schoolName">School Administrator</small></div>
+  </div>
+ </div>
+</aside>
+<main class="main">
+ <header class="topbar">
+  <div class="top-left"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="breadcrumb-line">Workspace / <span>Reports &amp; Analytics</span></div><h2 class="school-name" id="schoolNameDisplay">Your School</h2></div></div>
+  <div class="top-right"><div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div><button class="round-btn" onclick="toggleTheme()" title="Toggle theme"><i class="fa-regular fa-moon" id="theme-icon"></i></button><div class="profile"><div class="avatar" id="profileAvatar">A</div><div><div class="profile-name" id="profileName">Administrator</div><div class="profile-role">School Administrator</div></div></div></div>
+ </header>
+ <section class="hero"><div class="hero-inner"><div class="kicker">INSIGHTS · PERFORMANCE · PROGRESS</div><h1>Your School Data. <span>Clear Insights.</span></h1><p>Live reports generated from the teachers and timetable uploaded to your EduPlus dashboard.</p></div><div class="hero-icon"><i class="fa-solid fa-chart-line"></i></div></section>
+ <div class="status-line loading" id="dataStatus"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading your school's latest dashboard data...</div>
+ <div class="toolbar no-print"><div class="toolbar-group"><select class="filter" id="periodFilter" onchange="refreshReports()"><option value="all">All timetable records</option><option value="current">Current week</option></select><select class="filter" id="classFilter" onchange="refreshReports()"><option value="all">All classes</option></select></div><div class="toolbar-group"><button class="btn-outline" onclick="loadCloudData()"><i class="fa-solid fa-rotate"></i> Refresh Data</button><button class="btn-gold" onclick="printReport()"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button></div></div>
+ <div class="report-head-print"><h1 id="printSchool">EduPlus School Report</h1><p id="printSubtitle">Teachers and timetable analytics</p><p id="printGenerated"></p></div>
+ <div class="section-heading"><div><h2>School Overview</h2><p>Summary calculated from your dashboard's uploaded records</p></div></div><section class="stats"><article class="stat"><span class="stat-icon blue-bg"><i class="fa-solid fa-users"></i></span><div class="stat-label">Total Teachers</div><div class="stat-number" id="totalTeachers">0</div><div class="stat-note">Uploaded teacher records</div></article><article class="stat"><span class="stat-icon green-bg"><i class="fa-solid fa-user-check"></i></span><div class="stat-label">Active Teachers</div><div class="stat-number" id="activeTeachers">0</div><div class="stat-note">Status marked active</div></article><article class="stat"><span class="stat-icon gold-bg"><i class="fa-solid fa-book-open"></i></span><div class="stat-label">Total Lessons</div><div class="stat-number" id="totalLessons">0</div><div class="stat-note">Timetable entries excluding free periods</div></article><article class="stat"><span class="stat-icon red-bg"><i class="fa-regular fa-clock"></i></span><div class="stat-label">Free Periods</div><div class="stat-number" id="freePeriods">0</div><div class="stat-note">Timetable entries marked “-”</div></article></section>
+ <div class="section-heading"><div><h2>Timetable Analytics</h2><p>Distribution calculated from the uploaded timetable</p></div></div><section class="grid-two"><article class="panel"><div class="panel-head"><h3><i class="fa-solid fa-chart-column" style="color:var(--gold-dark);margin-right:7px"></i> Lessons by Day</h3><span>Selected records</span></div><div class="chart-wrap"><canvas id="dayChart"></canvas></div></article><article class="panel"><div class="panel-head"><h3><i class="fa-solid fa-chart-pie" style="color:var(--gold-dark);margin-right:7px"></i> Lesson / Free Periods</h3><span>Selected records</span></div><div class="chart-wrap short"><canvas id="freeChart"></canvas></div></article></section>
+ <div class="section-heading"><div><h2>Class-wise Timetable Summary</h2><p>Lessons for each class</p></div></div><section class="panel"><div class="chart-wrap"><canvas id="classChart"></canvas></div></section>
+ <div class="section-heading"><div><h2>Teacher Workload</h2><p>Lesson count calculated from the uploaded timetable</p></div><span class="panel-head" style="margin:0"><span id="teacherCountLabel">0 teachers</span></span></div><section class="panel"><div class="table-wrap"><table class="report-table"><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>STATUS</th><th>LESSONS</th></tr></thead><tbody id="teacherRows"><tr><td colspan="4" class="empty">Loading dashboard data...</td></tr></tbody></table></div></section>
+ <div class="section-heading"><div><h2>Timetable Records</h2><p>Detailed view of the same timetable uploaded on the dashboard</p></div><span class="panel-head" style="margin:0"><span id="recordCount">0 records</span></span></div><section class="panel"><div class="table-wrap"><table class="report-table"><thead><tr><th>DAY</th><th>CLASS</th><th>PERIOD</th><th>SUBJECT</th><th>TEACHER</th></tr></thead><tbody id="logRows"><tr><td colspan="5" class="empty">Loading dashboard data...</td></tr></tbody></table></div></section>
+ <div class="note"><strong><i class="fa-solid fa-circle-info me-1"></i> Data source:</strong> This page reads the logged-in school's teacher and timetable records directly from the EduPlus Google Apps Script backend using the same session token as the dashboard. It does not use old sample data or browser localStorage. Historical substitution analytics will appear only after substitution events are stored by the system.</div><footer class="footer-note">© 2026 EduPlus · Smart School Management System</footer></main>
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec';let teachers=[],timetable=[],dayChart=null,freeChart=null,classChart=null;
 function safeParse(v){try{return JSON.parse(v)}catch(e){return null}}
@@ -121,7 +172,7 @@ function getCell(row,keys,index){if(Array.isArray(row))return row[index]??'';if(
 function normalizeTeacher(r){return{id:String(getCell(r,['Teacher ID','id'],0)||''),name:String(getCell(r,['Teacher Name','name','teacher'],1)||'').trim(),subject:String(getCell(r,['Subject','Subjects','subject'],2)||''),available:String(getCell(r,['Available as Substitute','Available','Substitute'],3)||''),status:String(getCell(r,['Status','status'],4)||'Active')}}
 function normalizeSlot(r){return{teacher:String(getCell(r,['Teacher','Teacher Name','teacher'],0)||'').trim(),className:String(getCell(r,['Class','Class Section','class','section'],1)||'').trim(),day:String(getCell(r,['Day','day'],2)||'').trim(),period:String(getCell(r,['Period','period'],3)||'').trim(),subject:String(getCell(r,['Subject','subject'],4)||'').trim()}}
 function setStatus(msg,type='loading'){const el=document.getElementById('dataStatus');el.className='status-line '+type;el.innerHTML=(type==='loading'?'<i class="fa-solid fa-spinner fa-spin me-2"></i>':type==='error'?'<i class="fa-solid fa-triangle-exclamation me-2"></i>':'<i class="fa-solid fa-circle-check me-2"></i>')+msg}
-async function loadCloudData(){const token=localStorage.getItem('eduplus_token');if(!token){setStatus('Login session not found. Please log in again to load your school data.','error');return}setStatus('Loading your school’s latest dashboard data...');try{const response=await fetch(API_URL+'?action=getSchoolData&token='+encodeURIComponent(token),{method:'GET',redirect:'follow'});if(!response.ok)throw new Error('Server response '+response.status);const data=await response.json();if(data.result!=='success')throw new Error(data.message||'Unable to load school data. Please log in again.');teachers=(Array.isArray(data.teachers)?data.teachers:[]).map(normalizeTeacher).filter(t=>t.name);timetable=(Array.isArray(data.timetable)?data.timetable:[]).map(normalizeSlot).filter(r=>r.className||r.teacher||r.subject||r.period);if(data.schoolName)document.getElementById('schoolName').textContent=data.schoolName;const u=safeParse(localStorage.getItem('eduplus_user'))||{};const admin=data.adminName||u.name||u.adminName||'Administrator';document.getElementById('adminName').textContent=admin;document.getElementById('userAvatar').textContent=admin.trim().charAt(0).toUpperCase()||'A';if(data.schoolName)document.getElementById('printSchool').textContent=data.schoolName+' — School Report';populateClassFilter();refreshReports();setStatus('Live data loaded successfully from your EduPlus dashboard.','success')}catch(err){console.error(err);setStatus(err.message||'Could not connect to the school data server.','error');document.getElementById('teacherRows').innerHTML='<tr><td colspan="4" class="empty">Unable to load teacher records.</td></tr>';document.getElementById('logRows').innerHTML='<tr><td colspan="5" class="empty">Unable to load timetable records.</td></tr>'}}
+async function loadCloudData(){const token=localStorage.getItem('eduplus_token');if(!token){setStatus('Login session not found. Please log in again to load your school data.','error');return}setStatus('Loading your school’s latest dashboard data...');try{const response=await fetch(API_URL+'?action=getSchoolData&token='+encodeURIComponent(token),{method:'GET',redirect:'follow'});if(!response.ok)throw new Error('Server response '+response.status);const data=await response.json();if(data.result!=='success')throw new Error(data.message||'Unable to load school data. Please log in again.');teachers=(Array.isArray(data.teachers)?data.teachers:[]).map(normalizeTeacher).filter(t=>t.name);timetable=(Array.isArray(data.timetable)?data.timetable:[]).map(normalizeSlot).filter(r=>r.className||r.teacher||r.subject||r.period);if(data.schoolName)document.getElementById('schoolNameDisplay').textContent=data.schoolName;const u=safeParse(localStorage.getItem('eduplus_user'))||{};const admin=data.adminName||u.name||u.adminName||'Administrator';document.getElementById('profileName').textContent=admin;document.getElementById('profileAvatar').textContent=admin.trim().charAt(0).toUpperCase()||'A';if(data.schoolName)document.getElementById('printSchool').textContent=data.schoolName+' — School Report';populateClassFilter();refreshReports();setStatus('Live data loaded successfully from your EduPlus dashboard.','success')}catch(err){console.error(err);setStatus(err.message||'Could not connect to the school data server.','error');document.getElementById('teacherRows').innerHTML='<tr><td colspan="4" class="empty">Unable to load teacher records.</td></tr>';document.getElementById('logRows').innerHTML='<tr><td colspan="5" class="empty">Unable to load timetable records.</td></tr>'}}
 function populateClassFilter(){const s=document.getElementById('classFilter'),old=s.value,classes=[...new Set(timetable.map(x=>x.className).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));s.innerHTML='<option value="all">All classes</option>'+classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');if(classes.includes(old))s.value=old}
 function filteredSlots(){const c=document.getElementById('classFilter').value;let rows=timetable.filter(r=>c==='all'||r.className===c);if(document.getElementById('periodFilter').value==='current'){const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],work=['Monday','Tuesday','Wednesday','Thursday','Friday'],today=names[new Date().getDay()],idx=work.includes(today)?work.indexOf(today):0,week=work.slice(idx).concat(work.slice(0,idx));rows=rows.filter(r=>week.includes(r.day))}return rows}
 function isFree(r){return r.subject.trim()==='-'||r.teacher.trim()==='-'}function refreshReports(){const rows=filteredSlots(),lessons=rows.filter(r=>!isFree(r)),free=rows.filter(isFree),active=teachers.filter(t=>/active/i.test(t.status)&&!/inactive/i.test(t.status));document.getElementById('totalTeachers').textContent=teachers.length;document.getElementById('activeTeachers').textContent=active.length;document.getElementById('totalLessons').textContent=lessons.length;document.getElementById('freePeriods').textContent=free.length;document.getElementById('teacherCountLabel').textContent=teachers.length+' teachers';document.getElementById('recordCount').textContent=rows.length+' records';renderTeachers(lessons);renderTimetable(rows);buildCharts(rows,lessons,free)}
@@ -130,5 +181,7 @@ function renderTimetable(rows){const days=['Monday','Tuesday','Wednesday','Thurs
 function buildCharts(rows,lessons,free){if(typeof Chart==='undefined')return;const days=['Monday','Tuesday','Wednesday','Thursday','Friday'],dayCounts=days.map(d=>lessons.filter(r=>r.day.toLowerCase()===d.toLowerCase()).length),classes=[...new Set(rows.map(r=>r.className).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),classCounts=classes.map(c=>lessons.filter(r=>r.className===c).length);[dayChart,freeChart,classChart].forEach(c=>c?.destroy());dayChart=new Chart(document.getElementById('dayChart'),{type:'bar',data:{labels:days,datasets:[{label:'Lessons',data:dayCounts,backgroundColor:'#1d568b',borderRadius:7,maxBarThickness:38}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false}}}}});freeChart=new Chart(document.getElementById('freeChart'),{type:'doughnut',data:{labels:['Lessons','Free periods'],datasets:[{data:[lessons.length,free.length],backgroundColor:['#1d568b','#f2b632'],borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:10}}}}}});classChart=new Chart(document.getElementById('classChart'),{type:'bar',data:{labels:classes,datasets:[{label:'Lessons',data:classCounts,backgroundColor:'#d99a12',borderRadius:7,maxBarThickness:35}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false}}}}})}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function printReport(){document.getElementById('printSubtitle').textContent='Teachers: '+teachers.length+' · Timetable records: '+filteredSlots().length;document.getElementById('printGenerated').textContent='Generated: '+new Date().toLocaleString();window.print()}
 function applyTheme(t){document.body.classList.toggle('dark-mode',t==='dark');const i=document.getElementById('theme-icon');if(i){i.classList.toggle('fa-moon',t!=='dark');i.classList.toggle('fa-sun',t==='dark')}localStorage.setItem('eduplus_theme',t)}function toggleTheme(){applyTheme(document.body.classList.contains('dark-mode')?'light':'dark')}function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}function confirmLogout(){return confirm('Are you sure you want to log out?')}
-document.addEventListener('DOMContentLoaded',()=>{const now=new Date();document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);const u=safeParse(localStorage.getItem('eduplus_user'))||{};if(u.name||u.adminName){const n=u.name||u.adminName;document.getElementById('adminName').textContent=n;document.getElementById('userAvatar').textContent=n.trim().charAt(0).toUpperCase()||'A'}if(u.school_name)document.getElementById('schoolName').textContent=u.school_name;if(localStorage.getItem('eduplus_theme')==='dark')applyTheme('dark');loadCloudData()});
-</script></body></html>
+document.addEventListener('DOMContentLoaded',()=>{const now=new Date();document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);const u=safeParse(localStorage.getItem('eduplus_user'))||{};if(u.name||u.adminName){const n=u.name||u.adminName;document.getElementById('profileName').textContent=n;document.getElementById('profileAvatar').textContent=n.trim().charAt(0).toUpperCase()||'A'}if(u.school_name)document.getElementById('schoolNameDisplay').textContent=u.school_name;if(localStorage.getItem('eduplus_theme')==='dark')applyTheme('dark');loadCloudData()});
+</script>
+</body>
+</html>
