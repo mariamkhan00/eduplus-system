@@ -52,14 +52,7 @@
 /* ==================================== */
 
 .mobile-toggle{display:none}
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:27px 30px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px rgba(16,43,78,.13);margin-bottom:20px}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:40px;top:-135px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
-.hero-inner{position:relative;z-index:1;max-width:690px}
 .kicker{color:#f7d47e;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-.hero h1{font-family:"Playfair Display",serif;font-size:clamp(27px,3vw,37px);font-weight:700;margin:0 0 8px;color:#fff}
-.hero p{font-size:12px;line-height:1.7;color:#d8e4ef;max-width:570px;margin:0}
-.hero-icon{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--gold);font-size:43px}
-
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
 .stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow)}
 .stat-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:17px}
@@ -196,11 +189,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-
 .top-actions{display:flex;align-items:center;gap:12px}.date-pill{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--muted);font-size:12px}
 .icon-btn,.round-btn{border:1px solid var(--border);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:10px;display:inline-grid;place-items:center;cursor:pointer}
 .mobile-toggle{display:none}
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:27px 30px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px rgba(16,43,78,.13);margin-bottom:20px}
-.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:40px;top:-135px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
-.hero-inner{position:relative;z-index:1;max-width:690px}.kicker{color:#f7d47e;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(27px,3vw,37px);font-weight:700;margin:0 0 8px;color:#fff}.hero p{font-size:12px;line-height:1.7;color:#d8e4ef;max-width:570px;margin:0}
-.hero-icon{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--gold);font-size:43px}
+.kicker{color:#f7d47e;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
 .stat,.toolbar,.table-card{background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow)}
 .stat{padding:18px 19px}.stat-label{font-size:12px;color:var(--muted);font-weight:600;margin-top:14px}.stat-number{font-size:29px;font-weight:800;color:var(--navy);line-height:1.2}.stat-note{font-size:10px;color:#9aa7b6;margin-top:6px}
@@ -220,7 +209,7 @@ body.dark-mode .pdf-preview-table th{background:#20344a;color:#c4d1df}body.dark-
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;max-width:100%;padding:20px}.mobile-toggle{display:inline-grid;place-items:center}}
 @media(max-width:650px){.main{padding:14px}.welcome h1{font-size:24px}.date-pill{display:none}.stats{grid-template-columns:1fr 1fr}.week-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:500px){.stats{grid-template-columns:1fr}.hero{padding:23px 20px}.hero-icon{right:15px;opacity:.45}}
+@media(max-width:500px){.stats{grid-template-columns:1fr}}
 @media print{.sidebar,.topbar,.hero,.stats,.section-head,.toolbar,.tip-card,.footer-note,.action-col{display:none!important}.main{margin:0;max-width:100%;padding:0}.table-card{border:0;box-shadow:none}.schedule-table{min-width:0}.schedule-table th,.schedule-table td{color:#111!important}}
 
 </style>
@@ -248,7 +237,7 @@ body.dark-mode .pdf-preview-table th{background:#20344a;color:#c4d1df}body.dark-
   <div class="d-flex align-items-start gap-3"><button class="icon-btn mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div class="welcome"><h1>Timetable</h1><p>Manage your school's weekly class schedule.</p></div></div>
   <div class="top-actions"><div class="date-pill"><i class="fa-regular fa-calendar me-2"></i><span id="todayDate">Today</span></div><button class="icon-btn" onclick="loadData();renderTimetable()" title="Refresh timetable" aria-label="Refresh timetable"><i class="fa-solid fa-rotate-right"></i></button></div>
  </header>
-<section class="hero"><div class="hero-inner"><div class="kicker">PLAN · ORGANISE · TEACH</div><h1>Your School, <span style="color:#f2b632">In Sync.</span></h1><p>Create and manage your weekly class timetable in one simple place. Add lessons, assign teachers, filter by day and print a clean schedule for your staff.</p></div><div class="hero-icon"><i class="fa-solid fa-calendar-days"></i></div></section>
+
 <section class="stats">
  <article class="stat"><span class="stat-icon blue-bg"><i class="fa-solid fa-calendar-check"></i></span><div class="stat-label">Scheduled Classes</div><div class="stat-number" id="totalClasses">0</div><div class="stat-note">Entries in your timetable</div></article>
  <article class="stat"><span class="stat-icon green-bg"><i class="fa-solid fa-user-tie"></i></span><div class="stat-label">Teachers Assigned</div><div class="stat-number" id="assignedTeachers">0</div><div class="stat-note">Different teachers on schedule</div></article>
