@@ -1,271 +1,2062 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Find available teacher substitutes with EduPlus Smart School Management.">
+<meta name="description" content="Find available teacher substitutes with EduPlus.">
 <meta name="theme-color" content="#102b4e">
-<title>Find Substitute | EduPlus</title>
+<title>EduPlus | Find Substitute</title>
+
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/mariamkhan00/eduplus-system/main/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
 <style>
-/* ===== DASHBOARD STYLE THEME ===== */
-:root{--navy:#102b4e;--deep:#0b203b;--blue:#1d568b;--gold:#f2b632;--bg:#f4f7fb;--text:#24364b;--muted:#8290a2;--border:#e8edf3;--green:#20a779;--red:#dc5965;--shadow:0 5px 22px rgba(16,43,78,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button{font-family:inherit}
-.sidebar{width:264px;position:fixed;inset:0 auto 0 0;background:var(--deep);color:#fff;padding:25px 18px;z-index:1000;display:flex;flex-direction:column;transition:.3s}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 10px 30px;text-decoration:none;color:#fff}
-.brand-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:var(--gold);color:var(--deep);font-size:20px}
-.brand h2{font-family:'Playfair Display',serif;font-size:23px;margin:0;color:#fff}
-.brand small{color:#b7c4d5;font-size:10px;letter-spacing:2px}
-.nav-label{color:#8297b0;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:14px 12px 9px}
-.side-menu{list-style:none;padding:0;margin:0;overflow-y:auto;flex:1}
-.side-menu li{margin:3px 0}
-.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:14px;font-weight:600;transition:.2s}
-.side-menu a i{width:19px;text-align:center}
-.side-menu a:hover,.side-menu a.active{background:rgba(255,255,255,.10);color:#fff}
-.side-menu a.active{border-left:3px solid var(--gold)}
-.sidebar-bottom{margin-top:auto;padding-top:15px;border-top:1px solid rgba(255,255,255,.13)}
-.sidebar-tools{display:grid;gap:5px;margin-bottom:15px}
-.sidebar-tools button,.sidebar-tools a{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c3d0df;text-decoration:none;padding:10px 14px;border-radius:8px;font:600 13px "DM Sans",sans-serif;text-align:left;cursor:pointer;transition:.2s}
-.sidebar-tools button:hover,.sidebar-tools a:hover{background:rgba(255,255,255,.08);color:#fff}
-.sidebar-tools i{width:19px;text-align:center}
-.admin-mini{display:flex;align-items:center;gap:10px;padding:10px 9px 4px}
-.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--deep);font-weight:800;flex-shrink:0}
-.admin-details{min-width:0}
-.admin-details strong{display:block;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.admin-details small{display:block;color:#aebdd0;font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root{
+--navy:#102b4e;
+--deep:#0b203b;
+--blue:#1d568b;
+--gold:#f2b632;
+--bg:#f4f7fb;
+--text:#24364b;
+--muted:#8290a2;
+--border:#e8edf3;
+--green:#20a779;
+--red:#dc5965;
+--shadow:0 5px 22px rgba(16,43,78,.07);
+}
 
-.main{margin-left:264px;min-height:100vh;padding:25px 28px 32px;max-width:calc(100% - 264px)}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px}
-.top-left{display:flex;align-items:center;gap:12px}
-.mobile-toggle{display:none;border:1px solid var(--border);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:11px}
-.page-title{font-family:"Playfair Display",serif;color:var(--navy);font-size:27px;font-weight:700;margin:0}
-.page-subtitle{font-size:10px;color:var(--muted);margin:4px 0 0}
-.top-right{display:flex;align-items:center;gap:10px}
-.date-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:#7d8a9a;font-size:10px;font-weight:600}
-.round-btn{width:39px;height:39px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+*{box-sizing:border-box}
 
-.hero{position:relative;overflow:hidden;border-radius:16px;padding:23px 25px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 12px 28px rgba(16,43,78,.12);margin-bottom:20px}
-.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.1);border-radius:50%}
-.hero:before{width:280px;height:280px;right:-65px;top:-160px}
-.hero:after{width:205px;height:205px;right:65px;bottom:-155px}
-.hero-content{position:relative;z-index:1;max-width:700px}
-.kicker{color:#f7d47e;font-size:9px;letter-spacing:2px;font-weight:800;margin-bottom:8px}
-.hero-title{font-size:clamp(25px,2.8vw,34px);font-weight:700;line-height:1.15;margin:0 0 8px}
-.hero-title span{color:var(--gold)}
-.hero-copy{font-size:11px;line-height:1.7;color:#d8e4ef;max-width:590px;margin:0}
-.hero-art{position:absolute;right:8%;top:50%;transform:translateY(-50%);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:var(--gold);font-size:47px}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+}
 
-.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 12px}
-.section-heading h2{font-family:"DM Sans",sans-serif;color:var(--navy);font-size:15px;font-weight:800;margin:0}
-.section-heading p{font-size:9px;color:var(--muted);margin:4px 0 0}
-.eyebrow-tag{font-size:8px;color:#9a6a06;background:#fff4d9;padding:7px 10px;border-radius:20px;font-weight:800;letter-spacing:.5px}
+button{font-family:inherit}
+a{text-decoration:none}
 
-.workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:16px}
-.step{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 3px 12px rgba(16,43,78,.025)}
-.step-num{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#fff4d9;color:#a97708;display:grid;place-items:center;font-size:11px;font-weight:800}
-.step strong{display:block;color:var(--navy);font-size:9px}
-.step small{display:block;color:var(--muted);font-size:8px;margin-top:3px}
+.sidebar{
+width:264px;
+position:fixed;
+inset:0 auto 0 0;
+background:var(--deep);
+color:#fff;
+padding:25px 18px;
+z-index:1000;
+display:flex;
+flex-direction:column;
+transition:.3s;
+}
 
-.layout-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(260px,.88fr);gap:15px;align-items:start}
-.panel{background:#fff;border:1px solid var(--border);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}
-.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:16px}
-.panel-head h3{font-family:"DM Sans",sans-serif;font-size:12px;font-weight:800;color:var(--navy);margin:0}
-.panel-head p{font-size:9px;color:var(--muted);margin:5px 0 0}
-.head-icon{width:35px;height:35px;border-radius:10px;background:#eaf2fa;color:var(--blue);display:grid;place-items:center}
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+padding:5px 10px 30px;
+color:#fff;
+}
 
-.field-label{display:block;color:#526176;font-size:9px;font-weight:800;margin:0 0 7px}
-.field-wrap{position:relative}
-.field-wrap>i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#91a0af;font-size:12px;pointer-events:none}
-.field-control{width:100%;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);padding:11px 12px;font-size:10px;outline:none;transition:.2s}
-.field-wrap .field-control{padding-left:36px}
-.field-control:focus{border-color:#d9ad45;box-shadow:0 0 0 3px rgba(242,182,50,.13)}
-.field-control::placeholder{color:#a4afbb}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}
-.suggestions{position:absolute;top:calc(100% + 5px);left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 12px 25px rgba(16,43,78,.12);max-height:220px;overflow:auto;z-index:30;display:none}
-.suggestion{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #f0f2f5;cursor:pointer}
-.suggestion:hover{background:#fffaf0}
-.suggestion strong{font-size:10px;color:var(--navy)}
-.suggestion small{font-size:8px;color:var(--muted)}
-.empty-suggestion{padding:12px;color:var(--muted);font-size:9px}
+.brand-icon{
+width:43px;
+height:43px;
+border-radius:13px;
+display:grid;
+place-items:center;
+background:var(--gold);
+color:var(--deep);
+font-size:20px;
+}
 
-.selected-area{margin-top:15px;padding:12px;border:1px dashed #d9e1e9;border-radius:11px;background:#fbfcfe}
-.selected-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.selected-top strong{font-size:9px;color:var(--navy)}
-.selected-count{font-size:8px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
-.empty-state{font-size:9px;color:#98a4b1;margin:6px 0 0}
-.teacher-chip{display:inline-flex;align-items:center;gap:7px;background:#eaf2fa;color:#1d568b;border:1px solid #d9e7f4;border-radius:22px;padding:6px 8px 6px 10px;font-size:9px;font-weight:800}
-.teacher-chip button{border:0;width:18px;height:18px;border-radius:50%;background:rgba(29,86,139,.12);color:#1d568b;display:grid;place-items:center;font-size:8px;cursor:pointer}
-.btn-primary-action{width:100%;border:0;border-radius:9px;background:var(--navy);color:#fff;padding:12px 16px;margin-top:16px;font-size:10px;font-weight:800;transition:.2s}
-.btn-primary-action:hover{background:#1d568b;transform:translateY(-1px)}
-.btn-primary-action:disabled{opacity:.65;cursor:not-allowed;transform:none}
-.hint{font-size:8px;color:var(--muted);line-height:1.6;margin:9px 0 0}
-.notice{display:flex;gap:9px;padding:11px;border-radius:10px;background:#fff8e8;border:1px solid #f5e4b7;color:#795b19;font-size:9px;line-height:1.55;margin-top:12px}
-.notice i{margin-top:2px;color:#c18a13}
+.brand h2{
+font-family:'Playfair Display',serif;
+font-size:23px;
+margin:0;
+}
 
-.right-column{display:grid;gap:12px}
-.availability-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px;box-shadow:var(--shadow)}
-.availability-title{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:10px;font-weight:800}
-.availability-title i{color:var(--green)}
-.availability-card p{font-size:9px;color:var(--muted);line-height:1.65;margin:8px 0 0}
-.mini-list{list-style:none;margin:10px 0 0;padding:0}
-.mini-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #edf0f4;font-size:9px;color:#5c6c7f}
-.mini-list li:last-child{border-bottom:0}
-.mini-list i{color:var(--gold-dark);width:14px;text-align:center}
-.tip-card{padding:14px;border-radius:12px;background:var(--navy);color:#fff;box-shadow:var(--shadow)}
-.tip-card i{color:var(--gold);font-size:16px}
-.tip-card strong{display:block;font-size:10px;margin:7px 0 4px}
-.tip-card p{font-size:8px;line-height:1.6;color:#d4e0ec;margin:0}
+.brand small{
+color:#b7c4d5;
+font-size:10px;
+letter-spacing:2px;
+}
 
-.results-section{display:none;margin-top:20px}
-.results-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:11px}
-.results-head h2{font-family:"DM Sans",sans-serif;color:var(--navy);font-size:15px;font-weight:800;margin:0}
-.results-head p{font-size:9px;color:var(--muted);margin:4px 0 0}
-.result-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.result-card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:15px;box-shadow:var(--shadow)}
-.result-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.period-label{font-size:9px;font-weight:800;color:var(--navy)}
-.assigned-pill{font-size:8px;font-weight:800;color:#237b52;background:#eaf6ef;padding:6px 8px;border-radius:20px}
-.result-details{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.detail-box{background:#f6f8fb;border-radius:8px;padding:9px}
-.detail-box small{display:block;font-size:7px;color:var(--muted);margin-bottom:4px}
-.detail-box strong{font-size:9px;color:var(--navy)}
-.substitute-person{display:flex;align-items:center;gap:9px;padding:10px;background:#f1f8f4;border:1px solid #dcefe3;border-radius:10px;margin-top:10px}
-.person-avatar{width:30px;height:30px;border-radius:50%;background:#176b4a;color:white;display:grid;place-items:center;font-size:10px;font-weight:800}
-.substitute-person small{display:block;font-size:7px;color:#6f8d7c}
-.substitute-person strong{display:block;font-size:9px;color:#176b4a;margin-top:2px}
-.alternatives{font-size:8px;color:var(--muted);margin-top:9px;line-height:1.6}
-.no-match{background:#fff8e8;border:1px solid #f5e4b7;color:#795b19;border-radius:11px;padding:13px;font-size:9px;line-height:1.6}
-.footer-note{text-align:center;color:#9aa5b2;font-size:8px;padding:22px 0 3px}
-.overlay{display:none;position:fixed;inset:0;background:rgba(8,24,43,.45);z-index:1040}
+.nav-label{
+color:#8297b0;
+font-size:10px;
+font-weight:700;
+letter-spacing:1.5px;
+padding:14px 12px 9px;
+}
+
+.nav-link{
+display:flex;
+align-items:center;
+gap:13px;
+padding:12px 14px;
+color:#c3d0df;
+border-radius:9px;
+font-size:13px;
+font-weight:600;
+margin:3px 0;
+transition:.2s;
+}
+
+.nav-link i{
+width:19px;
+text-align:center;
+}
+
+.nav-link:hover,
+.nav-link.active{
+background:rgba(255,255,255,.10);
+color:#fff;
+}
+
+.nav-link.active{
+border-left:3px solid var(--gold);
+}
+
+.sidebar-bottom{margin-top:auto}
+
+.admin-mini{
+display:flex;
+align-items:center;
+gap:10px;
+padding:15px 9px 4px;
+border-top:1px solid rgba(255,255,255,.13);
+}
+
+.avatar{
+width:37px;
+height:37px;
+border-radius:50%;
+display:grid;
+place-items:center;
+background:var(--gold);
+color:var(--deep);
+font-weight:800;
+flex-shrink:0;
+}
+
+.admin-mini strong{
+display:block;
+font-size:12px;
+}
+
+.admin-mini small{
+font-size:10px;
+color:#aebdd0;
+}
+
+/* MAIN */
+
+.main{
+margin-left:264px;
+min-height:100vh;
+padding:28px 32px 45px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:24px;
+}
+
+.top-left{
+display:flex;
+align-items:center;
+gap:13px;
+}
+
+.welcome h1{
+font-family:'Playfair Display',serif;
+font-size:29px;
+color:var(--navy);
+margin:0 0 5px;
+}
+
+.welcome p{
+font-size:12px;
+color:var(--muted);
+margin:0;
+}
+
+.top-actions{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.icon-btn{
+border:1px solid var(--border);
+background:#fff;
+color:var(--navy);
+width:40px;
+height:40px;
+border-radius:10px;
+}
+
+.date-pill{
+background:#fff;
+border:1px solid var(--border);
+border-radius:10px;
+padding:10px 14px;
+color:var(--muted);
+font-size:12px;
+}
+
+.mobile-toggle{display:none}
+
+/* PANELS */
+
+.panel{
+background:#fff;
+border:1px solid var(--border);
+border-radius:14px;
+padding:19px;
+box-shadow:var(--shadow);
+min-width:0;
+}
+
+.panel-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:15px;
+}
+
+.panel-head h3{
+font-size:15px;
+font-weight:800;
+color:var(--navy);
+margin:0;
+}
+
+.panel-head h3 i{
+color:var(--gold);
+margin-right:7px;
+}
+
+.panel-head p{
+font-size:11px;
+color:var(--muted);
+margin:5px 0 0;
+}
+
+/* STATUS */
+
+.status{
+padding:12px 14px;
+border-radius:9px;
+display:flex;
+align-items:center;
+gap:10px;
+font-size:11px;
+font-weight:600;
+background:#edf4fc;
+color:#245b8b;
+margin-bottom:14px;
+}
+
+.status.success{
+background:#e9f7f0;
+color:#16835e;
+}
+
+.status.error{
+background:#fff0f0;
+color:#c04450;
+}
+
+/* FORM */
+
+.field-label{
+display:block;
+color:#526176;
+font-size:11px;
+font-weight:700;
+margin:0 0 7px;
+}
+
+.field-wrap{
+position:relative;
+}
+
+.field-wrap>i{
+position:absolute;
+left:13px;
+top:50%;
+transform:translateY(-50%);
+color:#93a0af;
+font-size:12px;
+pointer-events:none;
+}
+
+.field-control{
+width:100%;
+border:1px solid var(--border);
+border-radius:9px;
+background:#fff;
+color:var(--text);
+padding:11px 12px;
+font-family:inherit;
+font-size:12px;
+outline:none;
+transition:.2s;
+}
+
+.field-wrap .field-control{
+padding-left:38px;
+}
+
+.field-control:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 3px #f2b63226;
+}
+
+.field-control::placeholder{
+color:#a4afbb;
+}
+
+.field-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin-top:15px;
+}
+
+/* SUGGESTIONS */
+
+.suggestions{
+position:absolute;
+top:calc(100% + 5px);
+left:0;
+right:0;
+background:#fff;
+border:1px solid var(--border);
+border-radius:10px;
+box-shadow:0 12px 25px rgba(16,43,78,.12);
+max-height:220px;
+overflow:auto;
+z-index:30;
+display:none;
+}
+
+.suggestion{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:11px 12px;
+border-bottom:1px solid #f0f2f5;
+cursor:pointer;
+}
+
+.suggestion:hover{
+background:#fffaf0;
+}
+
+.suggestion strong{
+font-size:11px;
+color:var(--navy);
+}
+
+.suggestion small{
+font-size:9px;
+color:var(--muted);
+}
+
+.empty-suggestion{
+padding:12px;
+color:var(--muted);
+font-size:11px;
+}
+
+/* SELECTED TEACHERS */
+
+.selected-area{
+margin-top:15px;
+padding:13px;
+border:1px dashed #d9e1e9;
+border-radius:11px;
+background:#fbfcfe;
+}
+
+.selected-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+
+.selected-top strong{
+font-size:11px;
+color:var(--navy);
+}
+
+.selected-count{
+font-size:10px;
+color:var(--muted);
+}
+
+.chips{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-top:10px;
+}
+
+.empty-state{
+font-size:11px;
+color:#98a4b1;
+margin:6px 0 0;
+}
+
+.teacher-chip{
+display:inline-flex;
+align-items:center;
+gap:7px;
+background:#eaf2fa;
+color:#1d568b;
+border:1px solid #d9e7f4;
+border-radius:22px;
+padding:6px 9px 6px 11px;
+font-size:10px;
+font-weight:800;
+}
+
+.teacher-chip button{
+border:0;
+width:19px;
+height:19px;
+border-radius:50%;
+background:rgba(29,86,139,.12);
+color:#1d568b;
+display:grid;
+place-items:center;
+font-size:9px;
+cursor:pointer;
+}
+
+/* BUTTONS */
+
+.btn-primary-custom{
+border:0;
+background:var(--navy);
+color:#fff;
+border-radius:8px;
+padding:10px 14px;
+font-size:11px;
+font-weight:700;
+}
+
+.btn-primary-custom:hover{
+background:var(--blue);
+color:white;
+}
+
+.btn-gold{
+border:0;
+background:var(--gold);
+color:var(--deep);
+border-radius:8px;
+padding:10px 14px;
+font-size:11px;
+font-weight:800;
+}
+
+.btn-gold:hover{
+background:#e9aa22;
+}
+
+.btn-outline-custom{
+border:1px solid var(--border);
+background:#fff;
+color:var(--navy);
+border-radius:8px;
+padding:9px 12px;
+font-size:11px;
+font-weight:700;
+}
+
+.btn-primary-action{
+width:100%;
+border:0;
+border-radius:8px;
+background:var(--navy);
+color:#fff;
+padding:12px 16px;
+margin-top:17px;
+font-size:11px;
+font-weight:800;
+transition:.2s;
+}
+
+.btn-primary-action:hover{
+background:var(--blue);
+}
+
+.btn-primary-action:disabled{
+opacity:.65;
+cursor:not-allowed;
+}
+
+/* NOTICE */
+
+.notice{
+background:#f5f8fc;
+border:1px solid var(--border);
+padding:12px;
+border-radius:9px;
+font-size:11px;
+color:#6f7e90;
+line-height:1.7;
+margin-top:13px;
+}
+
+.notice i{
+color:var(--blue);
+margin-right:7px;
+}
+
+/* RIGHT SIDE */
+
+.layout-grid{
+display:grid;
+grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);
+gap:17px;
+align-items:start;
+}
+
+.right-column{
+display:grid;
+gap:14px;
+}
+
+.availability-card{
+background:#fff;
+border:1px solid var(--border);
+border-radius:14px;
+padding:19px;
+box-shadow:var(--shadow);
+}
+
+.availability-title{
+display:flex;
+align-items:center;
+gap:9px;
+color:var(--navy);
+font-size:13px;
+font-weight:800;
+}
+
+.availability-title i{
+color:var(--green);
+}
+
+.availability-card p{
+font-size:11px;
+color:var(--muted);
+line-height:1.7;
+margin:9px 0;
+}
+
+.mini-list{
+list-style:none;
+margin:10px 0 0;
+padding:0;
+}
+
+.mini-list li{
+display:flex;
+align-items:center;
+gap:9px;
+padding:9px 0;
+border-bottom:1px solid #edf0f4;
+font-size:11px;
+color:#5c6c7f;
+}
+
+.mini-list li:last-child{
+border-bottom:0;
+}
+
+.mini-list i{
+color:var(--gold);
+width:15px;
+text-align:center;
+}
+
+/* RESULTS */
+
+.results-section{
+display:none;
+margin-top:20px;
+}
+
+.results-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:14px;
+}
+
+.results-head h2{
+font-size:15px;
+font-weight:800;
+color:var(--navy);
+margin:0;
+}
+
+.results-head p{
+font-size:11px;
+color:var(--muted);
+margin:5px 0 0;
+}
+
+.result-list{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
+}
+
+.result-card{
+background:#fff;
+border:1px solid var(--border);
+border-radius:14px;
+padding:17px;
+box-shadow:var(--shadow);
+}
+
+.result-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:13px;
+}
+
+.period-label{
+font-size:11px;
+font-weight:800;
+color:var(--navy);
+}
+
+.assigned-pill{
+font-size:10px;
+font-weight:800;
+color:#237b52;
+background:#eaf6ef;
+padding:6px 9px;
+border-radius:20px;
+}
+
+.result-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+}
+
+.detail-box{
+background:#f6f8fb;
+border-radius:8px;
+padding:11px;
+}
+
+.detail-box small{
+display:block;
+font-size:9px;
+color:var(--muted);
+margin-bottom:5px;
+}
+
+.detail-box strong{
+font-size:11px;
+color:var(--navy);
+}
+
+.substitute-person{
+display:flex;
+align-items:center;
+gap:10px;
+padding:11px;
+background:#f1f8f4;
+border:1px solid #dcefe3;
+border-radius:10px;
+margin-top:11px;
+}
+
+.person-avatar{
+width:35px;
+height:35px;
+border-radius:50%;
+background:#176b4a;
+color:white;
+display:grid;
+place-items:center;
+font-size:11px;
+font-weight:800;
+}
+
+.substitute-person small{
+display:block;
+font-size:9px;
+color:#6f8d7c;
+}
+
+.substitute-person strong{
+display:block;
+font-size:11px;
+color:#176b4a;
+margin-top:3px;
+}
+
+.alternatives{
+font-size:10px;
+color:var(--muted);
+margin-top:10px;
+line-height:1.7;
+}
+
+.no-match{
+background:#fff8e8;
+border:1px solid #f5e4b7;
+color:#795b19;
+border-radius:11px;
+padding:14px;
+font-size:11px;
+line-height:1.7;
+}
+
+.overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(8,24,43,.45);
+z-index:999;
+}
+
 .overlay.show{display:block}
 
-body.dark-mode{--bg:#081a2e;--text:#eaf0f6;--border:#29415c;color:#eaf0f6}
-body.dark-mode .panel,body.dark-mode .step,body.dark-mode .result-card,body.dark-mode .availability-card,body.dark-mode .date-chip,body.dark-mode .round-btn,body.dark-mode .mobile-toggle{background:#102b4e;border-color:#29415c;color:#eaf0f6}
-body.dark-mode .page-title,body.dark-mode .section-heading h2,body.dark-mode .panel-head h3,body.dark-mode .step strong,body.dark-mode .selected-top strong,body.dark-mode .period-label,body.dark-mode .detail-box strong,body.dark-mode .availability-title{color:#f2f6fb}
-body.dark-mode .field-control,body.dark-mode .suggestions,body.dark-mode .suggestion{background:#0b203b;color:#eaf0f6;border-color:#29415c}
-body.dark-mode .field-label,body.dark-mode .hint,body.dark-mode .panel-head p,body.dark-mode .section-heading p,body.dark-mode .selected-count,body.dark-mode .empty-state,body.dark-mode .availability-card p{color:#aab9c8}
-body.dark-mode .selected-area,body.dark-mode .detail-box{background:#0b203b;border-color:#29415c}
-body.dark-mode .mini-list li{color:#c1cedb;border-color:#29415c}
-body.dark-mode .notice,body.dark-mode .no-match{background:#3c321b;border-color:#685321;color:#f3d98d}
-body.dark-mode .substitute-person{background:#123a32;border-color:#245b4d}
-body.dark-mode .substitute-person strong{color:#9ce0bd}
-body.dark-mode .teacher-chip{background:#173e68;border-color:#294f73;color:#d8e9f8}
+/* DARK MODE - SAME AS TEACHERS PAGE */
 
-@media(max-width:1100px){.main{padding:21px}.layout-grid{grid-template-columns:1fr}.right-column{grid-template-columns:1fr 1fr;gap:12px}}
-@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;max-width:100%;padding:17px}.mobile-toggle{display:grid;place-items:center}.hero-art{right:5%;width:95px;height:95px;font-size:40px}}
-@media(max-width:600px){.main{padding:12px}.topbar{align-items:flex-start;margin-bottom:16px}.date-chip{display:none}.top-right{gap:6px}.page-title{font-size:23px}.hero{padding:21px 18px}.hero-title{font-size:26px;max-width:260px}.hero-copy{max-width:270px}.hero-art{width:68px;height:68px;font-size:29px;right:12px;top:22px;transform:none;opacity:.38}.workflow{grid-template-columns:1fr;gap:7px}.panel{padding:14px}.field-grid{grid-template-columns:1fr}.right-column{grid-template-columns:1fr}.result-list{grid-template-columns:1fr}.results-head{align-items:flex-start;flex-direction:column}}
+body.dark{
+--bg:#101c2b;
+--text:#e2eaf3;
+--border:#2a3b50;
+--muted:#a0afc1;
+}
+
+body.dark,
+body.dark .main{
+background:var(--bg);
+color:var(--text);
+}
+
+body.dark .panel,
+body.dark .availability-card,
+body.dark .result-card,
+body.dark .date-pill,
+body.dark .icon-btn,
+body.dark .modal-content{
+background:#17283b;
+border-color:#2a3b50;
+color:var(--text);
+}
+
+body.dark .welcome h1,
+body.dark .panel-head h3,
+body.dark .results-head h2,
+body.dark .availability-title,
+body.dark .selected-top strong,
+body.dark .period-label,
+body.dark .detail-box strong{
+color:#e8eff8;
+}
+
+body.dark .field-control,
+body.dark .suggestions,
+body.dark .suggestion{
+background:#17283b;
+color:#fff;
+border-color:#2a3b50;
+}
+
+body.dark .selected-area,
+body.dark .detail-box{
+background:#20344a;
+border-color:#2a3b50;
+}
+
+body.dark .suggestion strong{
+color:#fff;
+}
+
+body.dark .mini-list li{
+color:#c4d1df;
+border-color:#2a3b50;
+}
+
+body.dark .substitute-person{
+background:#123a32;
+border-color:#245b4d;
+}
+
+body.dark .substitute-person strong{
+color:#9ce0bd;
+}
+
+body.dark .notice{
+background:#20344a;
+border-color:#2a3b50;
+color:#c4d1df;
+}
+
+body.dark .teacher-chip{
+background:#203d5b;
+border-color:#345675;
+color:#d8e9f8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+.layout-grid{
+grid-template-columns:1fr;
+}
+.right-column{
+grid-template-columns:repeat(2,1fr);
+}
+}
+
+@media(max-width:768px){
+.sidebar{
+transform:translateX(-100%);
+}
+
+.sidebar.show{
+transform:translateX(0);
+}
+
+.main{
+margin-left:0;
+padding:20px 15px;
+}
+
+.mobile-toggle{
+display:inline-grid;
+place-items:center;
+}
+
+.welcome h1{
+font-size:23px;
+}
+
+.topbar{
+align-items:flex-start;
+}
+
+.date-pill{
+display:none;
+}
+}
+
+@media(max-width:600px){
+.main{
+padding:15px;
+}
+
+.field-grid{
+grid-template-columns:1fr;
+}
+
+.right-column{
+grid-template-columns:1fr;
+}
+
+.result-list{
+grid-template-columns:1fr;
+}
+
+.results-head{
+align-items:flex-start;
+flex-direction:column;
+}
+
+.panel{
+padding:15px;
+}
+}
 </style>
 </head>
+
 <body>
+
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
 <aside class="sidebar" id="sidebar">
- <a class="brand" href="index.html">
-  <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-  <span>
-    <h2>EduPlus</h2>
-    <small>SMART SCHOOL SYSTEM</small>
-  </span>
- </a>
- <div class="nav-label">MAIN MENU</div>
- <ul class="side-menu">
-  <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-  <li><a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a></li>
-  <li><a href="timetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a></li>
-  <li><a class="active" href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li>
-  <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
-  <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
- </ul>
- <div class="sidebar-bottom">
-  <div class="sidebar-tools">
-    <button type="button" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</button>
-    <a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-  </div>
-  <div class="admin-mini">
-   <div class="avatar" id="userAvatar">M</div>
-   <div class="admin-details"><strong id="adminName">Administrator</strong><small id="schoolName">School Administrator</small></div>
-  </div>
- </div>
+
+<div class="brand">
+<div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+<div>
+<h2>EduPlus</h2>
+<small>SMART SCHOOL SYSTEM</small>
+</div>
+</div>
+
+<div class="nav-label">MAIN MENU</div>
+
+<a class="nav-link" href="dashboard.html">
+<i class="fa-solid fa-house"></i> Dashboard
+</a>
+
+<a class="nav-link" href="teachers.html">
+<i class="fa-solid fa-chalkboard-user"></i> Teachers
+</a>
+
+<a class="nav-link" href="timetable.html">
+<i class="fa-solid fa-calendar-days"></i> Timetable
+</a>
+
+<a class="nav-link active" href="find-substitute.html">
+<i class="fa-solid fa-user-check"></i> Find Substitute
+</a>
+
+<div class="nav-label">MANAGEMENT</div>
+
+<a class="nav-link" href="reports.html">
+<i class="fa-solid fa-chart-pie"></i> Reports
+</a>
+
+<a class="nav-link" href="settings.html">
+<i class="fa-solid fa-gear"></i> Settings
+</a>
+
+<div class="sidebar-bottom">
+
+<a class="nav-link" href="#" onclick="toggleTheme();return false">
+<i class="fa-solid fa-moon"></i> Toggle Dark Mode
+</a>
+
+<a class="nav-link" href="#" onclick="confirmLogout();return false">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+<div class="admin-mini">
+<div class="avatar" id="adminAvatar">A</div>
+<div>
+<strong id="adminName">Administrator</strong>
+<small id="schoolName">Your School</small>
+</div>
+</div>
+
+</div>
 </aside>
+
 <main class="main">
- <header class="topbar">
-  <div class="top-left"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><h1 class="page-title">Find Substitute</h1><p class="page-subtitle">Manage teacher absences and organise cover lessons.</p></div></div>
-  <div class="top-right"><div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div><button class="round-btn" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme"><i class="fa-regular fa-moon" id="theme-icon"></i></button></div>
- </header>
- <section class="hero"><div class="hero-content"><div class="kicker">SMART STAFF MANAGEMENT</div><h2 class="hero-title">The right teacher.<br><span>Right on time.</span></h2><p class="hero-copy">Record teacher absences and create a simple substitution plan. EduPlus helps you organise cover lessons so classes can continue with less disruption.</p></div><div class="hero-art"><i class="fa-solid fa-people-arrows-left-right"></i></div></section>
- <div class="section-heading"><div><h2>How it works</h2><p>Three simple steps to organise a cover lesson</p></div><span class="eyebrow-tag">EASY WORKFLOW</span></div>
- <section class="workflow" aria-label="Three step workflow">
-  <div class="step"><span class="step-num">01</span><span><strong>Select absent teacher</strong><small>Search and add one or more teachers</small></span></div>
-  <div class="step"><span class="step-num">02</span><span><strong>Choose lesson details</strong><small>Select the class and period</small></span></div>
-  <div class="step"><span class="step-num">03</span><span><strong>Review cover suggestions</strong><small>Check the suggested substitute</small></span></div>
- </section>
- <div class="section-heading"><div><h2>Create a substitution plan</h2><p>Start by selecting the teacher who will be absent</p></div></div>
- <div class="layout-grid">
-  <section class="panel">
-   <div class="panel-head"><div><h3><i class="fa-solid fa-user-minus" style="color:var(--gold-dark);margin-right:7px"></i> Absence details</h3><p>Enter the lesson information below</p></div><span class="head-icon"><i class="fa-solid fa-clipboard-list"></i></span></div>
-   <div id="dataStatus" class="notice" style="margin:0 0 14px"><i class="fa-solid fa-spinner fa-spin"></i><span>Loading your school teachers and timetable...</span></div>
-   <label class="field-label" for="teacherSearch">Search teacher</label>
-   <div class="field-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="field-control" type="search" id="teacherSearch" placeholder="Type a name or subject (e.g. Ahmed, Maths)..." autocomplete="off" aria-label="Search teacher"><div class="suggestions" id="suggestionsList" role="listbox"></div></div>
-   <div class="selected-area"><div class="selected-top"><strong>Selected absent teachers</strong><span class="selected-count" id="selectedCount">0 selected</span></div><div class="chips" id="selectedTeachersContainer"><p class="empty-state" id="emptySelected">No teacher selected yet. Search above and choose a teacher.</p></div></div>
-   <div class="field-grid">
-    <div><label class="field-label" for="classSelect">Class / Section</label><div class="field-wrap"><i class="fa-solid fa-school"></i><select class="field-control" id="classSelect"><option value="">Loading saved classes...</option></select></div></div>
-    <div><label class="field-label" for="periodSelect">Period / Time</label><div class="field-wrap"><i class="fa-regular fa-clock"></i><select class="field-control" id="periodSelect"><option value="">Select a date and class first</option></select></div></div>
-   </div>
-   <div class="field-grid">
-    <div><label class="field-label" for="absenceDate">Absence date</label><div class="field-wrap"><i class="fa-regular fa-calendar"></i><input class="field-control" type="date" id="absenceDate"></div></div>
-    <div><label class="field-label" for="subjectSelect">Subject to cover</label><div class="field-wrap"><i class="fa-solid fa-book-open"></i><select class="field-control" id="subjectSelect" disabled><option value="">Subject will load from timetable</option></select></div></div>
-   </div>
-   <button class="btn-primary-action" id="findButton" onclick="findSubstitutes()"><i class="fa-solid fa-wand-magic-sparkles me-2"></i> Find Available Substitutes</button>
-   <p class="hint"><i class="fa-solid fa-circle-info me-1"></i> You can select multiple absent teachers. Review each suggestion before confirming it with your school team.</p>
-   <div class="notice"><i class="fa-solid fa-lightbulb"></i><span><strong>Live school data:</strong> Teacher availability and lesson schedules are loaded from the records saved to this school account on the EduPlus Dashboard. Suggestions are based on the saved timetable.</span></div>
-  </section>
-  <aside class="right-column">
-   <div class="availability-card"><div class="availability-title"><i class="fa-solid fa-circle-check"></i> Smart planning tips</div><p>For a smooth substitution, check these details before assigning a replacement.</p><ul class="mini-list"><li><i class="fa-solid fa-calendar-check"></i> Confirm the absence date</li><li><i class="fa-solid fa-clock"></i> Match the correct lesson period</li><li><i class="fa-solid fa-book"></i> Prefer a teacher familiar with the subject</li><li><i class="fa-solid fa-user-check"></i> Check the substitute's availability</li></ul></div>
-   <div class="tip-card"><i class="fa-solid fa-wand-magic-sparkles"></i><strong>Keep every class moving</strong><p>A clear substitution plan helps reduce timetable confusion and keeps school activities organised when a teacher is away.</p></div>
-  </aside>
- </div>
- <section class="results-section" id="resultsContainer"><div class="results-head"><div><h2>Suggested substitution plan</h2><p id="resultsSummary">Review the suggested cover teachers below</p></div><span class="eyebrow-tag">SAMPLE MATCHES</span></div><div class="result-list" id="resultsList"></div></section>
- <footer class="footer-note">© 2026 EduPlus · Smart School Management System</footer>
+
+<header class="topbar">
+
+<div class="top-left">
+
+<button class="icon-btn mobile-toggle" onclick="toggleSidebar()">
+<i class="fa-solid fa-bars"></i>
+</button>
+
+<div class="welcome">
+<h1>Find Substitute</h1>
+<p id="welcomeLine">Manage teacher absences and organise cover lessons.</p>
+</div>
+
+</div>
+
+<div class="top-actions">
+
+<div class="date-pill">
+<i class="fa-regular fa-calendar me-2"></i>
+<span id="todayDate"></span>
+</div>
+
+<button class="icon-btn" onclick="loadSchoolData(true)" title="Refresh records">
+<i class="fa-solid fa-rotate" id="refreshIcon"></i>
+</button>
+
+</div>
+</header>
+
+<section class="layout-grid">
+
+<section class="panel">
+
+<div class="panel-head">
+<div>
+<h3><i class="fa-solid fa-user-check"></i> Find Available Substitutes</h3>
+<p>Select an absent teacher and find an available replacement from your school's records.</p>
+</div>
+</div>
+
+<div class="status" id="dataStatus">
+<i class="fa-solid fa-circle-info"></i>
+<span>Loading your school's teachers and timetable...</span>
+</div>
+
+<label class="field-label" for="teacherSearch">Search Teacher</label>
+
+<div class="field-wrap">
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+class="field-control"
+type="search"
+id="teacherSearch"
+placeholder="Search by teacher name or subject..."
+autocomplete="off"
+>
+
+<div class="suggestions" id="suggestionsList"></div>
+</div>
+
+<div class="selected-area">
+
+<div class="selected-top">
+<strong>Selected Absent Teachers</strong>
+<span class="selected-count" id="selectedCount">0 selected</span>
+</div>
+
+<div class="chips" id="selectedTeachersContainer">
+<p class="empty-state">No teacher selected yet. Search above and choose a teacher.</p>
+</div>
+
+</div>
+
+<div class="field-grid">
+
+<div>
+<label class="field-label" for="classSelect">Class / Section</label>
+<div class="field-wrap">
+<i class="fa-solid fa-school"></i>
+<select class="field-control" id="classSelect">
+<option value="">Loading saved classes...</option>
+</select>
+</div>
+</div>
+
+<div>
+<label class="field-label" for="periodSelect">Period / Time</label>
+<div class="field-wrap">
+<i class="fa-regular fa-clock"></i>
+<select class="field-control" id="periodSelect">
+<option value="">Select a date and class first</option>
+</select>
+</div>
+</div>
+
+</div>
+
+<div class="field-grid">
+
+<div>
+<label class="field-label" for="absenceDate">Absence Date</label>
+<div class="field-wrap">
+<i class="fa-regular fa-calendar"></i>
+<input class="field-control" type="date" id="absenceDate">
+</div>
+</div>
+
+<div>
+<label class="field-label" for="subjectSelect">Subject to Cover</label>
+<div class="field-wrap">
+<i class="fa-solid fa-book-open"></i>
+<select class="field-control" id="subjectSelect" disabled>
+<option value="">Subject will load from timetable</option>
+</select>
+</div>
+</div>
+
+</div>
+
+<button class="btn-primary-action" id="findButton" onclick="findSubstitutes()">
+<i class="fa-solid fa-magnifying-glass me-2"></i>
+Find Available Substitutes
+</button>
+
+<div class="notice">
+<i class="fa-solid fa-circle-info"></i>
+You can select multiple absent teachers. Review each suggestion before confirming it with your school team.
+</div>
+
+<div class="notice">
+<i class="fa-solid fa-lightbulb"></i>
+<strong>Live School Data:</strong>
+Teacher availability and lesson schedules are loaded from the records saved to this school's account.
+</div>
+
+</section>
+
+<aside class="right-column">
+
+<div class="availability-card">
+
+<div class="availability-title">
+<i class="fa-solid fa-circle-check"></i>
+Smart Planning Tips
+</div>
+
+<p>For a smooth substitution, check these details before assigning a replacement.</p>
+
+<ul class="mini-list">
+<li><i class="fa-solid fa-calendar-check"></i> Confirm the absence date</li>
+<li><i class="fa-solid fa-clock"></i> Match the correct lesson period</li>
+<li><i class="fa-solid fa-book"></i> Prefer a teacher familiar with the subject</li>
+<li><i class="fa-solid fa-user-check"></i> Check substitute availability</li>
+</ul>
+
+</div>
+
+<div class="availability-card">
+
+<div class="availability-title">
+<i class="fa-solid fa-circle-info"></i>
+How It Works
+</div>
+
+<ul class="mini-list">
+<li><i class="fa-solid fa-1"></i> Select the absent teacher</li>
+<li><i class="fa-solid fa-2"></i> Choose class and period</li>
+<li><i class="fa-solid fa-3"></i> Find eligible substitutes</li>
+<li><i class="fa-solid fa-4"></i> Review the suggested replacement</li>
+</ul>
+
+</div>
+
+</aside>
+
+</section>
+
+<section class="results-section" id="resultsContainer">
+
+<div class="panel">
+
+<div class="panel-head">
+<div>
+<h3><i class="fa-solid fa-clipboard-check"></i> Suggested Substitution Plan</h3>
+<p id="resultsSummary">Review the suggested cover teachers below.</p>
+</div>
+</div>
+
+<div class="result-list" id="resultsList"></div>
+
+</div>
+
+</section>
+
 </main>
+
 <script>
+
 const EDUPLUS_API="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
-let allTeachers=[],timetableData=[],selectedTeachers=[],schoolDataReady=false;
+
+let allTeachers=[];
+let timetableData=[];
+let selectedTeachers=[];
+let schoolDataReady=false;
+
 const $=id=>document.getElementById(id);
-function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function eduKey(value){return String(value??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
-function parseMaybeJSON(value){if(typeof value!=="string")return value;const s=value.trim();if(!s)return [];try{return JSON.parse(s)}catch(_){return value}}
-function unwrapRows(value){value=parseMaybeJSON(value);if(Array.isArray(value))return value;if(value&&typeof value==="object"){for(const k of ["rows","records","data"]){if(Array.isArray(value[k]))return value[k]}}return []}
-function rowObject(headers,row){const o={};headers.forEach((h,i)=>o[eduKey(h)]=row[i]??"");return o}
-function pickField(o,...keys){for(const k of keys){const v=o[eduKey(k)];if(v!==undefined&&v!==null&&String(v).trim()!=="")return String(v).trim()}return ""}
-function mapTeacher(r){if(!r||Array.isArray(r))return null;const o={};Object.keys(r).forEach(k=>o[eduKey(k)]=r[k]);return {id:pickField(o,"teacherid","id","staffid"),name:pickField(o,"name","teachername","staffname","teacher name"),subject:pickField(o,"subject","subjects"),status:pickField(o,"status")||"Active",available:pickField(o,"availableassubstitute","availableassub","substituteavailable","available")}}
-function mapTimetable(r){if(!r||Array.isArray(r))return null;const o={};Object.keys(r).forEach(k=>o[eduKey(k)]=r[k]);return {day:pickField(o,"day","weekday","classday"),period:pickField(o,"period","periodno","periodnumber","lessonperiod","slot"),class:pickField(o,"class","section","classsection","class/section","class name","classname","grade"),subject:pickField(o,"subject","course","lesson","subjectname"),teacher:pickField(o,"teacher","teachername","staff","staffname","teacher name")}}
-function convertRows(value,mapper){const rows=unwrapRows(value);if(!rows.length)return [];if(Array.isArray(rows[0])){const headers=rows[0];return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>mapper(rowObject(headers,r))).filter(Boolean)}return rows.map(mapper).filter(Boolean)}
-async function loadSchoolData(){const token=localStorage.getItem("eduplus_token")||"";if(!token){location.href="login.html";throw new Error("Your session has expired. Please log in again.")};const response=await fetch(EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token),{method:"GET",cache:"no-store"});if(!response.ok)throw new Error("Server request failed (HTTP "+response.status+").");const data=await response.json();if(!data||String(data.result||"").toLowerCase()!=="success")throw new Error(data?.message||"Could not load your school's saved records.");const root=data.schoolData||data.data||data;const teacherSource=root.teachers??root.Teachers??data.teachers??data.Teachers??[];const timetableSource=root.timetable??root.Timetable??data.timetable??data.Timetable??[];allTeachers=convertRows(teacherSource,mapTeacher).filter(t=>t.name&&String(t.status).toLowerCase()!=="inactive");timetableData=convertRows(timetableSource,mapTimetable).filter(t=>t.day&&t.period&&t.class&&t.subject!=="");schoolDataReady=true;localStorage.setItem("eduplus_teachers",JSON.stringify(allTeachers));localStorage.setItem("eduplus_timetable",JSON.stringify(timetableData));if(data.schoolName)$('schoolName').textContent=data.schoolName;return data}
-function normalizeDay(day){const x=String(day||"").toLowerCase();return ({mon:"Monday",monday:"Monday",tue:"Tuesday",tuesday:"Tuesday",wed:"Wednesday",wednesday:"Wednesday",thu:"Thursday",thursday:"Thursday",fri:"Friday",friday:"Friday",sat:"Saturday",saturday:"Saturday",sun:"Sunday",sunday:"Sunday"})[x]||day}
-function selectedDay(){const v=$('absenceDate').value;if(!v)return "";return normalizeDay(new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:"UTC"}).format(new Date(v+"T12:00:00Z")))}
-function isYes(v){return ["yes","true","1","available","y"].includes(String(v||"").trim().toLowerCase())}
-function periodSort(a,b){const na=parseFloat(a),nb=parseFloat(b);return Number.isFinite(na)&&Number.isFinite(nb)?na-nb:String(a).localeCompare(String(b),undefined,{numeric:true})}
-function updatePeriodOptions(){const day=selectedDay(),className=$('classSelect').value,period=$('periodSelect'),subject=$('subjectSelect');const rows=timetableData.filter(x=>normalizeDay(x.day)===day&&x.class===className);const periods=[...new Set(rows.map(x=>String(x.period)))].sort(periodSort);period.innerHTML='<option value="">Select period</option>'+periods.map(p=>`<option value="${escapeHTML(p)}">${escapeHTML(periodLabel(p))}</option>`).join('');subject.innerHTML='<option value="">Subject will load from timetable</option>';subject.disabled=true;updateSubjectFromTimetable()}
-function periodLabel(p){const n=Number(p);if(!Number.isFinite(n))return String(p);const suffix=n===1?'st':n===2?'nd':n===3?'rd':'th';return `${n}${suffix} Period`}
-function updateSubjectFromTimetable(){const day=selectedDay(),className=$('classSelect').value,period=$('periodSelect').value;const row=timetableData.find(x=>normalizeDay(x.day)===day&&x.class===className&&String(x.period)===String(period));const subject=$('subjectSelect');subject.innerHTML=row?`<option value="${escapeHTML(row.subject)}">${escapeHTML(row.subject)}</option>`:'<option value="">No lesson found for this slot</option>';subject.disabled=true}
-function populateClassOptions(){const classes=[...new Set(timetableData.map(x=>x.class).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));$('classSelect').innerHTML='<option value="">Select class / section</option>'+classes.map(c=>`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');if(classes.length)$('classSelect').value=classes[0];const today=new Date();let chosen=null;for(let offset=0;offset<8;offset++){const candidate=new Date(today);candidate.setDate(today.getDate()+offset);const day=normalizeDay(new Intl.DateTimeFormat('en-US',{weekday:'long'}).format(candidate));if(timetableData.some(x=>normalizeDay(x.day)===day)){chosen=candidate;break}}if(chosen){const y=chosen.getFullYear(),m=String(chosen.getMonth()+1).padStart(2,'0'),d=String(chosen.getDate()).padStart(2,'0');$('absenceDate').value=`${y}-${m}-${d}`}updatePeriodOptions()}
-function setDataStatus(message,type='info'){const el=$('dataStatus');if(!el)return;const icon=type==='error'?'fa-triangle-exclamation':type==='success'?'fa-circle-check':'fa-circle-info';el.innerHTML=`<i class="fa-solid ${icon}"></i><span>${escapeHTML(message)}</span>`;if(type==='error'){el.style.background='#fff0ef';el.style.borderColor='#f2c8c4';el.style.color='#9d3028'}else if(type==='success'){el.style.background='#eaf8f1';el.style.borderColor='#ccebdc';el.style.color='#176b4a'}}
-function toggleSidebar(){$('sidebar').classList.toggle('open');$('overlay').classList.toggle('show')}
-function closeSidebar(){$('sidebar').classList.remove('open');$('overlay').classList.remove('show')}
-function applyTheme(theme){const icon=$('theme-icon'),sideIcon=$('side-theme-icon');document.body.classList.toggle('dark-mode',theme==='dark');[icon,sideIcon].forEach(i=>{if(i){i.classList.toggle('fa-moon',theme!=='dark');i.classList.toggle('fa-sun',theme==='dark')}});localStorage.setItem('eduplus_theme',theme)}
-function toggleTheme(){applyTheme(document.body.classList.contains('dark-mode')?'light':'dark')}
-function confirmLogout(){return confirm('Are you sure you want to log out?')}
-function showSuggestions(){const input=$('teacherSearch').value.trim().toLowerCase(),box=$('suggestionsList');if(!input){box.style.display='none';box.innerHTML='';return}if(!schoolDataReady){box.innerHTML='<div class="empty-suggestion">School data is still loading. Please wait.</div>';box.style.display='block';return}const matches=allTeachers.filter(t=>(t.name.toLowerCase().includes(input)||t.subject.toLowerCase().includes(input))&&!selectedTeachers.includes(t.name));if(!matches.length){box.innerHTML='<div class="empty-suggestion">No matching teacher found in your saved teacher list.</div>';box.style.display='block';return}box.innerHTML=matches.map(t=>`<div class="suggestion" role="option" tabindex="0" data-teacher="${encodeURIComponent(t.name)}"><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.subject||'Subject not specified')}</small></div>`).join('');box.style.display='block';box.querySelectorAll('.suggestion').forEach(el=>{const choose=()=>selectTeacher(decodeURIComponent(el.dataset.teacher));el.addEventListener('click',choose);el.addEventListener('keydown',e=>{if(e.key==='Enter')choose()})})}
-function selectTeacher(name){const t=allTeachers.find(x=>x.name===name);if(!t)return;if(!selectedTeachers.includes(name))selectedTeachers.push(name);$('teacherSearch').value='';$('suggestionsList').style.display='none';renderSelectedTeachers()}
-function addTeacherByEnter(){const v=$('teacherSearch').value.trim().toLowerCase(),t=allTeachers.find(x=>x.name.toLowerCase()===v||x.subject.toLowerCase()===v);if(t)selectTeacher(t.name)}
-function removeTeacher(name){selectedTeachers=selectedTeachers.filter(x=>x!==name);renderSelectedTeachers();showSuggestions()}
-function renderSelectedTeachers(){$('selectedCount').textContent=selectedTeachers.length+' selected';const box=$('selectedTeachersContainer');if(!selectedTeachers.length){box.innerHTML='<p class="empty-state">No teacher selected yet. Search above and choose a teacher.</p>';return}box.innerHTML=selectedTeachers.map(name=>`<span class="teacher-chip">${escapeHTML(name)}<button type="button" aria-label="Remove ${escapeHTML(name)}" data-remove="${encodeURIComponent(name)}"><i class="fa-solid fa-xmark"></i></button></span>`).join('');box.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>removeTeacher(decodeURIComponent(b.dataset.remove))))}
-function findSubstitutes(){if(!schoolDataReady){alert('School data is not loaded yet. Please refresh the page.');return}if(!selectedTeachers.length){alert('Please select the absent teacher from your saved teacher list.');$('teacherSearch').focus();return}const day=selectedDay(),className=$('classSelect').value,period=$('periodSelect').value,date=$('absenceDate').value;if(!day||!className||!period){alert('Please select the absence date, class and period.');return}const lesson=timetableData.find(x=>normalizeDay(x.day)===day&&x.class===className&&String(x.period)===String(period));if(!lesson){alert('Is date, class aur period ke liye saved timetable mein lesson nahi mila.');return}const absent=selectedTeachers.slice();const matchedAbsent=absent.filter(name=>lesson.teacher.toLowerCase()===name.toLowerCase());if(!matchedAbsent.length){alert(`Saved timetable ke mutabiq ${className}, ${day}, ${periodLabel(period)} mein ${lesson.teacher} ki class hai. Selected absent teacher is lesson ka teacher nahi hai. Correct teacher select karein.`);return}const busyTeachers=new Set(timetableData.filter(x=>normalizeDay(x.day)===day&&String(x.period)===String(period)&&x.teacher&&x.teacher!=='-'&&x.subject!=='-').map(x=>x.teacher.toLowerCase()));const available=allTeachers.filter(t=>isYes(t.available)&&!matchedAbsent.some(a=>a.toLowerCase()===t.name.toLowerCase())&&!busyTeachers.has(t.name.toLowerCase()));const subjectKey=eduKey(lesson.subject);const subjectMatches=available.filter(t=>eduKey(t.subject).includes(subjectKey)||subjectKey.includes(eduKey(t.subject)));const ranked=[...subjectMatches,...available.filter(t=>!subjectMatches.includes(t))];const list=$('resultsList'),container=$('resultsContainer');list.innerHTML='';$('resultsSummary').textContent=`${day} · ${className} · ${periodLabel(period)} · ${lesson.subject}`;if(!ranked.length){list.innerHTML='<div class="no-match" style="grid-column:1/-1">Is period mein koi eligible substitute free nahi hai. Sirf woh teachers consider kiye gaye hain jo dashboard par “Available as Substitute: YES” hain aur saved timetable ke mutabiq is period mein busy nahi hain.</div>'}else{const chosen=ranked[0],alts=ranked.slice(1,4);const dateText=new Date(date+'T00:00:00').toLocaleDateString('en-PK',{day:'numeric',month:'short',year:'numeric'});list.innerHTML=`<article class="result-card"><div class="result-top"><span class="period-label"><i class="fa-regular fa-calendar-check me-1" style="color:var(--gold-dark)"></i> Substitute suggestion</span><span class="assigned-pill"><i class="fa-solid fa-check me-1"></i> Available</span></div><div class="result-details"><div class="detail-box"><small>ABSENT TEACHER</small><strong>${escapeHTML(lesson.teacher)}</strong></div><div class="detail-box"><small>CLASS / SECTION</small><strong>${escapeHTML(className)}</strong></div><div class="detail-box"><small>PERIOD</small><strong>${escapeHTML(periodLabel(period))}</strong></div><div class="detail-box"><small>DATE</small><strong>${escapeHTML(dateText)} (${escapeHTML(day)})</strong></div></div><div class="substitute-person"><span class="person-avatar">${escapeHTML(chosen.name.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join(''))}</span><span><small>AVAILABLE SUBSTITUTE · ${escapeHTML(chosen.subject||'Subject not specified')}</small><strong>${escapeHTML(chosen.name)}</strong></span></div><div class="alternatives"><strong>Other available teachers:</strong> ${alts.length?alts.map(t=>escapeHTML(t.name)).join(' · '):'No other eligible substitute'}<br><strong>Lesson subject:</strong> ${escapeHTML(lesson.subject)}</div></article>`}container.style.display='block';container.scrollIntoView({behavior:'smooth',block:'start'})}
-document.addEventListener('DOMContentLoaded',async()=>{if(localStorage.getItem('eduplus_theme')==='dark')applyTheme('dark');$('todayDate').textContent=new Intl.DateTimeFormat('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());$('absenceDate').value=new Date().toLocaleDateString('en-CA');try{const raw=localStorage.getItem('eduplus_user');if(raw){const user=JSON.parse(raw),name=user.name||'Administrator';$('schoolName').textContent=user.school_name||'Your School';$('adminName').textContent=name;$('userAvatar').textContent=name.trim().charAt(0).toUpperCase()}}catch(e){}$('teacherSearch').addEventListener('input',showSuggestions);$('teacherSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const first=document.querySelector('.suggestion');if(first)first.click();else addTeacherByEnter()}if(e.key==='Escape')$('suggestionsList').style.display='none'});document.addEventListener('click',e=>{if(!e.target.closest('.field-wrap'))$('suggestionsList').style.display='none'});$('absenceDate').addEventListener('change',updatePeriodOptions);$('classSelect').addEventListener('change',updatePeriodOptions);$('periodSelect').addEventListener('change',updateSubjectFromTimetable);try{const data=await loadSchoolData();populateClassOptions();setDataStatus(`Connected to your school account: ${allTeachers.length} active teachers and ${timetableData.length} timetable records loaded from Dashboard.`, 'success');if(data.adminName){$('adminName').textContent=data.adminName}if(data.schoolName){$('schoolName').textContent=data.schoolName}if(!allTeachers.length||!timetableData.length)setDataStatus('Dashboard data incomplete: please upload and save both Teachers PDF and Timetable PDF on Dashboard.', 'error')}catch(err){console.error('EduPlus substitute page load error:',err);setDataStatus(err.message||'Could not load school data. Please log in again or refresh.', 'error')}});
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function eduKey(value){
+return String(value??"")
+.toLowerCase()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"")
+.replace(/[^a-z0-9]/g,"");
+}
+
+function parseMaybeJSON(value){
+if(typeof value!=="string")return value;
+const s=value.trim();
+if(!s)return [];
+try{return JSON.parse(s)}
+catch(_){return value}
+}
+
+function unwrapRows(value){
+value=parseMaybeJSON(value);
+
+if(Array.isArray(value))return value;
+
+if(value&&typeof value==="object"){
+for(const k of ["rows","records","data"]){
+if(Array.isArray(value[k]))return value[k];
+}
+}
+
+return [];
+}
+
+function rowObject(headers,row){
+const o={};
+headers.forEach((h,i)=>o[eduKey(h)]=row[i]??"");
+return o;
+}
+
+function pickField(o,...keys){
+for(const k of keys){
+const v=o[eduKey(k)];
+if(v!==undefined&&v!==null&&String(v).trim()!==""){
+return String(v).trim();
+}
+}
+return "";
+}
+
+function mapTeacher(r){
+if(!r||Array.isArray(r))return null;
+
+const o={};
+Object.keys(r).forEach(k=>o[eduKey(k)]=r[k]);
+
+return {
+id:pickField(o,"teacherid","id","staffid"),
+name:pickField(o,"name","teachername","staffname","teacher name"),
+subject:pickField(o,"subject","subjects"),
+status:pickField(o,"status")||"Active",
+available:pickField(o,"availableassubstitute","availableassub","substituteavailable","available")
+};
+}
+
+function mapTimetable(r){
+if(!r||Array.isArray(r))return null;
+
+const o={};
+Object.keys(r).forEach(k=>o[eduKey(k)]=r[k]);
+
+return {
+day:pickField(o,"day","weekday","classday"),
+period:pickField(o,"period","periodno","periodnumber","lessonperiod","slot"),
+class:pickField(o,"class","section","classsection","class/section","class name","classname","grade"),
+subject:pickField(o,"subject","course","lesson","subjectname"),
+teacher:pickField(o,"teacher","teachername","staff","staffname","teacher name")
+};
+}
+
+function convertRows(value,mapper){
+const rows=unwrapRows(value);
+
+if(!rows.length)return [];
+
+if(Array.isArray(rows[0])){
+const headers=rows[0];
+
+return rows.slice(1)
+.filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!==""))
+.map(r=>mapper(rowObject(headers,r)))
+.filter(Boolean);
+}
+
+return rows.map(mapper).filter(Boolean);
+}
+
+async function loadSchoolData(isRefresh=false){
+
+const token=localStorage.getItem("eduplus_token")||"";
+
+if(!token){
+location.href="login.html";
+throw new Error("Your session has expired. Please log in again.");
+}
+
+if(isRefresh){
+$("refreshIcon").classList.add("fa-spin");
+}
+
+setDataStatus("Loading your school's private records...");
+
+try{
+
+const response=await fetch(
+EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token),
+{
+method:"GET",
+cache:"no-store"
+}
+);
+
+if(!response.ok){
+throw new Error("Server request failed (HTTP "+response.status+").");
+}
+
+const data=await response.json();
+
+if(!data||String(data.result||"").toLowerCase()!=="success"){
+
+if((data.message||"").toLowerCase().includes("session")){
+localStorage.removeItem("eduplus_token");
+localStorage.removeItem("eduplus_user");
+location.href="login.html";
+}
+
+throw new Error(data?.message||"Could not load your school's saved records.");
+}
+
+const root=data.schoolData||data.data||data;
+
+const teacherSource=root.teachers??root.Teachers??data.teachers??data.Teachers??[];
+
+const timetableSource=root.timetable??root.Timetable??data.timetable??data.Timetable??[];
+
+allTeachers=convertRows(teacherSource,mapTeacher)
+.filter(t=>t.name&&String(t.status).toLowerCase()!=="inactive");
+
+timetableData=convertRows(timetableSource,mapTimetable)
+.filter(t=>t.day&&t.period&&t.class&&t.subject!=="");
+
+schoolDataReady=true;
+
+localStorage.setItem("eduplus_teachers",JSON.stringify(allTeachers));
+localStorage.setItem("eduplus_timetable",JSON.stringify(timetableData));
+
+if(data.schoolName){
+$("schoolName").textContent=data.schoolName;
+}
+
+populateClassOptions();
+
+setDataStatus(
+`${allTeachers.length} active teachers and ${timetableData.length} timetable records loaded successfully.`,
+"success"
+);
+
+if(!allTeachers.length||!timetableData.length){
+
+setDataStatus(
+"Dashboard data incomplete: please upload and save both Teachers PDF and Timetable PDF on Dashboard.",
+"error"
+);
+
+}
+
+return data;
+
+}catch(error){
+
+schoolDataReady=false;
+
+setDataStatus(error.message||"Could not load school data.","error");
+
+throw error;
+
+}finally{
+
+$("refreshIcon").classList.remove("fa-spin");
+
+}
+
+}
+
+function normalizeDay(day){
+
+const x=String(day||"").toLowerCase();
+
+return ({
+mon:"Monday",monday:"Monday",
+tue:"Tuesday",tuesday:"Tuesday",
+wed:"Wednesday",wednesday:"Wednesday",
+thu:"Thursday",thursday:"Thursday",
+fri:"Friday",friday:"Friday",
+sat:"Saturday",saturday:"Saturday",
+sun:"Sunday",sunday:"Sunday"
+})[x]||day;
+
+}
+
+function selectedDay(){
+
+const v=$("absenceDate").value;
+
+if(!v)return "";
+
+return normalizeDay(
+new Intl.DateTimeFormat("en-US",{
+weekday:"long",
+timeZone:"UTC"
+}).format(new Date(v+"T12:00:00Z"))
+);
+
+}
+
+function isYes(v){
+
+return ["yes","true","1","available","y"].includes(
+String(v||"").trim().toLowerCase()
+);
+
+}
+
+function periodSort(a,b){
+
+const na=parseFloat(a);
+const nb=parseFloat(b);
+
+return Number.isFinite(na)&&Number.isFinite(nb)
+?na-nb
+:String(a).localeCompare(b,undefined,{numeric:true});
+
+}
+
+function periodLabel(p){
+
+const n=Number(p);
+
+if(!Number.isFinite(n))return String(p);
+
+const suffix=n===1?"st":n===2?"nd":n===3?"rd":"th";
+
+return `${n}${suffix} Period`;
+
+}
+
+function updatePeriodOptions(){
+
+const day=selectedDay();
+const className=$("classSelect").value;
+
+const period=$("periodSelect");
+const subject=$("subjectSelect");
+
+const rows=timetableData.filter(
+x=>normalizeDay(x.day)===day&&x.class===className
+);
+
+const periods=[...new Set(rows.map(x=>String(x.period)))]
+.sort(periodSort);
+
+period.innerHTML=
+'<option value="">Select period</option>'+
+periods.map(p=>`
+<option value="${escapeHTML(p)}">
+${escapeHTML(periodLabel(p))}
+</option>
+`).join("");
+
+subject.innerHTML=
+'<option value="">Subject will load from timetable</option>';
+
+subject.disabled=true;
+
+updateSubjectFromTimetable();
+
+}
+
+function updateSubjectFromTimetable(){
+
+const day=selectedDay();
+const className=$("classSelect").value;
+const period=$("periodSelect").value;
+
+const row=timetableData.find(
+x=>normalizeDay(x.day)===day&&
+x.class===className&&
+String(x.period)===String(period)
+);
+
+const subject=$("subjectSelect");
+
+subject.innerHTML=row
+?`<option value="${escapeHTML(row.subject)}">${escapeHTML(row.subject)}</option>`
+:'<option value="">No lesson found for this slot</option>';
+
+subject.disabled=true;
+
+}
+
+function populateClassOptions(){
+
+const classes=[
+...new Set(timetableData.map(x=>x.class).filter(Boolean))
+].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+
+$("classSelect").innerHTML=
+'<option value="">Select class / section</option>'+
+classes.map(c=>`
+<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>
+`).join("");
+
+if(classes.length){
+$("classSelect").value=classes[0];
+}
+
+const today=new Date();
+let chosen=null;
+
+for(let offset=0;offset<8;offset++){
+
+const candidate=new Date(today);
+candidate.setDate(today.getDate()+offset);
+
+const day=normalizeDay(
+new Intl.DateTimeFormat("en-US",{weekday:"long"}).format(candidate)
+);
+
+if(timetableData.some(x=>normalizeDay(x.day)===day)){
+chosen=candidate;
+break;
+}
+
+}
+
+if(chosen){
+
+const y=chosen.getFullYear();
+const m=String(chosen.getMonth()+1).padStart(2,"0");
+const d=String(chosen.getDate()).padStart(2,"0");
+
+$("absenceDate").value=`${y}-${m}-${d}`;
+
+}else{
+
+$("absenceDate").value=new Date().toLocaleDateString("en-CA");
+
+}
+
+updatePeriodOptions();
+
+}
+
+function setDataStatus(message,type="info"){
+
+const el=$("dataStatus");
+
+el.className="status "+type;
+
+const icon=type==="success"
+?"fa-circle-check"
+:type==="error"
+?"fa-circle-exclamation"
+:"fa-circle-info";
+
+el.innerHTML=`
+<i class="fa-solid ${icon}"></i>
+<span>${escapeHTML(message)}</span>
+`;
+
+}
+
+function toggleSidebar(){
+
+$("sidebar").classList.toggle("show");
+$("overlay").classList.toggle("show");
+
+}
+
+function closeSidebar(){
+
+$("sidebar").classList.remove("show");
+$("overlay").classList.remove("show");
+
+}
+
+function toggleTheme(){
+
+const dark=document.body.classList.toggle("dark");
+
+localStorage.setItem("eduplus_theme",dark?"dark":"light");
+
+}
+
+function confirmLogout(){
+
+if(!confirm("Are you sure you want to logout?"))return;
+
+localStorage.removeItem("eduplus_token");
+localStorage.removeItem("eduplus_user");
+
+location.href="login.html";
+
+}
+
+function loadProfile(){
+
+let user={};
+
+try{
+user=JSON.parse(localStorage.getItem("eduplus_user")||"{}");
+}catch(e){}
+
+const name=user.name||user.adminName||"Administrator";
+const school=user.school_name||user.schoolName||"Your School";
+
+$("adminName").textContent=name;
+$("adminAvatar").textContent=name.charAt(0).toUpperCase()||"A";
+$("schoolName").textContent=school;
+
+$("welcomeLine").textContent=
+`Manage ${school}'s teacher absences and substitution records.`;
+
+$("todayDate").textContent=
+new Intl.DateTimeFormat("en-PK",{
+weekday:"short",
+day:"numeric",
+month:"short",
+year:"numeric"
+}).format(new Date());
+
+}
+
+/* TEACHER SEARCH */
+
+function showSuggestions(){
+
+const input=$("teacherSearch").value.trim().toLowerCase();
+const box=$("suggestionsList");
+
+if(!input){
+box.style.display="none";
+box.innerHTML="";
+return;
+}
+
+if(!schoolDataReady){
+
+box.innerHTML='<div class="empty-suggestion">School data is still loading. Please wait.</div>';
+box.style.display="block";
+
+return;
+
+}
+
+const matches=allTeachers.filter(t=>
+(t.name.toLowerCase().includes(input)||
+t.subject.toLowerCase().includes(input))&&
+!selectedTeachers.includes(t.name)
+);
+
+if(!matches.length){
+
+box.innerHTML=
+'<div class="empty-suggestion">No matching teacher found in your saved teacher list.</div>';
+
+box.style.display="block";
+
+return;
+
+}
+
+box.innerHTML=matches.map(t=>`
+<div class="suggestion"
+role="option"
+tabindex="0"
+data-teacher="${encodeURIComponent(t.name)}">
+
+<strong>${escapeHTML(t.name)}</strong>
+<small>${escapeHTML(t.subject||"Subject not specified")}</small>
+
+</div>
+`).join("");
+
+box.style.display="block";
+
+box.querySelectorAll(".suggestion").forEach(el=>{
+
+const choose=()=>selectTeacher(decodeURIComponent(el.dataset.teacher));
+
+el.addEventListener("click",choose);
+
+el.addEventListener("keydown",e=>{
+if(e.key==="Enter")choose();
+});
+
+});
+
+}
+
+function selectTeacher(name){
+
+const teacher=allTeachers.find(t=>t.name===name);
+
+if(!teacher)return;
+
+if(!selectedTeachers.includes(name)){
+selectedTeachers.push(name);
+}
+
+$("teacherSearch").value="";
+$("suggestionsList").style.display="none";
+
+renderSelectedTeachers();
+
+}
+
+function addTeacherByEnter(){
+
+const v=$("teacherSearch").value.trim().toLowerCase();
+
+const teacher=allTeachers.find(t=>
+t.name.toLowerCase()===v||
+t.subject.toLowerCase()===v
+);
+
+if(teacher)selectTeacher(teacher.name);
+
+}
+
+function removeTeacher(name){
+
+selectedTeachers=selectedTeachers.filter(x=>x!==name);
+
+renderSelectedTeachers();
+
+showSuggestions();
+
+}
+
+function renderSelectedTeachers(){
+
+$("selectedCount").textContent=selectedTeachers.length+" selected";
+
+const box=$("selectedTeachersContainer");
+
+if(!selectedTeachers.length){
+
+box.innerHTML=
+'<p class="empty-state">No teacher selected yet. Search above and choose a teacher.</p>';
+
+return;
+
+}
+
+box.innerHTML=selectedTeachers.map(name=>`
+<span class="teacher-chip">
+
+${escapeHTML(name)}
+
+<button type="button"
+aria-label="Remove teacher"
+data-remove="${encodeURIComponent(name)}">
+
+<i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</span>
+`).join("");
+
+box.querySelectorAll("[data-remove]").forEach(b=>{
+
+b.addEventListener("click",()=>{
+removeTeacher(decodeURIComponent(b.dataset.remove));
+});
+
+});
+
+}
+
+/* FIND SUBSTITUTE */
+
+function findSubstitutes(){
+
+if(!schoolDataReady){
+
+alert("School data is not loaded yet. Please refresh the page.");
+
+return;
+
+}
+
+if(!selectedTeachers.length){
+
+alert("Please select the absent teacher from your saved teacher list.");
+
+$("teacherSearch").focus();
+
+return;
+
+}
+
+const day=selectedDay();
+const className=$("classSelect").value;
+const period=$("periodSelect").value;
+const date=$("absenceDate").value;
+
+if(!day||!className||!period||!date){
+
+alert("Please select the absence date, class and period.");
+
+return;
+
+}
+
+const lesson=timetableData.find(x=>
+normalizeDay(x.day)===day&&
+x.class===className&&
+String(x.period)===String(period)
+);
+
+if(!lesson){
+
+alert("No lesson found for this date, class and period in the saved timetable.");
+
+return;
+
+}
+
+const matchedAbsent=selectedTeachers.filter(
+name=>lesson.teacher.toLowerCase()===name.toLowerCase()
+);
+
+if(!matchedAbsent.length){
+
+alert(
+`According to the saved timetable, ${lesson.teacher} teaches ${className} on ${day}, ${periodLabel(period)}. Please select the correct absent teacher.`
+);
+
+return;
+
+}
+
+const busyTeachers=new Set(
+
+timetableData.filter(x=>
+normalizeDay(x.day)===day&&
+String(x.period)===String(period)&&
+x.teacher&&
+x.teacher!=="-"&&
+x.subject!=="-"
+
+).map(x=>x.teacher.toLowerCase())
+
+);
+
+const available=allTeachers.filter(t=>
+isYes(t.available)&&
+!matchedAbsent.some(a=>a.toLowerCase()===t.name.toLowerCase())&&
+!busyTeachers.has(t.name.toLowerCase())
+);
+
+const subjectKey=eduKey(lesson.subject);
+
+const subjectMatches=available.filter(t=>
+eduKey(t.subject).includes(subjectKey)||
+subjectKey.includes(eduKey(t.subject))
+);
+
+const ranked=[
+...subjectMatches,
+...available.filter(t=>!subjectMatches.includes(t))
+];
+
+const list=$("resultsList");
+const container=$("resultsContainer");
+
+list.innerHTML="";
+
+$("resultsSummary").textContent=
+`${day} · ${className} · ${periodLabel(period)} · ${lesson.subject}`;
+
+if(!ranked.length){
+
+list.innerHTML=`
+<div class="no-match" style="grid-column:1/-1">
+
+<strong>No Eligible Substitute Found</strong><br>
+
+No available substitute is free during this period.
+Only teachers marked YES for substitute availability and not assigned to another lesson have been considered.
+
+</div>
+`;
+
+}else{
+
+const chosen=ranked[0];
+const alts=ranked.slice(1,4);
+
+const dateText=new Date(date+"T00:00:00").toLocaleDateString(
+"en-PK",
+{
+day:"numeric",
+month:"short",
+year:"numeric"
+}
+);
+
+list.innerHTML=`
+
+<article class="result-card">
+
+<div class="result-top">
+
+<span class="period-label">
+<i class="fa-regular fa-calendar-check me-1" style="color:var(--gold)"></i>
+Substitute Suggestion
+</span>
+
+<span class="assigned-pill">
+<i class="fa-solid fa-check me-1"></i>
+Available
+</span>
+
+</div>
+
+<div class="result-details">
+
+<div class="detail-box">
+<small>ABSENT TEACHER</small>
+<strong>${escapeHTML(lesson.teacher)}</strong>
+</div>
+
+<div class="detail-box">
+<small>CLASS / SECTION</small>
+<strong>${escapeHTML(className)}</strong>
+</div>
+
+<div class="detail-box">
+<small>PERIOD</small>
+<strong>${escapeHTML(periodLabel(period))}</strong>
+</div>
+
+<div class="detail-box">
+<small>DATE</small>
+<strong>${escapeHTML(dateText)} (${escapeHTML(day)})</strong>
+</div>
+
+</div>
+
+<div class="substitute-person">
+
+<span class="person-avatar">
+${escapeHTML(chosen.name.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join(""))}
+</span>
+
+<span>
+<small>AVAILABLE SUBSTITUTE · ${escapeHTML(chosen.subject||"Subject not specified")}</small>
+<strong>${escapeHTML(chosen.name)}</strong>
+</span>
+
+</div>
+
+<div class="alternatives">
+
+<strong>Other available teachers:</strong>
+
+${alts.length
+?alts.map(t=>escapeHTML(t.name)).join(" · ")
+:"No other eligible substitute"}
+
+<br>
+
+<strong>Lesson Subject:</strong> ${escapeHTML(lesson.subject)}
+
+</div>
+
+</article>
+
+`;
+
+}
+
+container.style.display="block";
+
+container.scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+}
+
+/* INITIALIZATION */
+
+document.addEventListener("DOMContentLoaded",async()=>{
+
+if(!localStorage.getItem("eduplus_token")){
+location.href="login.html";
+return;
+}
+
+if(localStorage.getItem("eduplus_theme")==="dark"){
+document.body.classList.add("dark");
+}
+
+loadProfile();
+
+$("teacherSearch").addEventListener("input",showSuggestions);
+
+$("teacherSearch").addEventListener("keydown",e=>{
+
+if(e.key==="Enter"){
+
+e.preventDefault();
+
+const first=document.querySelector(".suggestion");
+
+if(first){
+first.click();
+}else{
+addTeacherByEnter();
+}
+
+}
+
+if(e.key==="Escape"){
+$("suggestionsList").style.display="none";
+}
+
+});
+
+document.addEventListener("click",e=>{
+
+if(!e.target.closest(".field-wrap")){
+$("suggestionsList").style.display="none";
+}
+
+});
+
+$("absenceDate").addEventListener("change",updatePeriodOptions);
+
+$("classSelect").addEventListener("change",updatePeriodOptions);
+
+$("periodSelect").addEventListener("change",updateSubjectFromTimetable);
+
+try{
+
+const data=await loadSchoolData();
+
+if(data.adminName){
+$("adminName").textContent=data.adminName;
+}
+
+if(data.schoolName){
+$("schoolName").textContent=data.schoolName;
+}
+
+}catch(error){
+
+console.error("EduPlus substitute page error:",error);
+
+}
+
+});
+
 </script>
+
 </body>
 </html>
