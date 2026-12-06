@@ -15,6 +15,11 @@
 .nav-label{color:#8297b0;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:14px 12px 9px}.nav-link{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:13px;font-weight:600;margin:3px 0;transition:.2s}.nav-link i{width:19px;text-align:center}.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.10);color:#fff}.nav-link.active{border-left:3px solid var(--gold)}
 .sidebar-bottom{margin-top:auto}.admin-mini{display:flex;align-items:center;gap:10px;padding:15px 9px 4px;border-top:1px solid rgba(255,255,255,.13)}.avatar{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--deep);font-weight:800}.admin-mini strong{display:block;font-size:12px}.admin-mini small{font-size:10px;color:#aebdd0}
 .main{margin-left:264px;min-height:100vh;padding:28px 32px 45px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.welcome h1{font-family:'Playfair Display',serif;font-size:29px;color:var(--navy);margin:0 0 5px}.welcome p{font-size:12px;color:var(--muted);margin:0}.top-actions{display:flex;align-items:center;gap:12px}.icon-btn{border:1px solid var(--border);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:10px}.date-pill{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--muted);font-size:12px}.mobile-toggle{display:none}
+
+/* HERO SECTION ADDED */
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:27px 30px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px rgba(16,43,78,.13);margin-bottom:20px}.hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:40px;top:-135px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}.hero-inner{position:relative;z-index:1;max-width:690px}.kicker{color:#f7d47e;font-size:10px;letter-spacing:2px;font-weight:800;margin-bottom:8px}.hero h1{font-family:"Playfair Display",serif;font-size:clamp(27px,3vw,37px);font-weight:700;margin:0 0 8px}.hero p{font-size:12px;line-height:1.7;color:#d8e4ef;max-width:570px;margin:0}.hero-icon{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--gold);font-size:43px}
+/* END HERO SECTION */
+
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:20px}.stat-card,.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:17px}.blue{background:#e8f1fc;color:var(--blue)}.gold{background:#fff5dc;color:#c38b12}.green{background:#e4f7ef;color:var(--green)}.purple{background:#f0eafa;color:#8963c6}.stat-value{font-size:29px;font-weight:800;color:var(--navy);margin:15px 0 3px}.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-foot{font-size:10px;color:#9aa7b6;margin-top:7px}
 .grid-two{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.panel-head h3{font-size:15px;font-weight:800;color:var(--navy);margin:0}.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.panel-head h3 i{color:var(--gold);margin-right:7px}
 .status{padding:12px 14px;border-radius:10px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;background:#e9f7f0;color:#16835e}.status.info{background:#edf4fc;color:#245b8b}.status.warn{background:#fff5df;color:#a87512}.status.error{background:#fff0f0;color:#c04450}
@@ -48,6 +53,16 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
   <div class="d-flex align-items-start gap-3"><button class="icon-btn mobile-toggle" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button><div class="welcome"><h1>Dashboard</h1><p id="welcomeLine">Your school's live overview and management centre.</p></div></div>
   <div class="top-actions"><div class="date-pill"><i class="fa-regular fa-calendar me-2"></i><span id="todayDate"></span></div><button class="icon-btn" onclick="loadSchoolData()" title="Refresh"><i class="fa-solid fa-rotate" id="refreshIcon"></i></button></div>
  </header>
+
+ <!-- HERO SECTION ADDED -->
+ <section class="hero">
+  <div class="hero-inner">
+   <div class="kicker">PLAN · ORGANISE · TEACH</div>
+   <h1>Your School, <span style="color:#f2b632">In Sync.</span></h1>
+   <p>Create and manage your weekly class timetable in one simple place. Add lessons, assign teachers, filter by day and print a clean schedule for your staff.</p>
+  </div>
+  <div class="hero-icon"><i class="fa-solid fa-calendar-days"></i></div>
+ </section>
 
  <section class="stats-grid">
   <div class="stat-card"><div class="stat-top"><div class="stat-label">Total Teachers</div><div class="stat-icon blue"><i class="fa-solid fa-chalkboard-user"></i></div></div><div class="stat-value" id="totalTeachers">0</div><div class="stat-foot">Uploaded teacher records</div></div>
