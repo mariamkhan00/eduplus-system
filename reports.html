@@ -1,15 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Manage your school timetable with EduPlus Smart School Management.">
-<title>Timetable | EduPlus</title>
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/mariamkhan00/eduplus-system/main/favicon.png">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#0b203b">
+<title>Reports & Analytics | EduPlus</title>
+<link rel="icon" href="https://raw.githubusercontent.com/mariamkhan00/eduplus-system/main/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 /* ===== DASHBOARD STYLE THEME ===== */
 :root{--navy:#102b4e;--deep:#0b203b;--blue:#1d568b;--gold:#f2b632;--bg:#f4f7fb;--text:#24364b;--muted:#8290a2;--border:#e8edf3;--green:#20a779;--red:#dc5965;--shadow:0 5px 22px rgba(16,43,78,.07)}
@@ -22,7 +18,7 @@
 .nav-label{color:#8297b0;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:14px 12px 9px}
 .side-menu{list-style:none;padding:0;margin:0;overflow-y:auto;flex:1}
 .side-menu li{margin:3px 0}
-.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:14px;font-weight:600;transition:.2s}
+.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:13px;font-weight:600;transition:.2s}
 .side-menu a i{width:19px;text-align:center}
 .side-menu a:hover,.side-menu a.active{background:rgba(255,255,255,.10);color:#fff}
 .side-menu a.active{border-left:3px solid var(--gold)}
@@ -37,15 +33,14 @@
 .admin-details strong{display:block;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .admin-details small{display:block;color:#aebdd0;font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.main{margin-left:264px;min-height:100vh;padding:25px 28px 32px;max-width:calc(100% - 264px)}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px}
-.top-left{display:flex;align-items:center;gap:12px}
-.mobile-toggle{display:none;border:1px solid var(--border);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:11px}
-.page-title{font-family:"Playfair Display",serif;color:var(--navy);font-size:27px;font-weight:700;margin:0}
-.page-subtitle{font-size:10px;color:var(--muted);margin:4px 0 0}
-.top-right{display:flex;align-items:center;gap:10px}
-.date-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:#7d8a9a;font-size:10px;font-weight:600}
-.round-btn{width:39px;height:39px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+.main{margin-left:264px;min-height:100vh;padding:28px 32px 45px;max-width:calc(100% - 264px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}
+.welcome h1{font-family:'Playfair Display',serif;font-size:29px;color:var(--navy);margin:0 0 5px}
+.welcome p{font-size:12px;color:var(--muted);margin:0}
+.top-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{border:1px solid var(--border);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+.date-pill{background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--muted);font-size:12px}
+.mobile-toggle{display:none}
 
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:27px 30px;background:linear-gradient(110deg,#102b4e,#173e68 64%,#1d568b);color:#fff;box-shadow:0 16px 35px rgba(16,43,78,.13);margin-bottom:20px}
 .hero:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:40px;top:-135px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
@@ -55,354 +50,85 @@
 .hero p{font-size:12px;line-height:1.7;color:#d8e4ef;max-width:570px;margin:0}
 .hero-icon{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:105px;height:105px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;color:var(--gold);font-size:43px}
 
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.stat{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow)}
-.stat-icon{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;font-size:17px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:17px}
+.toolbar-group{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.filter{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;color:#526176;font:inherit;font-size:11px}
+.btn-gold,.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:30px;font-size:11px;font-weight:800}
+.btn-gold{border:0;background:var(--gold);color:var(--deep)}
+.btn-gold:hover{background:#ffd16a;color:var(--deep)}
+.btn-outline{border:1px solid var(--border);background:#fff;color:var(--navy)}
+
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 13px}
+.section-heading h2{font-size:16px;font-weight:800;color:var(--navy);margin:0}
+.section-heading p{font-size:10px;color:var(--muted);margin:4px 0 0}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:15px;padding:16px;box-shadow:var(--shadow)}
+.stat-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center}
 .blue-bg{background:#e8f1fc;color:var(--blue)}
-.green-bg{background:#e4f7ef;color:var(--green)}
 .gold-bg{background:#fff5dc;color:#c38b12}
-.stat-label{font-size:12px;color:var(--muted);font-weight:600;margin-top:14px}
-.stat-number{font-size:29px;font-weight:800;color:var(--navy);line-height:1.2}
-.stat-note{font-size:10px;color:#9aa7b6;margin-top:6px}
+.green-bg{background:#e4f7ef;color:var(--green)}
+.red-bg{background:#fff0ef;color:#dc5965}
+.stat-label{font-size:10px;color:var(--muted);font-weight:700;margin-top:10px}
+.stat-number{font-size:26px;color:var(--navy);font-weight:800;line-height:1.2}
+.stat-note{font-size:9px;color:#8996a5;margin-top:3px}
 
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 15px}
-.section-head h2{color:var(--navy);font-size:16px;font-weight:800;margin:0}
-.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
-.toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.btn-gold{border:0;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:30px;background:var(--gold);color:var(--deep);font-size:11px;font-weight:800;transition:.2s}
-.btn-gold:hover{background:#ffd16a;color:var(--deep);transform:translateY(-2px)}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--border);border-radius:30px;background:#fff;color:var(--navy);font-size:11px;font-weight:700;cursor:pointer}
-.btn-outline:hover{background:#f7f9fc}
-
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:15px;box-shadow:var(--shadow)}
-.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.filter-select,.search-input{padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:#fff;color:#526176;font:inherit;font-size:11px;outline:none}
-.search-wrap{position:relative;min-width:220px}
-.search-wrap i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#93a0af;font-size:12px}
-.search-input{padding-left:35px;width:100%}
-.filter-select:focus,.search-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,182,50,.15)}
-
-.week-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.day-tab{border:1px solid var(--border);border-radius:13px;background:#fff;padding:12px 8px;text-align:center;cursor:pointer;transition:.2s;color:#627187;box-shadow:0 3px 12px rgba(16,43,78,.025)}
-.day-tab strong{display:block;font-size:12px;color:var(--navy)}
-.day-tab span{display:block;font-size:10px;color:#8996a5;margin-top:4px}
-.day-tab.active{background:var(--navy);border-color:var(--navy);box-shadow:0 6px 16px rgba(16,43,78,.14)}
-.day-tab.active strong,.day-tab.active span{color:#fff}
-.day-tab:hover:not(.active){border-color:#e8c56d;background:#fffaf0}
-
-.table-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:6px 17px 12px;box-shadow:var(--shadow)}
+.grid-two{display:grid;grid-template-columns:1.25fr 1fr;gap:15px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
+.panel-head h3{font-size:13px;font-weight:800;color:var(--navy);margin:0}
+.panel-head span{font-size:9px;color:#8996a5}
+.chart-wrap{height:260px;position:relative}
+.chart-wrap.short{height:230px}
+.report-table{width:100%;border-collapse:collapse;min-width:600px}
+.report-table th{font-size:9px;color:#8996a5;letter-spacing:.7px;text-align:left;padding:12px 10px;border-bottom:1px solid var(--border)}
+.report-table td{font-size:10px;color:#526176;padding:12px 10px;border-bottom:1px solid #f0f2f5}
+.report-table tr:last-child td{border-bottom:0}
+.report-table strong{color:var(--navy)}
 .table-wrap{overflow-x:auto}
-.schedule-table{width:100%;border-collapse:collapse;min-width:760px}
-.schedule-table th{text-align:left;padding:15px 11px;border-bottom:1px solid var(--border);font-size:9px;letter-spacing:.7px;color:#8996a5;font-weight:800;white-space:nowrap;background:#f7f9fc}
-.schedule-table td{padding:13px 11px;border-bottom:1px solid #f0f2f5;font-size:11px;color:#526176;vertical-align:middle}
-.schedule-table tr:last-child td{border-bottom:0}
-.schedule-table tbody tr:hover{background:#fbfcfe}
-.period-badge{display:inline-block;padding:6px 9px;border-radius:8px;background:#eaf2fa;color:#1d568b;font-size:9px;font-weight:800}
-.class-badge{display:inline-block;padding:6px 10px;border-radius:20px;background:#fff4d9;color:#936706;font-size:9px;font-weight:800}
-.teacher-cell{display:flex;align-items:center;gap:8px}
-.teacher-avatar{width:29px;height:29px;border-radius:9px;background:#eaf2fa;color:var(--navy);display:grid;place-items:center;font-size:10px;font-weight:800}
-.subject-name{color:var(--navy);font-weight:800}
-.action-btn{width:30px;height:30px;border:0;border-radius:9px;background:#f1f5f9;color:#56708c;display:inline-grid;place-items:center;cursor:pointer;margin-right:4px}
-.action-btn:hover{background:#eaf2fa;color:var(--navy)}
-.action-btn.delete:hover{background:#fff0ef;color:#c04c48}
-.empty-state{text-align:center;padding:38px 15px;color:#8996a5}
-.empty-state i{font-size:27px;color:#c2ccd7;margin-bottom:10px}
-.empty-state strong{display:block;color:var(--navy);font-size:13px;margin-bottom:4px}
-.empty-state p{font-size:10px;margin:0}
-
-.tip-card{display:flex;gap:12px;align-items:flex-start;background:#fffaf0;border:1px solid #f3e3b9;border-radius:13px;padding:13px 15px;margin-top:15px}
-.tip-card i{color:#bd850c;margin-top:2px}
-.tip-card strong{display:block;color:var(--navy);font-size:11px}
-.tip-card p{margin:3px 0 0;color:#7e8791;font-size:10px;line-height:1.5}
+.empty{text-align:center;padding:28px;color:#8996a5;font-size:11px}
+.note{margin-top:13px;padding:12px 14px;border-radius:12px;background:#fffaf0;border:1px solid #f3e3b9;color:#7e8791;font-size:10px;line-height:1.6}
+.note strong{color:var(--navy)}
 .footer-note{text-align:center;color:#9aa5b2;font-size:9px;padding:24px 0 4px}
-.pdf-upload-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px dashed #d9a82f;border-radius:30px;background:#fffaf0;color:#805d0b;font-size:11px;font-weight:800;cursor:pointer}
-.pdf-upload-btn:hover{background:#fff1c9}
-.pdf-preview-wrap{max-height:340px;overflow:auto;border:1px solid var(--border);border-radius:10px}
-.pdf-preview-table{width:100%;border-collapse:collapse;font-size:11px}
-.pdf-preview-table th,.pdf-preview-table td{padding:9px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
-.pdf-preview-table th{position:sticky;top:0;background:#f4f7fb;color:#687789;font-size:9px;letter-spacing:.5px}
-.pdf-progress{height:7px;border-radius:20px;background:#edf1f5;overflow:hidden;margin-top:10px}
-.pdf-progress>span{display:block;height:100%;width:0;background:#f2b632;transition:width .2s}
-.pdf-status{font-size:11px;color:#687789;margin-top:8px}
+.status-line{font-size:10px;font-weight:700;padding:9px 12px;border-radius:10px;margin-bottom:14px;background:#edf7f2;color:#19734e}
+.status-line.error{background:#fff0ef;color:#b84c4c}
+.status-line.loading{background:#eef4fa;color:#315d85}
+.report-head-print{display:none}
 
-.modal-content{border:1px solid var(--border);border-radius:17px;background:#fff;color:var(--text);box-shadow:0 18px 55px rgba(16,43,78,.15)}
-.modal-header,.modal-footer{border-color:var(--border)}
-.modal-title{font-family:"Playfair Display",serif;color:var(--navy);font-weight:700}
-.form-label{font-size:11px;font-weight:800;color:var(--navy)}
-.form-control,.form-select{padding:11px 12px;border:1px solid var(--border);border-radius:10px;font-family:"DM Sans",sans-serif;font-size:12px}
-.form-control:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,182,50,.15)}
+body.dark-mode{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark-mode,body.dark-mode .main{background:var(--bg);color:var(--text)}body.dark-mode .panel,body.dark-mode .stat,body.dark-mode .toolbar,body.dark-mode .date-pill,body.dark-mode .round-btn,body.dark-mode .mobile-toggle,body.dark-mode .filter,body.dark-mode .btn-outline{background:#17283b;border-color:#2a3b50;color:var(--text)}body.dark-mode .welcome h1,body.dark-mode .stat-number,body.dark-mode .panel-head h3,body.dark-mode .teacher-name,body.dark-mode .field-label,body.dark-mode .school-name{color:#e8eff8}body.dark-mode th{background:#20344a;color:#c4d1df}body.dark-mode td{border-color:#2a3b50}body.dark-mode .note{background:#1c3550;border-color:#42516a;color:#bfccda}body.dark-mode .note strong{color:#f2f6fb}body.dark-mode .btn-close{filter:invert(1)}
 
-/* Dark Mode */
-body.dark-mode{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}
-body.dark-mode,body.dark-mode .main{background:var(--bg);color:var(--text)}
-body.dark-mode .stat,body.dark-mode .toolbar,body.dark-mode .table-card,body.dark-mode .date-pill,body.dark-mode .round-btn,body.dark-mode .mobile-toggle,body.dark-mode .day-tab,body.dark-mode .btn-outline,body.dark-mode .modal-content,body.dark-mode .filter-select,body.dark-mode .search-input{background:#17283b;border-color:#2a3b50;color:#e2eaf3}
-body.dark-mode .welcome h1,body.dark-mode .section-head h2,body.dark-mode .stat-number,body.dark-mode .subject-name,body.dark-mode .empty-state strong,body.dark-mode .modal-title,body.dark-mode .form-label{color:#e8eff8}
-body.dark-mode .stat-label,body.dark-mode .stat-note,body.dark-mode .section-head p,body.dark-mode .welcome p{color:#a0afc1}
-body.dark-mode .schedule-table th{background:#20344a;color:#c4d1df;border-color:#2a3b50}
-body.dark-mode .schedule-table td{color:#c4d1df;border-color:#2a3b50}
-body.dark-mode .schedule-table tbody tr:hover{background:#20344a}
-body.dark-mode .day-tab strong{color:#e2eaf3}
-body.dark-mode .day-tab span{color:#a0afc1}
-body.dark-mode .day-tab.active{background:#1d568b;border-color:#1d568b}
-body.dark-mode .tip-card{background:#1c3550;border-color:#42516a}
-body.dark-mode .tip-card strong{color:#e8eff8}
-body.dark-mode .tip-card p{color:#c4d1df}
-body.dark-mode .pdf-preview-table th{background:#20344a;color:#c4d1df}
-body.dark-mode .btn-close{filter:invert(1)}
-body.dark-mode .brand h2,body.dark-mode .brand small{color:#fff}
-
-@media(max-width:900px){
- .sidebar{transform:translateX(-100%)}
- .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;max-width:100%;padding:20px}
- .mobile-toggle{display:grid;place-items:center}
-}
-@media(max-width:650px){
- .main{padding:14px}
- .welcome h1{font-size:24px}
- .date-pill{display:none}
- .stats{grid-template-columns:1fr 1fr}
- .week-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media print{.sidebar,.topbar,.hero,.stats,.section-head,.toolbar,.tip-card,.footer-note,.action-col{display:none!important}.main{margin:0;max-width:100%;padding:0}.table-card{border:0;box-shadow:none}.schedule-table{min-width:0}.schedule-table th,.schedule-table td{color:#111!important}}
-</style>
-</head>
-<body data-pdf-kind="timetable">
-<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
-<aside class="sidebar" id="sidebar">
- <a class="brand" href="index.html">
-  <span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span>
-  <span>
-    <h2>EduPlus</h2>
-    <small>SMART SCHOOL SYSTEM</small>
-  </span>
- </a>
- <div class="nav-label">MAIN MENU</div>
- <ul class="side-menu">
-  <li><a href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a></li>
-  <li><a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a></li>
-  <li><a class="active" href="timetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a></li>
-  <li><a href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li>
-  <li><a href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a></li>
-  <li><a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
- </ul>
- <div class="sidebar-bottom">
-  <div class="sidebar-tools">
-    <button type="button" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</button>
-    <a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
-  </div>
-  <div class="admin-mini">
-   <div class="avatar" id="userAvatar">M</div>
-   <div class="admin-details"><strong id="adminName">Administrator</strong><small id="schoolName">School Administrator</small></div>
-  </div>
- </div>
-</aside>
-<main class="main">
-<header class="topbar">
- <div class="top-left">
-  <button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
-  <div class="page-heading"><h1>Timetable</h1><p id="welcomeSubtitle">Manage your school's weekly class schedule.</p></div>
- </div>
- <div class="top-right">
-  <div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div>
-  <button class="round-btn" onclick="loadData()" title="Refresh timetable" aria-label="Refresh timetable"><i class="fa-solid fa-rotate-right"></i></button>
- </div>
-</header>
-<section class="hero"><div class="hero-inner"><div class="kicker">PLAN · ORGANISE · TEACH</div><h1>Your School, <span style="color:#f2b632">In Sync.</span></h1><p>Create and manage your weekly class timetable in one simple place. Add lessons, assign teachers, filter by day and print a clean schedule for your staff.</p></div><div class="hero-icon"><i class="fa-solid fa-calendar-days"></i></div></section>
-<section class="stats">
- <article class="stat"><span class="stat-icon blue-bg"><i class="fa-solid fa-calendar-check"></i></span><div class="stat-label">Scheduled Classes</div><div class="stat-number" id="totalClasses">0</div><div class="stat-note">Entries in your timetable</div></article>
- <article class="stat"><span class="stat-icon green-bg"><i class="fa-solid fa-user-tie"></i></span><div class="stat-label">Teachers Assigned</div><div class="stat-number" id="assignedTeachers">0</div><div class="stat-note">Different teachers on schedule</div></article>
- <article class="stat"><span class="stat-icon gold-bg"><i class="fa-solid fa-layer-group"></i></span><div class="stat-label">Classes / Sections</div><div class="stat-number" id="classGroups">0</div><div class="stat-note">Different class groups scheduled</div></article>
-</section>
-<div class="section-head"><div><h2>Weekly Timetable</h2><p>Choose a day to view its lessons, or see the full week</p></div><div class="toolbar-right"><button class="btn-outline" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button><button class="btn-outline" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> Export CSV</button></div></div>
-<div class="week-strip" id="weekStrip"></div>
-<section class="toolbar"><div class="toolbar-left"><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="search-input" id="searchInput" type="search" placeholder="Search class, subject or teacher..." oninput="renderTimetable()"></div></div><div class="toolbar-right"><select class="filter-select" id="dayFilter" onchange="setDayFilter(this.value)"><option value="all">All days</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select><button class="pdf-upload-btn" onclick="showPdfImport()"><i class="fa-solid fa-file-pdf"></i> Upload Timetable PDF</button><button class="btn-gold" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> Add Class</button></div></section>
-<section class="table-card"><div class="table-wrap"><table class="schedule-table"><thead><tr><th>DAY</th><th>PERIOD</th><th>CLASS</th><th>SUBJECT</th><th>TEACHER</th><th class="action-col">ACTIONS</th></tr></thead><tbody id="timetableBody"></tbody></table></div><div class="empty-state" id="emptyState" hidden><i class="fa-regular fa-calendar-xmark"></i><strong>No classes found</strong><p>Add a lesson or change your search and day filter.</p></div></section>
-<div class="tip-card"><i class="fa-regular fa-lightbulb"></i><div><strong>Keep your timetable up to date</strong><p>Choose the day, period, class, subject and teacher when adding a lesson. Your changes are saved to your school's private EduPlus account and shared across devices.</p></div></div>
-<footer class="footer-note">© 2026 EduPlus · Smart School Management System · Developed by Mariam Khan</footer>
-</main>
-
-<div class="modal fade" id="pdfImportModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header px-4 py-3"><div><div class="kicker" style="color:#b77d06;margin:0 0 3px">SMART PDF IMPORT</div><h5 class="modal-title mb-0">Review extracted records</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body p-4"><p class="pdf-status" id="pdfStatus">Choose a PDF to begin.</p><div class="pdf-progress"><span id="pdfProgress"></span></div><div class="d-flex justify-content-between align-items-center flex-wrap gap-2 my-3"><small class="text-secondary" id="pdfCount">No records extracted yet.</small><small class="text-secondary">Please review the rows before importing.</small></div><div class="pdf-preview-wrap"><table class="pdf-preview-table"><thead id="pdfPreviewHead"></thead><tbody id="pdfPreviewBody"><tr><td class="text-secondary">Your extracted PDF records will appear here.</td></tr></tbody></table></div><div class="pdf-status">Tip: best results come from clear, text-based PDFs with visible column headings. Scanned PDFs will be processed with OCR where supported; always check the preview for mistakes.</div></div><div class="modal-footer px-4 py-3"><button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn-gold" id="pdfImportConfirm" disabled><i class="fa-solid fa-file-import"></i> Import Records</button></div></div></div></div>
-<input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden>
-
-<div class="modal fade" id="classModal" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header px-4 py-3"><div><div class="kicker" style="color:#b77d06;margin:0 0 3px">CLASS SCHEDULE</div><h5 class="modal-title mb-0" id="modalTitle">Add a Class</h5></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body p-4"><form id="timetableForm" onsubmit="saveClass(event)"><input type="hidden" id="editIndex" value="-1"><div class="row g-3"><div class="col-md-6"><label class="form-label" for="day">Day *</label><select class="form-select" id="day" required><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div><div class="col-md-6"><label class="form-label" for="period">Period *</label><select class="form-select" id="period" required><option value="1">1st Period</option><option value="2">2nd Period</option><option value="3">3rd Period</option><option value="4">4th Period</option><option value="5">5th Period</option><option value="6">6th Period</option><option value="7">7th Period</option><option value="8">8th Period</option></select></div><div class="col-md-6"><label class="form-label" for="className">Class / Section *</label><input class="form-control" id="className" type="text" placeholder="e.g. 10-A" maxlength="35" required></div><div class="col-md-6"><label class="form-label" for="subject">Subject *</label><input class="form-control" id="subject" type="text" placeholder="e.g. Mathematics" maxlength="50" required></div><div class="col-12"><label class="form-label" for="teacher">Teacher *</label><select class="form-select" id="teacher" required><option value="">Select a teacher</option></select><div class="form-text" id="teacherHint">Teachers are loaded from your EduPlus teacher directory.</div></div></div></form></div><div class="modal-footer px-4 py-3"><button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Cancel</button><button type="submit" form="timetableForm" class="btn-gold"><i class="fa-solid fa-check"></i> Save Class</button></div></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.main{padding:22px}.grid-two{grid-template-columns:1fr}}
+@media(max-width:900px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;max-width:100%;padding:18px}.mobile-toggle{display:grid;place-items:center}}
+@media(max-width:600px){.main{padding:13px}.topbar{align-items:flex-start;margin-bottom:17px}.date-chip{display:none}.profile-name,.profile-role{display:none}.hero{padding:23px 20px}.hero h1{font-size:29px;max-width:250px}.hero p{max-width:270px}.hero-icon{width:78px;height:78px;font-size:31px;right:12px;opacity:.45}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:12px}.stat-number{font-size:22px}.toolbar-group{width:100%}.filter{flex:1;min-width:0}.section-heading{align-items:flex-start}.panel{padding:14px}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:#fff!important;color:#111!important;font-size:10pt}.sidebar,.topbar,.hero,.toolbar,.no-print,.footer-note,.status-line{display:none!important}.main{margin:0!important;padding:0!important;max-width:100%!important}.report-head-print{display:block!important;margin-bottom:18px;border-bottom:2px solid #102b4e;padding-bottom:10px}.report-head-print h1{font:700 22pt 'Playfair Display',serif;color:#102b4e;margin:0}.report-head-print p{font:9pt 'DM Sans',sans-serif;color:#555;margin:5px 0}.section-heading{margin:12px 0 8px!important}.stats{grid-template-columns:repeat(4,1fr)!important;gap:8px}.stat,.panel{box-shadow:none!important;break-inside:avoid;border:1px solid #ddd!important}.stat{padding:9px!important}.stat-number{font-size:18pt!important}.grid-two{grid-template-columns:1.2fr 1fr!important;gap:10px}.chart-wrap{height:190px!important}.panel{padding:12px!important}.report-table th,.report-table td{color:#222!important;border-color:#ddd!important}.note{display:none!important}}
+</style></head><body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div><aside class="sidebar" id="sidebar"><a class="brand" href="dashboard.html"><span class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></span><span><span class="brand-name">EduPlus</span><span class="brand-sub">SMART SCHOOL SYSTEM</span></span></a><div class="menu-label">MAIN MENU</div><ul class="side-menu"><li><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> Dashboard</a></li><li><a href="find-substitute.html"><i class="fa-solid fa-user-clock"></i> Find Substitute</a></li><li><a href="teachers.html"><i class="fa-solid fa-users"></i> All Teachers</a></li><li><a href="timetable.html"><i class="fa-regular fa-calendar-days"></i> Timetable</a></li><li><a class="active" href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports &amp; Analytics</a></li><li><a href="settings.html"><i class="fa-solid fa-sliders"></i> Settings</a></li><div class="menu-label">ACCOUNT</div><li><a href="index.html"><i class="fa-solid fa-globe"></i> Visit Website</a></li><li><a href="login.html" onclick="return confirmLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li></ul><div class="side-bottom"><div class="help-card"><i class="fa-regular fa-envelope"></i><strong>Need assistance?</strong><p>Understand school activity and keep your records organised.</p><a href="index.html#contact">Contact Us <i class="fa-solid fa-arrow-right"></i></a></div></div></aside>
+<main class="main"><header class="topbar"><div class="top-left"><button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button><div><div class="breadcrumb-line">Workspace / <span>Reports &amp; Analytics</span></div><h2 class="school-name" id="schoolName">Your School</h2></div></div><div class="top-right"><div class="date-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate">Today</span></div><button class="round-btn" onclick="toggleTheme()" title="Toggle theme"><i class="fa-regular fa-moon" id="theme-icon"></i></button><div class="profile"><div class="avatar" id="userAvatar">A</div><div><div class="profile-name" id="adminName">Administrator</div><div class="profile-role">School Administrator</div></div></div></div></header>
+<section class="hero"><div class="hero-inner"><div class="kicker">INSIGHTS · PERFORMANCE · PROGRESS</div><h1>Your School Data. <span>Clear Insights.</span></h1><p>Live reports generated from the teachers and timetable uploaded to your EduPlus dashboard.</p></div><div class="hero-icon"><i class="fa-solid fa-chart-line"></i></div></section>
+<div class="status-line loading" id="dataStatus"><i class="fa-solid fa-spinner fa-spin me-2"></i>Loading your school's latest dashboard data...</div>
+<div class="toolbar no-print"><div class="toolbar-group"><select class="filter" id="periodFilter" onchange="refreshReports()"><option value="all">All timetable records</option><option value="current">Current week</option></select><select class="filter" id="classFilter" onchange="refreshReports()"><option value="all">All classes</option></select></div><div class="toolbar-group"><button class="btn-outline" onclick="loadCloudData()"><i class="fa-solid fa-rotate"></i> Refresh Data</button><button class="btn-gold" onclick="printReport()"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</button></div></div>
+<div class="report-head-print"><h1 id="printSchool">EduPlus School Report</h1><p id="printSubtitle">Teachers and timetable analytics</p><p id="printGenerated"></p></div>
+<div class="section-heading"><div><h2>School Overview</h2><p>Summary calculated from your dashboard's uploaded records</p></div></div><section class="stats"><article class="stat"><span class="stat-icon blue-bg"><i class="fa-solid fa-users"></i></span><div class="stat-label">Total Teachers</div><div class="stat-number" id="totalTeachers">0</div><div class="stat-note">Uploaded teacher records</div></article><article class="stat"><span class="stat-icon green-bg"><i class="fa-solid fa-user-check"></i></span><div class="stat-label">Active Teachers</div><div class="stat-number" id="activeTeachers">0</div><div class="stat-note">Status marked active</div></article><article class="stat"><span class="stat-icon gold-bg"><i class="fa-solid fa-book-open"></i></span><div class="stat-label">Total Lessons</div><div class="stat-number" id="totalLessons">0</div><div class="stat-note">Timetable entries excluding free periods</div></article><article class="stat"><span class="stat-icon red-bg"><i class="fa-regular fa-clock"></i></span><div class="stat-label">Free Periods</div><div class="stat-number" id="freePeriods">0</div><div class="stat-note">Timetable entries marked “-”</div></article></section>
+<div class="section-heading"><div><h2>Timetable Analytics</h2><p>Distribution calculated from the uploaded timetable</p></div></div><section class="grid-two"><article class="panel"><div class="panel-head"><h3><i class="fa-solid fa-chart-column" style="color:var(--gold-dark);margin-right:7px"></i> Lessons by Day</h3><span>Selected records</span></div><div class="chart-wrap"><canvas id="dayChart"></canvas></div></article><article class="panel"><div class="panel-head"><h3><i class="fa-solid fa-chart-pie" style="color:var(--gold-dark);margin-right:7px"></i> Lesson / Free Periods</h3><span>Selected records</span></div><div class="chart-wrap short"><canvas id="freeChart"></canvas></div></article></section>
+<div class="section-heading"><div><h2>Class-wise Timetable Summary</h2><p>Lessons for each class</p></div></div><section class="panel"><div class="chart-wrap"><canvas id="classChart"></canvas></div></section>
+<div class="section-heading"><div><h2>Teacher Workload</h2><p>Lesson count calculated from the uploaded timetable</p></div><span class="panel-head" style="margin:0"><span id="teacherCountLabel">0 teachers</span></span></div><section class="panel"><div class="table-wrap"><table class="report-table"><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>STATUS</th><th>LESSONS</th></tr></thead><tbody id="teacherRows"><tr><td colspan="4" class="empty">Loading dashboard data...</td></tr></tbody></table></div></section>
+<div class="section-heading"><div><h2>Timetable Records</h2><p>Detailed view of the same timetable uploaded on the dashboard</p></div><span class="panel-head" style="margin:0"><span id="recordCount">0 records</span></span></div><section class="panel"><div class="table-wrap"><table class="report-table"><thead><tr><th>DAY</th><th>CLASS</th><th>PERIOD</th><th>SUBJECT</th><th>TEACHER</th></tr></thead><tbody id="logRows"><tr><td colspan="5" class="empty">Loading dashboard data...</td></tr></tbody></table></div></section>
+<div class="note"><strong><i class="fa-solid fa-circle-info me-1"></i> Data source:</strong> This page reads the logged-in school's teacher and timetable records directly from the EduPlus Google Apps Script backend using the same session token as the dashboard. It does not use old sample data or browser localStorage. Historical substitution analytics will appear only after substitution events are stored by the system.</div><footer class="footer-note">© 2026 EduPlus · Smart School Management System</footer></main>
 <script>
-const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const DAY_ORDER=Object.fromEntries(DAYS.map((d,i)=>[d,i]));
-let timetableData=[],teachersData=[],classModal,selectedDay="all";
-function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function readJSON(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch(e){return fallback}}
-function saveData(){localStorage.setItem("eduplus_timetable",JSON.stringify(timetableData))}
-function loadData(){const raw=readJSON("eduplus_timetable",[]);timetableData=Array.isArray(raw)?raw.filter(x=>x&&x.day&&x.period!==undefined&&x.class&&x.subject&&x.teacher):[];const ts=readJSON("eduplus_teachers",[]);teachersData=Array.isArray(ts)?ts.filter(t=>t&&t.name&&t.status!=="Inactive"):[]}
-function applyTheme(theme){document.body.classList.toggle("dark-mode",theme==="dark");const i=document.getElementById("theme-icon");if(i){i.classList.toggle("fa-moon",theme!=="dark");i.classList.toggle("fa-sun",theme==="dark")}localStorage.setItem("eduplus_theme",theme)}
-function toggleTheme(){applyTheme(document.body.classList.contains("dark-mode")?"light":"dark")}
-function toggleSidebar(){document.getElementById("sidebar").classList.toggle("open");document.getElementById("overlay").classList.toggle("show")}
-function closeSidebar(){document.getElementById("sidebar").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
-function confirmLogout(){return confirm("Are you sure you want to log out?")}
-function periodLabel(p){const n=Number(p);const suffix=n===1?"st":n===2?"nd":n===3?"rd":"th";return Number.isFinite(n)?`${n}${suffix} Period`:String(p)}
-function initials(name){return String(name||"T").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase()}
-function loadTeacherOptions(selected=""){const el=document.getElementById("teacher");el.innerHTML='<option value="">Select a teacher</option>';if(!teachersData.length){el.innerHTML+='<option value="Teacher to be assigned">Teacher to be assigned</option>';document.getElementById("teacherHint").textContent="No active teachers found. Add teachers in All Teachers first, or use Teacher to be assigned.";return}teachersData.forEach(t=>{const op=document.createElement("option");op.value=t.name;op.textContent=t.name+(t.subject?` · ${t.subject}`:"");el.appendChild(op)});if(selected&&!Array.from(el.options).some(o=>o.value===selected)){const op=document.createElement("option");op.value=selected;op.textContent=selected+" (not in active directory)";el.appendChild(op)}el.value=selected;document.getElementById("teacherHint").textContent="Choose an active teacher from your EduPlus teacher directory."}
-function updateStats(){document.getElementById("totalClasses").textContent=timetableData.length;document.getElementById("assignedTeachers").textContent=new Set(timetableData.map(x=>x.teacher)).size;document.getElementById("classGroups").textContent=new Set(timetableData.map(x=>String(x.class).trim().toLowerCase())).size}
-function setDayFilter(day){selectedDay=day;document.getElementById("dayFilter").value=day;renderWeekStrip();renderTimetable()}
-function renderWeekStrip(){const counts=Object.fromEntries(DAYS.map(d=>[d,timetableData.filter(x=>x.day===d).length]));document.getElementById("weekStrip").innerHTML=`<button class="day-tab ${selectedDay==="all"?"active":""}" onclick="setDayFilter('all')"><strong>Full Week</strong><span>${timetableData.length} lessons</span></button>`+DAYS.map(d=>`<button class="day-tab ${selectedDay===d?"active":""}" onclick="setDayFilter('${d}')"><strong>${d.slice(0,3)}</strong><span>${counts[d]} ${counts[d]===1?"lesson":"lessons"}</span></button>`).join("")}
-function renderTimetable(){const q=document.getElementById("searchInput").value.trim().toLowerCase();const rows=timetableData.map((x,index)=>({...x,_index:index})).filter(x=>(selectedDay==="all"||x.day===selectedDay)&&[x.day,x.period,x.class,x.subject,x.teacher].join(" ").toLowerCase().includes(q)).sort((a,b)=>(DAY_ORDER[a.day]??99)-(DAY_ORDER[b.day]??99)||Number(a.period)-Number(b.period));const body=document.getElementById("timetableBody");body.innerHTML=rows.map((x,i)=>`<tr><td><strong>${escapeHTML(x.day)}</strong></td><td><span class="period-badge">${escapeHTML(periodLabel(x.period))}</span></td><td><span class="class-badge">${escapeHTML(x.class)}</span></td><td><span class="subject-name">${escapeHTML(x.subject)}</span></td><td><div class="teacher-cell"><span class="teacher-avatar">${escapeHTML(initials(x.teacher))}</span>${escapeHTML(x.teacher)}</div></td><td class="action-col"><button class="action-btn" onclick="editClass(${x._index})" title="Edit class" aria-label="Edit class"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete" onclick="deleteEntry(${x._index})" title="Delete class" aria-label="Delete class"><i class="fa-solid fa-trash"></i></button></td></tr>`).join("");document.getElementById("emptyState").hidden=rows.length!==0;updateStats();renderWeekStrip()}
-function openAddModal(){document.getElementById("timetableForm").reset();document.getElementById("editIndex").value="-1";document.getElementById("modalTitle").textContent="Add a Class";loadTeacherOptions();classModal.show()}
-function editClass(index){const x=timetableData[index];if(!x)return;document.getElementById("day").value=x.day;document.getElementById("period").value=String(x.period);document.getElementById("className").value=x.class;document.getElementById("subject").value=x.subject;document.getElementById("editIndex").value=String(index);loadTeacherOptions(x.teacher);document.getElementById("modalTitle").textContent="Edit Class Details";classModal.show()}
-function saveClass(e){e.preventDefault();const day=document.getElementById("day").value,period=document.getElementById("period").value,className=document.getElementById("className").value.trim(),subject=document.getElementById("subject").value.trim(),teacher=document.getElementById("teacher").value,index=Number(document.getElementById("editIndex").value);if(!className||!subject||!teacher){alert("Please complete all required fields.");return}const duplicate=timetableData.some((x,i)=>i!==index&&x.day===day&&String(x.period)===String(period)&&String(x.class).toLowerCase()===className.toLowerCase());if(duplicate){alert("This class already has an entry for the selected day and period. Please check the timetable.");return}const entry={day,period,class:className,subject,teacher};if(index>=0&&timetableData[index])timetableData[index]=entry;else timetableData.push(entry);saveData();selectedDay=day;document.getElementById("dayFilter").value=day;document.getElementById("searchInput").value="";classModal.hide();renderTimetable()}
-function deleteEntry(index){const x=timetableData[index];if(!x)return;if(confirm(`Remove ${x.subject} for ${x.class} on ${x.day}?`)){timetableData.splice(index,1);saveData();renderTimetable()}}
-function exportCSV(){if(!timetableData.length){alert("There are no timetable entries to export yet.");return}const headers=["Day","Period","Class","Subject","Teacher"];const data=[headers,...timetableData.slice().sort((a,b)=>(DAY_ORDER[a.day]??99)-(DAY_ORDER[b.day]??99)||Number(a.period)-Number(b.period)).map(x=>[x.day,periodLabel(x.period),x.class,x.subject,x.teacher])];const csv=data.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="eduplus-timetable.csv";a.click();URL.revokeObjectURL(url)}
-function importTimetablePdfRecords(records){let added=0,skipped=0;records.forEach(r=>{const dup=timetableData.some(x=>x.day===r.day&&String(x.period)===String(r.period)&&String(x.class).toLowerCase()===r.class.toLowerCase());if(dup){skipped++;return}timetableData.push(r);added++});saveData();selectedDay="all";document.getElementById("dayFilter").value="all";document.getElementById("searchInput").value="";renderTimetable();alert(`${added} timetable record(s) imported.${skipped?` ${skipped} duplicate(s) skipped.`:""}`)}
-document.addEventListener("DOMContentLoaded",()=>{classModal=new bootstrap.Modal(document.getElementById("classModal"));loadData();if(localStorage.getItem("eduplus_theme")==="dark")applyTheme("dark");document.getElementById("todayDate").textContent=new Intl.DateTimeFormat("en-PK",{weekday:"short",day:"numeric",month:"short",year:"numeric"}).format(new Date());try{const raw=readJSON("eduplus_user",null);if(raw){const name=raw.name||"Administrator";document.getElementById("adminName").textContent=name;document.getElementById("userAvatar").textContent=name.trim().charAt(0).toUpperCase()||"A";document.getElementById("schoolName").textContent=raw.school_name||"Your School"}}catch(e){}renderTimetable()});
-
-let pdfImportModal, pdfParsedRecords=[];
-if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
-function showPdfImport(){document.getElementById('pdfFileInput').value='';document.getElementById('pdfFileInput').click()}
-function setPdfProgress(p,msg){document.getElementById('pdfProgress').style.width=Math.max(0,Math.min(100,p))+'%';document.getElementById('pdfStatus').textContent=msg}
-function normalizePdfText(s){return String(s||'').replace(/[\u00a0\t]+/g,' ').replace(/[|]+/g,' ').replace(/\s+/g,' ').trim()}
-async function extractPdfLines(file){
- if(!window.pdfjsLib)throw new Error('PDF reader could not load. Please check your internet connection and reload this page.');
- const data=new Uint8Array(await file.arrayBuffer());const pdf=await pdfjsLib.getDocument({data}).promise;let all=[];
- for(let p=1;p<=pdf.numPages;p++){setPdfProgress((p-1)/pdf.numPages*75,`Reading PDF page ${p} of ${pdf.numPages}...`);const page=await pdf.getPage(p);const tc=await page.getTextContent();let items=tc.items.filter(x=>x.str&&x.str.trim()).map(x=>({text:normalizePdfText(x.str),x:x.transform[4],y:x.transform[5]}));
-  if(!items.length&&window.Tesseract){setPdfProgress((p-1)/pdf.numPages*75,`Scanning image page ${p} with OCR...`);const vp=page.getViewport({scale:1.6}),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=vp.width;canvas.height=vp.height;await page.render({canvasContext:ctx,viewport:vp}).promise;const ocr=await Tesseract.recognize(canvas,'eng');(ocr.data.text||'').split(/\r?\n/).map(normalizePdfText).filter(Boolean).forEach((text,i)=>all.push({text,x:0,y:100000-p*1000-i}));canvas.width=0;canvas.height=0;
-  }else{
-   const groups=[];for(const it of items){let row=groups.find(r=>Math.abs(r.y-it.y)<3);if(!row){row={y:it.y,items:[]};groups.push(row)}row.items.push(it)}groups.sort((a,b)=>b.y-a.y);for(const row of groups){row.items.sort((a,b)=>a.x-b.x);const cells=row.items.map(z=>z.text);const line=normalizePdfText(cells.join(' '));if(line)all.push({text:line,cells,xs:row.items.map(z=>z.x)});}
-  }
- }
- return all;
-}
-function pdfDay(s){const m=String(s).match(/\b(mon(day)?|tue(sday)?|wed(nesday)?|thu(rsday)?|fri(day)?|sat(urday)?)\b/i);if(!m)return '';return ({mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday'})[m[1].slice(0,3).toLowerCase()]||''}
-function pdfPeriod(s){let m=String(s).match(/\b([1-8])\s*(st|nd|rd|th)?\s*(period|lecture)?\b/i);if(m)return m[1];m=String(s).match(/\b(0?[7-9]|1[0-7]):[0-5][0-9]\s*(am|pm)?\b/i);return m?m[0]:''}
-function parseTeacherPdf(lines){let out=[];for(const row of lines){let s=row.text;if(/teacher\s*name|staff\s*name|employee\s*name/i.test(s)&&/subject/i.test(s))continue;let cells=(row.cells||[]).map(normalizePdfText).filter(Boolean);let phone=(s.match(/(?:\+?\d[\d\s()-]{7,}\d)/)||[])[0]||'-';let name='',subject='';if(cells.length>=2){let useful=cells.filter(c=>!/^\d+$/.test(c)&&!/(?:\+?\d[\d\s()-]{7,}\d)/.test(c)&&!/^(active|inactive|status|phone|mobile|subject|name|teacher)$/i.test(c));name=useful.find(c=>/^(mr|mrs|ms|miss|dr)\.?\s/i.test(c))||useful[0]||'';subject=useful.find(c=>c!==name&&/[a-z]/i.test(c))||''}if(!name||!subject){let clean=s.replace(phone,' ').replace(/\b(active|inactive)\b/ig,' ').replace(/\s+/g,' ').trim();let m=clean.match(/^((?:mr|mrs|ms|miss|dr)\.?\s+.+?)\s+(?:[-–:]\s*)?([A-Za-z][A-Za-z &/.-]{2,})$/i);if(m){name=name||m[1];subject=subject||m[2]}}if(!name||!subject||name.length>70||subject.length>55||/^(name|teacher|staff|s\.?no|sr\.?no|total)$/i.test(name))continue;out.push({name,subject,phone:phone==='-'?'-':phone.replace(/\s/g,''),status:/inactive/i.test(s)?'Inactive':'Active'});}let seen=new Set();return out.filter(t=>{let k=t.name.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
-function parseTimetablePdf(lines){let out=[];const teacherNames=(typeof teachersData!=='undefined'?teachersData.map(t=>t.name):[]);for(const row of lines){let s=row.text,cells=(row.cells||[]).map(normalizePdfText).filter(Boolean),day=pdfDay(s);if(!day||/day\s+period|weekly timetable|class timetable/i.test(s))continue;let period=pdfPeriod(s);if(!period)continue;let className='',subject='',teacher='';if(cells.length>=4){const dayCell=cells.find(c=>pdfDay(c))||'';const periodCell=cells.find(c=>pdfPeriod(c))||'';const remaining=cells.filter(c=>c!==dayCell&&c!==periodCell&&!/^(day|period|time|class|section|subject|teacher|staff)$/i.test(c));const ci=remaining.findIndex(c=>/\b(class\s*)?([1-9]|1[0-2])\s*[-/]?\s*([A-Z])\b/i.test(c));if(ci>=0){className=remaining[ci];remaining.splice(ci,1)}if(remaining.length>=2){subject=remaining[0];teacher=remaining.slice(1).join(' ')}else if(remaining.length===1){let known=teacherNames.find(n=>remaining[0].toLowerCase().includes(n.toLowerCase()));if(known)teacher=known;else subject=remaining[0]}}
- if(!className||!subject||!teacher){let rest=s.replace(new RegExp(day,'i'),' ').replace(/\b[1-8]\s*(st|nd|rd|th)?\s*(period|lecture)?\b/i,' ').replace(/\b(0?[7-9]|1[0-7]):[0-5][0-9]\s*(am|pm)?\b/i,' ').replace(/\s+/g,' ').trim();let known=teacherNames.sort((a,b)=>b.length-a.length).find(n=>rest.toLowerCase().includes(n.toLowerCase()))||'';if(known){teacher=teacher||known;rest=rest.replace(known,' ').trim()}let m=rest.match(/\b(class\s*)?([1-9]|1[0-2])\s*[-/]?\s*([A-Z])\b/i);if(m){className=className||((m[1]||'Class ')+m[2]+(m[3]?'-'+m[3].toUpperCase():''));rest=rest.replace(m[0],' ').trim()}if(!subject||!teacher){let words=rest.split(/\s+/).filter(Boolean);if(!teacher&&words.length>=2)teacher=words.slice(-2).join(' ');if(!subject)subject=words.slice(0,Math.max(1,words.length-(teacher?teacher.split(/\s+/).length:0))).join(' ')}}
- className=String(className||'').replace(/^class\s*/i,'Class ').trim();if(className&&subject&&teacher&&subject.length<70&&teacher.length<70)out.push({day,period,class:className,subject,teacher});
- }let seen=new Set();return out.filter(x=>{let k=[x.day,x.period,x.class,x.subject,x.teacher].join('|').toLowerCase();if(seen.has(k))return false;seen.add(k);return true})}
-function renderPdfPreview(kind,records){pdfParsedRecords=records;const head=document.getElementById('pdfPreviewHead'),body=document.getElementById('pdfPreviewBody');const cols=kind==='teachers'?['Teacher Name','Subject','Phone','Status']:['Day','Period','Class / Section','Subject','Teacher'];head.innerHTML='<tr>'+cols.map(x=>`<th>${x}</th>`).join('')+'</tr>';body.innerHTML=records.length?records.map((r,i)=>'<tr>'+ (kind==='teachers'?[r.name,r.subject,r.phone,r.status]:[r.day,r.period,r.class,r.subject,r.teacher]).map(v=>`<td>${escapeHtmlPdf(v)}</td>`).join('')+'</tr>').join(''):'<tr><td colspan="5">No clear records were detected. Please use a clearer PDF or enter records manually.</td></tr>';document.getElementById('pdfCount').textContent=`${records.length} record(s) detected`;document.getElementById('pdfImportConfirm').disabled=!records.length;document.getElementById('pdfImportConfirm').dataset.kind=kind}
-function escapeHtmlPdf(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.addEventListener('DOMContentLoaded',()=>{pdfImportModal=new bootstrap.Modal(document.getElementById('pdfImportModal'));document.getElementById('pdfFileInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){alert('Please choose a PDF file.');return}pdfImportModal.show();document.getElementById('pdfImportConfirm').disabled=true;document.getElementById('pdfPreviewBody').innerHTML='<tr><td>Extracting PDF content...</td></tr>';try{const lines=await extractPdfLines(file);const kind=document.body.dataset.pdfKind;const records=kind==='teachers'?parseTeacherPdf(lines):parseTimetablePdf(lines);setPdfProgress(100,`Finished reading ${file.name}. Please review the detected records.`);renderPdfPreview(kind,records)}catch(err){setPdfProgress(0,err.message||'Could not read this PDF.');document.getElementById('pdfPreviewBody').innerHTML='<tr><td>Unable to extract records from this PDF.</td></tr>';console.error(err)}});document.getElementById('pdfImportConfirm').addEventListener('click',async()=>{const kind=document.getElementById('pdfImportConfirm').dataset.kind;if(!pdfParsedRecords.length)return;if(kind==='teachers'){if(typeof importTeacherPdfRecords==='function')await importTeacherPdfRecords(pdfParsedRecords);else alert('Teacher import is available from the Dashboard or Teachers page.')}else{await importTimetablePdfRecords(pdfParsedRecords)}pdfImportModal.hide()})});
-
-
-// ===== EduPlus cloud database connection (per logged-in school) =====
-const EDUPLUS_API="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
-function getEduPlusToken(){return localStorage.getItem("eduplus_token")||""}
-function eduKey(value){return String(value??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
-function parseMaybeJSON(value){
- if(typeof value!=="string")return value;
- const text=value.trim();if(!text)return [];
- try{return JSON.parse(text)}catch(_){return value}
-}
-function unwrapSchoolRows(value){
- value=parseMaybeJSON(value);
- if(Array.isArray(value))return value;
- if(value&&typeof value==="object"){
-  if(Array.isArray(value.rows))return value.rows;
-  if(Array.isArray(value.records))return value.records;
-  if(Array.isArray(value.data))return value.data;
- }
- return [];
-}
-function objectFromSheetRow(headers,row){const obj={};headers.forEach((h,i)=>obj[eduKey(h)]=row[i]??"");return obj}
-function mapTimetableRecord(source){
- let o={};
- if(Array.isArray(source))return null;
- if(source&&typeof source==="object")Object.keys(source).forEach(k=>o[eduKey(k)]=source[k]);
- const pick=(...keys)=>{for(const k of keys){const v=o[eduKey(k)];if(v!==undefined&&v!==null&&String(v).trim()!=="")return String(v).trim()}return ""};
- return {
-  day:pick("day","weekday","classday"),
-  period:pick("period","periodno","periodnumber","lessonperiod","slot"),
-  class:pick("class","section","classsection","class/section","class name","classname","grade"),
-  subject:pick("subject","course","lesson","subjectname"),
-  teacher:pick("teacher","teachername","staff","staffname","teacher name")
- };
-}
-function rowsToObjectsForTimetable(value){
- const rows=unwrapSchoolRows(value);if(!rows.length)return [];
- if(Array.isArray(rows[0])){
-  const headers=rows[0];
-  return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>mapTimetableRecord(objectFromSheetRow(headers,r))).filter(Boolean);
- }
- return rows.map(mapTimetableRecord).filter(Boolean);
-}
-function rowsToObjectsForTeachers(value){
- const rows=unwrapSchoolRows(value);if(!rows.length)return [];
- const map=(source)=>{
-  if(Array.isArray(source))return null;
-  const o={};if(source&&typeof source==="object")Object.keys(source).forEach(k=>o[eduKey(k)]=source[k]);
-  const pick=(...keys)=>{for(const k of keys){const v=o[eduKey(k)];if(v!==undefined&&v!==null&&String(v).trim()!=="")return String(v).trim()}return ""};
-  return {id:pick("teacherid","id","staffid"),name:pick("name","teachername","staffname","teacher name"),subject:pick("subject","subjects"),status:pick("status")||"Active",availableAsSubstitute:pick("availableassubstitute","availableassub","substituteavailable","available")};
- };
- if(Array.isArray(rows[0])){const headers=rows[0];return rows.slice(1).filter(r=>Array.isArray(r)&&r.some(v=>String(v??"").trim()!=="")).map(r=>map(objectFromSheetRow(headers,r))).filter(Boolean)}
- return rows.map(map).filter(Boolean);
-}
-function getEduPlusToken(){return localStorage.getItem("eduplus_token")||""}
-async function cloudGetTimetableData(){
- const token=getEduPlusToken();if(!token){location.href="login.html";throw new Error("Your session has expired. Please log in again.")}
- const response=await fetch(EDUPLUS_API+"?action=getSchoolData&token="+encodeURIComponent(token),{method:"GET",cache:"no-store"});
- if(!response.ok)throw new Error("Server request failed (HTTP "+response.status+"). Please refresh and try again.");
- const data=await response.json();
- if(!data||String(data.result||"").toLowerCase()!=="success")throw new Error(data?.message||"Could not load your school's saved records.");
- return data;
-}
-async function loadData(){
- const refreshButton=document.querySelector('.round-btn');if(refreshButton)refreshButton.disabled=true;
- const note=document.querySelector(".tip-card p");
- try{
-  const data=await cloudGetTimetableData();
-  const container=data.schoolData||data.data||data;
-  const timetableSource=container.timetable??container.Timetable??data.timetable??data.Timetable??[];
-  const teacherSource=container.teachers??container.Teachers??data.teachers??data.Teachers??[];
-  timetableData=rowsToObjectsForTimetable(timetableSource).filter(x=>x.day&&x.period!==""&&x.class&&x.subject!==""&&x.teacher!=="");
-  teachersData=rowsToObjectsForTeachers(teacherSource).filter(t=>t.name&&String(t.status||"Active").toLowerCase()!=="inactive");
-  localStorage.setItem("eduplus_timetable",JSON.stringify(timetableData));
-  localStorage.setItem("eduplus_teachers",JSON.stringify(teachersData));
-  if(data.schoolName){const school=document.getElementById("schoolName");if(school)school.textContent=data.schoolName;}
-  if(data.adminName){const admin=document.getElementById("adminName");if(admin)admin.textContent=data.adminName;}
-  renderTimetable();
-  if(note)note.textContent=`Loaded ${timetableData.length} timetable record(s) from your school's EduPlus account. Changes are saved online and shared across devices.`;
-  const empty=document.getElementById("emptyState");
-  if(!timetableData.length&&empty){empty.hidden=false;empty.innerHTML='<i class="fa-regular fa-calendar-xmark"></i><strong>No timetable records found</strong><p>Upload and save the timetable PDF from your Dashboard first.</p>';}
- }catch(err){
-  console.error("EduPlus timetable load error:",err);
-  timetableData=[];teachersData=[];renderTimetable();
-  const empty=document.getElementById("emptyState");
-  if(empty){empty.hidden=false;empty.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i><strong>Could not load timetable</strong><p>'+escapeHTML(err.message||"Please check your connection and sign in again.")+'</p><button class="btn-outline mt-3" onclick="loadData()"><i class="fa-solid fa-rotate-right"></i> Try Again</button>';}
-  if(note)note.textContent="The timetable could not be loaded from the school database. Use Refresh to try again.";
- }finally{if(refreshButton)refreshButton.disabled=false;}
-}
-async function saveData(){
- const token=getEduPlusToken();if(!token){location.href="login.html";throw new Error("Your session has expired. Please log in again.")}
- const response=await fetch(EDUPLUS_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"saveSchoolData",token,timetable:timetableData})});
- if(!response.ok)throw new Error("Server save failed (HTTP "+response.status+").");
- const data=await response.json();
- if(!data||String(data.result||"").toLowerCase()!=="success")throw new Error(data?.message||"The server did not confirm that the timetable was saved.");
- localStorage.setItem("eduplus_timetable",JSON.stringify(timetableData));
- return true;
-}
-async function saveClass(e){
- e.preventDefault();
- const day=document.getElementById("day").value,period=document.getElementById("period").value,className=document.getElementById("className").value.trim(),subject=document.getElementById("subject").value.trim(),teacher=document.getElementById("teacher").value,index=Number(document.getElementById("editIndex").value);
- if(!className||!subject||!teacher){alert("Please complete all required fields.");return}
- const duplicate=timetableData.some((x,i)=>i!==index&&x.day===day&&String(x.period)===String(period)&&String(x.class).toLowerCase()===className.toLowerCase());
- if(duplicate){alert("This class already has an entry for the selected day and period. Please check the timetable.");return}
- const old=timetableData.map(x=>({...x})),entry={day,period,class:className,subject,teacher};
- if(index>=0&&timetableData[index])timetableData[index]=entry;else timetableData.push(entry);
- try{await saveData();selectedDay=day;document.getElementById("dayFilter").value=day;document.getElementById("searchInput").value="";classModal.hide();renderTimetable();}
- catch(err){timetableData=old;renderTimetable();alert("Save failed: "+err.message)}
-}
-async function deleteEntry(index){
- const x=timetableData[index];if(!x||!confirm(`Remove ${x.subject} for ${x.class} on ${x.day}?`))return;
- const old=timetableData.map(r=>({...r}));timetableData.splice(index,1);
- try{await saveData();renderTimetable()}catch(err){timetableData=old;renderTimetable();alert("Delete failed: "+err.message)}
-}
-async function importTimetablePdfRecords(records){
- const old=timetableData.map(r=>({...r}));let added=0,skipped=0;
- records.forEach(r=>{const normalized=mapTimetableRecord(r);if(!normalized||!normalized.day||!normalized.period||!normalized.class||!normalized.subject||!normalized.teacher){skipped++;return}const dup=timetableData.some(x=>x.day===normalized.day&&String(x.period)===String(normalized.period)&&String(x.class).toLowerCase()===String(normalized.class).toLowerCase());if(dup){skipped++;return}timetableData.push(normalized);added++});
- try{await saveData();selectedDay="all";document.getElementById("dayFilter").value="all";document.getElementById("searchInput").value="";renderTimetable();alert(`${added} timetable record(s) saved to your school account.${skipped?` ${skipped} duplicate or incomplete record(s) skipped.`:""}`)}
- catch(err){timetableData=old;renderTimetable();alert("PDF import could not be saved: "+err.message)}
-}
-
-</script>
-</body>
-</html>
+const API_URL='https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec';let teachers=[],timetable=[],dayChart=null,freeChart=null,classChart=null;
+function safeParse(v){try{return JSON.parse(v)}catch(e){return null}}
+function getCell(row,keys,index){if(Array.isArray(row))return row[index]??'';if(!row||typeof row!=='object')return '';for(const k of keys){if(row[k]!==undefined&&row[k]!==null&&String(row[k]).trim()!=='')return row[k]}const obj=Object.fromEntries(Object.entries(row).map(([k,v])=>[k.toLowerCase().replace(/[^a-z]/g,''),v]));for(const k of keys){const v=obj[k.toLowerCase().replace(/[^a-z]/g,'')];if(v!==undefined&&v!==null&&String(v).trim()!=='')return v}return ''}
+function normalizeTeacher(r){return{id:String(getCell(r,['Teacher ID','id'],0)||''),name:String(getCell(r,['Teacher Name','name','teacher'],1)||'').trim(),subject:String(getCell(r,['Subject','Subjects','subject'],2)||''),available:String(getCell(r,['Available as Substitute','Available','Substitute'],3)||''),status:String(getCell(r,['Status','status'],4)||'Active')}}
+function normalizeSlot(r){return{teacher:String(getCell(r,['Teacher','Teacher Name','teacher'],0)||'').trim(),className:String(getCell(r,['Class','Class Section','class','section'],1)||'').trim(),day:String(getCell(r,['Day','day'],2)||'').trim(),period:String(getCell(r,['Period','period'],3)||'').trim(),subject:String(getCell(r,['Subject','subject'],4)||'').trim()}}
+function setStatus(msg,type='loading'){const el=document.getElementById('dataStatus');el.className='status-line '+type;el.innerHTML=(type==='loading'?'<i class="fa-solid fa-spinner fa-spin me-2"></i>':type==='error'?'<i class="fa-solid fa-triangle-exclamation me-2"></i>':'<i class="fa-solid fa-circle-check me-2"></i>')+msg}
+async function loadCloudData(){const token=localStorage.getItem('eduplus_token');if(!token){setStatus('Login session not found. Please log in again to load your school data.','error');return}setStatus('Loading your school’s latest dashboard data...');try{const response=await fetch(API_URL+'?action=getSchoolData&token='+encodeURIComponent(token),{method:'GET',redirect:'follow'});if(!response.ok)throw new Error('Server response '+response.status);const data=await response.json();if(data.result!=='success')throw new Error(data.message||'Unable to load school data. Please log in again.');teachers=(Array.isArray(data.teachers)?data.teachers:[]).map(normalizeTeacher).filter(t=>t.name);timetable=(Array.isArray(data.timetable)?data.timetable:[]).map(normalizeSlot).filter(r=>r.className||r.teacher||r.subject||r.period);if(data.schoolName)document.getElementById('schoolName').textContent=data.schoolName;const u=safeParse(localStorage.getItem('eduplus_user'))||{};const admin=data.adminName||u.name||u.adminName||'Administrator';document.getElementById('adminName').textContent=admin;document.getElementById('userAvatar').textContent=admin.trim().charAt(0).toUpperCase()||'A';if(data.schoolName)document.getElementById('printSchool').textContent=data.schoolName+' — School Report';populateClassFilter();refreshReports();setStatus('Live data loaded successfully from your EduPlus dashboard.','success')}catch(err){console.error(err);setStatus(err.message||'Could not connect to the school data server.','error');document.getElementById('teacherRows').innerHTML='<tr><td colspan="4" class="empty">Unable to load teacher records.</td></tr>';document.getElementById('logRows').innerHTML='<tr><td colspan="5" class="empty">Unable to load timetable records.</td></tr>'}}
+function populateClassFilter(){const s=document.getElementById('classFilter'),old=s.value,classes=[...new Set(timetable.map(x=>x.className).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));s.innerHTML='<option value="all">All classes</option>'+classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');if(classes.includes(old))s.value=old}
+function filteredSlots(){const c=document.getElementById('classFilter').value;let rows=timetable.filter(r=>c==='all'||r.className===c);if(document.getElementById('periodFilter').value==='current'){const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],work=['Monday','Tuesday','Wednesday','Thursday','Friday'],today=names[new Date().getDay()],idx=work.includes(today)?work.indexOf(today):0,week=work.slice(idx).concat(work.slice(0,idx));rows=rows.filter(r=>week.includes(r.day))}return rows}
+function isFree(r){return r.subject.trim()==='-'||r.teacher.trim()==='-'}function refreshReports(){const rows=filteredSlots(),lessons=rows.filter(r=>!isFree(r)),free=rows.filter(isFree),active=teachers.filter(t=>/active/i.test(t.status)&&!/inactive/i.test(t.status));document.getElementById('totalTeachers').textContent=teachers.length;document.getElementById('activeTeachers').textContent=active.length;document.getElementById('totalLessons').textContent=lessons.length;document.getElementById('freePeriods').textContent=free.length;document.getElementById('teacherCountLabel').textContent=teachers.length+' teachers';document.getElementById('recordCount').textContent=rows.length+' records';renderTeachers(lessons);renderTimetable(rows);buildCharts(rows,lessons,free)}
+function renderTeachers(lessons){const counts={};lessons.forEach(r=>{if(r.teacher&&r.teacher!=='-')counts[r.teacher]=(counts[r.teacher]||0)+1});const list=[...teachers].sort((a,b)=>(counts[b.name]||0)-(counts[a.name]||0));document.getElementById('teacherRows').innerHTML=list.length?list.map(t=>'<tr><td><strong>'+esc(t.name)+'</strong></td><td>'+esc(t.subject||'—')+'</td><td>'+esc(t.status||'—')+'</td><td><strong>'+(counts[t.name]||0)+'</strong></td></tr>').join(''):'<tr><td colspan="4" class="empty">No teacher records found in dashboard upload.</td></tr>'}
+function renderTimetable(rows){const days=['Monday','Tuesday','Wednesday','Thursday','Friday'],sorted=[...rows].sort((a,b)=>days.indexOf(a.day)-days.indexOf(b.day)||a.className.localeCompare(b.className,undefined,{numeric:true})||Number(a.period)-Number(b.period));document.getElementById('logRows').innerHTML=sorted.length?sorted.map(r=>'<tr><td>'+esc(r.day||'—')+'</td><td><strong>'+esc(r.className||'—')+'</strong></td><td>'+esc(r.period||'—')+'</td><td>'+esc(r.subject||'—')+'</td><td>'+esc(r.teacher||'—')+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">No timetable records found in dashboard upload.</td></tr>'}
+function buildCharts(rows,lessons,free){if(typeof Chart==='undefined')return;const days=['Monday','Tuesday','Wednesday','Thursday','Friday'],dayCounts=days.map(d=>lessons.filter(r=>r.day.toLowerCase()===d.toLowerCase()).length),classes=[...new Set(rows.map(r=>r.className).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})),classCounts=classes.map(c=>lessons.filter(r=>r.className===c).length);[dayChart,freeChart,classChart].forEach(c=>c?.destroy());dayChart=new Chart(document.getElementById('dayChart'),{type:'bar',data:{labels:days,datasets:[{label:'Lessons',data:dayCounts,backgroundColor:'#1d568b',borderRadius:7,maxBarThickness:38}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false}}}}});freeChart=new Chart(document.getElementById('freeChart'),{type:'doughnut',data:{labels:['Lessons','Free periods'],datasets:[{data:[lessons.length,free.length],backgroundColor:['#1d568b','#f2b632'],borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'66%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{size:10}}}}}});classChart=new Chart(document.getElementById('classChart'),{type:'bar',data:{labels:classes,datasets:[{label:'Lessons',data:classCounts,backgroundColor:'#d99a12',borderRadius:7,maxBarThickness:35}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}},x:{grid:{display:false}}}}})}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function printReport(){document.getElementById('printSubtitle').textContent='Teachers: '+teachers.length+' · Timetable records: '+filteredSlots().length;document.getElementById('printGenerated').textContent='Generated: '+new Date().toLocaleString();window.print()}
+function applyTheme(t){document.body.classList.toggle('dark-mode',t==='dark');const i=document.getElementById('theme-icon');if(i){i.classList.toggle('fa-moon',t!=='dark');i.classList.toggle('fa-sun',t==='dark')}localStorage.setItem('eduplus_theme',t)}function toggleTheme(){applyTheme(document.body.classList.contains('dark-mode')?'light':'dark')}function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}function confirmLogout(){return confirm('Are you sure you want to log out?')}
+document.addEventListener('DOMContentLoaded',()=>{const now=new Date();document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('en-PK',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(now);const u=safeParse(localStorage.getItem('eduplus_user'))||{};if(u.name||u.adminName){const n=u.name||u.adminName;document.getElementById('adminName').textContent=n;document.getElementById('userAvatar').textContent=n.trim().charAt(0).toUpperCase()||'A'}if(u.school_name)document.getElementById('schoolName').textContent=u.school_name;if(localStorage.getItem('eduplus_theme')==='dark')applyTheme('dark');loadCloudData()});
+</script></body></html>
