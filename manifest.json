@@ -1,0 +1,12 @@
+
+{
+  "name": "EduPlus School Management System",
+  "short_name": "EduPlus",
+  "description": "Smart School Management System",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#102b4e",
+  "theme_color": "#102b4e"
+}
