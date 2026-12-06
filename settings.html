@@ -19,10 +19,12 @@
 .brand h2{font-family:'Playfair Display',serif;font-size:23px;margin:0;color:#fff}
 .brand small{color:#b7c4d5;font-size:10px;letter-spacing:2px}
 .nav-label{color:#8297b0;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:14px 12px 9px}
-.nav-link{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:13px;font-weight:600;margin:3px 0;transition:.2s}
-.nav-link i{width:19px;text-align:center}
-.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.10);color:#fff}
-.nav-link.active{border-left:3px solid var(--gold)}
+.side-menu{list-style:none;padding:0;margin:0;overflow-y:auto;flex:1}
+.side-menu li{margin:3px 0}
+.side-menu a{display:flex;align-items:center;gap:13px;padding:12px 14px;color:#c3d0df;text-decoration:none;border-radius:9px;font-size:13px;font-weight:600;transition:.2s}
+.side-menu a i{width:19px;text-align:center}
+.side-menu a:hover,.side-menu a.active{background:rgba(255,255,255,.10);color:#fff}
+.side-menu a.active{border-left:3px solid var(--gold)}
 .sidebar-bottom{margin-top:auto;padding-top:15px;border-top:1px solid rgba(255,255,255,.13)}
 .sidebar-tools{display:grid;gap:5px;margin-bottom:15px}
 .sidebar-tools button,.sidebar-tools a{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c3d0df;text-decoration:none;padding:10px 14px;border-radius:8px;font:600 13px "DM Sans",sans-serif;text-align:left;cursor:pointer;transition:.2s}
