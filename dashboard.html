@@ -30,6 +30,23 @@
 .chart-box{height:250px;position:relative}.muted{font-size:11px;color:var(--muted)}.field-label{display:block;font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px}.form-control,.form-select{font-size:12px;border-color:var(--border);border-radius:8px}.attendance-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:260px;overflow:auto}.attendance-item{border:1px solid var(--border);padding:9px;border-radius:8px;font-size:11px;display:flex;gap:8px;align-items:center}.report-actions{display:flex;gap:8px;flex-wrap:wrap}.empty-state{text-align:center;padding:22px;color:var(--muted);font-size:12px}.footer-note{text-align:center;color:#9aa7b6;font-size:10px;padding-top:25px}
 body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark,body.dark .main{background:var(--bg);color:var(--text)}body.dark .panel,body.dark .stat-card,body.dark .date-pill,body.dark .icon-btn,body.dark .upload-card{background:#17283b;border-color:#2a3b50;color:var(--text)}body.dark .welcome h1,body.dark .stat-value,body.dark .panel-head h3,body.dark .teacher-name,body.dark .field-label{color:#e8eff8}body.dark th{background:#20344a;color:#c4d1df}body.dark td{border-color:#2a3b50}body.dark .notice{background:#20344a;border-color:#2a3b50;color:#c4d1df}body.dark .quick-action,body.dark .btn-outline-custom{color:#e2eaf3;border-color:#2a3b50;background:#17283b}body.dark .form-control,body.dark .form-select{background:#17283b;color:#fff;border-color:#2a3b50}
 @media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}@media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.show{transform:translateX(0)}.main{margin-left:0;padding:20px 15px}.mobile-toggle{display:inline-grid;place-items:center}.welcome h1{font-size:23px}.topbar{align-items:flex-start}.date-pill{display:none}}@media(max-width:500px){.stats-grid,.upload-grid,.attendance-list{grid-template-columns:1fr}.stat-card{padding:14px}.stat-value{font-size:24px}.quick-grid{grid-template-columns:1fr}}
+
+/* SIMPLE DASHBOARD SUBSTITUTE FINDER */
+.substitute-panel{border:2px solid var(--gold);background:linear-gradient(135deg,#fffdf6,#fff);box-shadow:0 10px 28px rgba(16,43,78,.09);margin-bottom:20px;scroll-margin-top:18px}
+.substitute-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.substitute-heading .finder-icon{width:46px;height:46px;border-radius:13px;background:#fff1c9;color:#a87512;display:grid;place-items:center;font-size:20px}
+.substitute-heading h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:0}
+.substitute-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.finder-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.finder-results{margin-top:15px}.lesson-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:#fff}
+.lesson-choice strong{font-size:12px;color:var(--navy)}.lesson-choice small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.candidate-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:#fff}
+.candidate-main{min-width:0}.candidate-main strong{font-size:12px;color:var(--navy)}.candidate-meta{font-size:10px;color:var(--muted);margin-top:3px}
+.score-pill{display:inline-block;background:#edf4fc;color:#245b8b;padding:4px 8px;border-radius:20px;font-size:10px;font-weight:800;margin-left:5px}
+.candidate-card.assigned{border-color:#b6e5d1;background:#f2fbf6}.candidate-card button:disabled{opacity:.65;cursor:default}
+body.dark .substitute-panel{background:#17283b;border-color:#b88a25}body.dark .lesson-choice,body.dark .candidate-card{background:#20344a;border-color:#2a3b50}body.dark .substitute-heading h2,body.dark .lesson-choice strong,body.dark .candidate-main strong{color:#e8eff8}
+@media(max-width:700px){.finder-form{grid-template-columns:1fr}.lesson-choice,.candidate-card{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -39,7 +56,7 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
  <a class="nav-link active" href="dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
  <a class="nav-link" href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
  <a class="nav-link" href="timetable.html"><i class="fa-solid fa-calendar-days"></i> Timetable</a>
- <a class="nav-link" href="find-substitute.html"><i class="fa-solid fa-user-check"></i> Find Substitute</a>
+ <a class="nav-link" href="#findSubstitute" onclick="document.getElementById('findSubstitute').scrollIntoView({behavior:'smooth'});return false;"><i class="fa-solid fa-user-check"></i> Find Substitute</a>
  <div class="nav-label">MANAGEMENT</div><a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-pie"></i> Reports</a><a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
  <div class="sidebar-bottom">
   <a class="nav-link" href="#" onclick="toggleTheme();return false;"><i class="fa-solid fa-moon"></i> Toggle Dark Mode</a>
@@ -62,6 +79,23 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
    <p>Create and manage your weekly class timetable in one simple place. Add lessons, assign teachers, filter by day and print a clean schedule for your staff.</p>
   </div>
   <div class="hero-icon"><i class="fa-solid fa-calendar-days"></i></div>
+ </section>
+
+ <!-- HIGHLIGHTED FIND SUBSTITUTE: integrated into dashboard -->
+ <section class="panel substitute-panel" id="findSubstitute">
+  <div class="substitute-heading">
+   <div class="finder-icon"><i class="fa-solid fa-user-check"></i></div>
+   <div><h2>Find a Free Substitute</h2><p>Select an absent teacher and date. EduPlus will show their lessons and find teachers who are free in that period.</p></div>
+  </div>
+  <div class="finder-form">
+   <div><label class="field-label" for="subAbsentTeacher">Absent teacher</label><select class="form-select" id="subAbsentTeacher"><option value="">Select absent teacher</option></select></div>
+   <div><label class="field-label" for="subDate">Date</label><input class="form-control" type="date" id="subDate"></div>
+   <button class="btn-gold" type="button" onclick="showAbsentTeacherLessons()"><i class="fa-solid fa-magnifying-glass me-1"></i> Find Free Teachers</button>
+  </div>
+  <div id="substituteMessage" class="muted mt-3">Choose an absent teacher and date to begin. Only teachers marked “Available as Substitute: Yes” will be considered.</div>
+  <div id="substituteLessons" class="finder-results"></div>
+  <div id="substituteCandidates" class="finder-results"></div>
+  <div class="notice"><i class="fa-solid fa-scale-balanced"></i><b>Fair rotation:</b> Teachers with fewer previous substitute assignments are suggested first. Mark a teacher as assigned after confirming the cover. Their workload score then increases so the same teachers are not repeatedly selected.</div>
  </section>
 
  <section class="stats-grid">
@@ -90,7 +124,7 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
    <div class="panel-head"><div><h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3><p>Open your school management pages.</p></div></div>
    <div class="quick-grid">
     <a href="teachers.html" class="quick-action"><i class="fa-solid fa-users"></i> View Teachers</a><a href="timetable.html" class="quick-action"><i class="fa-solid fa-calendar-days"></i> View Timetable</a>
-    <a href="find-substitute.html" class="quick-action"><i class="fa-solid fa-user-check"></i> Find Substitute</a><a href="reports.html" class="quick-action"><i class="fa-solid fa-chart-column"></i> View Reports</a>
+    <a href="reports.html" class="quick-action"><i class="fa-solid fa-chart-column"></i> View Reports</a>
    </div>
    <div class="notice mt-3"><i class="fa-solid fa-circle-info"></i><b>How EduPlus works:</b> Upload PDF/Excel/Word → check preview → save records → mark daily attendance → view monthly/yearly trends → export PDF reports.</div>
   </div>
@@ -128,7 +162,7 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-let schoolTeachers=[],schoolTimetable=[],attendanceRecords=[],previewPayload=null,overviewChart=null,monthlyChart=null;
+let schoolTeachers=[],schoolTimetable=[],attendanceRecords=[],previewPayload=null,overviewChart=null,monthlyChart=null,selectedSubstituteLesson=null,assignedForLesson=new Set();
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const norm=v=>String(v??"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -150,15 +184,48 @@ async function loadSchoolData(){
   renderAll();showStatus(`Your school database is ready: ${schoolTeachers.length} teachers and ${schoolTimetable.length} timetable slots.`,"success");
  }catch(e){showStatus("Could not load school data: "+e.message,"error")}finally{$("refreshIcon").classList.remove("fa-spin")}
 }
+function substituteScoreKey(){const a=account();return "eduplus_substitute_scores_"+String(a.email||a.Email||a.school_name||a.schoolName||"school").toLowerCase()}
+function getSubstituteScores(){try{return JSON.parse(localStorage.getItem(substituteScoreKey())||"{}")}catch(e){return {}}}
+function setSubstituteScores(scores){localStorage.setItem(substituteScoreKey(),JSON.stringify(scores))}
+function teacherNameMatch(a,b){return norm(a)===norm(b)}
+function isFreeCell(row){const sub=String(row.subject??"").trim();return !sub||/^(?:-|–|—|free|off|break|free period)$/i.test(sub)}
+function renderSubstituteTeacherOptions(){const select=$("subAbsentTeacher");if(!select)return;const old=select.value;select.innerHTML='<option value="">Select absent teacher</option>'+schoolTeachers.map(t=>`<option value="${esc(t.id||t.name)}">${esc(t.name)}${t.id?" ("+esc(t.id)+")":""}</option>`).join("");if(old&&schoolTeachers.some(t=>(t.id||t.name)===old))select.value=old}
+function showAbsentTeacherLessons(){
+ const teacher=schoolTeachers.find(t=>(t.id||t.name)===$("subAbsentTeacher").value),date=$("subDate").value;
+ $("substituteLessons").innerHTML="";$("substituteCandidates").innerHTML="";selectedSubstituteLesson=null;assignedForLesson=new Set();
+ if(!teacher){$("substituteMessage").textContent="Please select the absent teacher.";return}
+ if(!date){$("substituteMessage").textContent="Please select the date.";return}
+ const day=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"});
+ const lessons=schoolTimetable.filter(r=>teacherNameMatch(r.teacher,teacher.name)&&norm(r.day)===norm(day)&&!isFreeCell(r));
+ if(!lessons.length){$("substituteMessage").textContent=`No lessons for ${teacher.name} were found on ${day}. Check that the timetable is uploaded and teacher names match the Teachers list.`;return}
+ $("substituteMessage").textContent=`${lessons.length} lesson(s) found for ${teacher.name} on ${day}. Select the lesson that needs cover:`;
+ $("substituteLessons").innerHTML=lessons.map((r,i)=>`<div class="lesson-choice"><div><strong>${esc(r.class||"Class not specified")} · Period ${esc(r.period||"?")}</strong><small>${esc(day)} · ${esc(r.subject||"Subject not specified")}</small></div><button class="btn-primary-custom" type="button" onclick="findCandidatesForLesson(${i})">Find substitute</button></div>`).join("");
+ window._eduPlusAbsentLessons=lessons;
+}
+function findCandidatesForLesson(index){
+ const lessons=window._eduPlusAbsentLessons||[],lesson=lessons[index];if(!lesson)return;selectedSubstituteLesson=lesson;assignedForLesson=new Set();
+ const date=$("subDate").value,day=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}),scores=getSubstituteScores();
+ const candidates=schoolTeachers.filter(t=>t.available===true||/^(yes|true|available)$/i.test(String(t.available))).filter(t=>String(t.status||"active").toLowerCase()==="active"&&!teacherNameMatch(t.name,lesson.teacher)).filter(t=>!schoolTimetable.some(r=>teacherNameMatch(r.teacher,t.name)&&norm(r.day)===norm(day)&&String(r.period).trim()===String(lesson.period).trim()&&!isFreeCell(r))).map(t=>{const score=Number(scores[t.id||t.name]||0);const subjectMatch=String(t.subject||"").toLowerCase().split(/[,;/|]+/).some(x=>x.trim()&&String(lesson.subject||"").toLowerCase().includes(x.trim()));return {...t,workload:score,subjectMatch}}).sort((a,b)=>a.workload-b.workload||Number(b.subjectMatch)-Number(a.subjectMatch)||String(a.name).localeCompare(String(b.name)));
+ const target=$("substituteCandidates");
+ if(!candidates.length){target.innerHTML='<div class="status warn"><i class="fa-solid fa-circle-exclamation"></i><span>No eligible free substitute found for this period. Check teacher availability and timetable.</span></div>';return}
+ target.innerHTML=`<div class="panel-head mt-3"><div><h3><i class="fa-solid fa-ranking-star"></i> Available teachers</h3><p>${esc(lesson.class)} · Period ${esc(lesson.period)} · ${esc(lesson.subject)}. Lowest workload is shown first.</p></div></div>`+candidates.map(t=>`<div class="candidate-card" id="candidate-${esc(t.id||t.name)}"><div class="candidate-main"><strong>${esc(t.name)}</strong><div class="candidate-meta">${esc(t.subject||"Subject not listed")} ${t.subjectMatch?"· Subject match":""}<span class="score-pill">Assigned: ${t.workload}</span></div></div><button class="btn-gold" type="button" onclick="markSubstituteAssigned('${esc(t.id||t.name).replace(/'/g,"\\'")}')">Mark assigned</button></div>`).join("");
+}
+function markSubstituteAssigned(teacherKey){
+ if(!selectedSubstituteLesson)return;const teacher=schoolTeachers.find(t=>(t.id||t.name)===teacherKey);if(!teacher)return;
+ const scores=getSubstituteScores();scores[teacherKey]=Number(scores[teacherKey]||0)+1;setSubstituteScores(scores);assignedForLesson.add(teacherKey);
+ const card=document.getElementById("candidate-"+CSS.escape(teacherKey));if(card){card.classList.add("assigned");const btn=card.querySelector("button");btn.disabled=true;btn.textContent="Assigned ✓";const pill=card.querySelector(".score-pill");if(pill)pill.textContent="Assigned: "+scores[teacherKey];}
+ $("substituteMessage").textContent=`${teacher.name} marked as assigned. Their workload score is now ${scores[teacherKey]}; teachers with lower scores will be suggested first next time.`;
+}
+
 function renderAll(){
  const total=schoolTeachers.length,available=schoolTeachers.filter(t=>t.available).length,active=schoolTeachers.filter(t=>String(t.status).toLowerCase()==="active").length,free=schoolTimetable.filter(t=>String(t.subject).trim()==="-").length;
  setText("totalTeachers",total);setText("availableTeachers",available);setText("activeTeachers",active);setText("timetableEntries",schoolTimetable.length);setText("timetableFoot",schoolTimetable.length?`${schoolTimetable.length-free} lessons · ${free} free periods`:"No timetable uploaded");
  const body=$("teacherPreview");
  body.innerHTML=total?schoolTeachers.slice(0,7).map(t=>`<tr><td><span class="teacher-name">${esc(t.name)}</span><br><small>${esc(t.id)}</small></td><td>${esc(t.subject)}</td><td><span class="pill ${t.available?"yes":"no"}">${t.available?"Yes":"No"}</span></td><td><span class="pill ${String(t.status).toLowerCase()==="active"?"active":"no"}">${esc(t.status)}</span></td></tr>`).join(""):'<tr><td colspan="4" class="empty-state">No teacher data uploaded yet.</td></tr>';
- renderAttendanceList();renderCharts();
+ renderAttendanceList();renderCharts();renderSubstituteTeacherOptions();
 }
 function renderAttendanceList(){
- const el=$("attendanceList");if(!schoolTeachers.length){el.innerHTML='<div class="empty-state">Upload a Teachers PDF first.</div>';return}
+ const el=$("attendanceList");if(!schoolTeachers.length){el.innerHTML='<div class="empty-state">Upload your Teachers file first.</div>';return}
  const date=$("attendanceDate").value||new Date().toISOString().slice(0,10),record=attendanceRecords.find(r=>r.date===date),absent=new Set(record?record.absent:[]);
  el.innerHTML=schoolTeachers.map(t=>`<label class="attendance-item"><input type="checkbox" class="absent-check" value="${esc(t.id||t.name)}" ${absent.has(t.id||t.name)?"checked":""}> <span>${esc(t.name)} <small class="text-muted">(${esc(t.id)})</small></span></label>`).join("");
 }
@@ -222,7 +289,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(!localStorage.getItem("eduplus_token")){location.href="login.html";return}
  loadAccount();document.body.classList.toggle("dark",localStorage.getItem("eduplus_theme")==="dark");
  setText("todayDate",new Date().toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short",year:"numeric"}));
- $("attendanceDate").value=new Date().toISOString().slice(0,10);$("attendanceDate").addEventListener("change",renderAttendanceList);loadSchoolData();
+ $("attendanceDate").value=new Date().toISOString().slice(0,10);$("attendanceDate").addEventListener("change",renderAttendanceList);$("subDate").value=new Date().toISOString().slice(0,10);loadSchoolData();
 });
 </script>
 </body></html>
