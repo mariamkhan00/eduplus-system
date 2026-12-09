@@ -73,18 +73,18 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
 
  <section class="grid-two">
   <div class="panel">
-   <div class="panel-head"><div><h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload School PDFs</h3><p>Upload your own teacher list and timetable. Data is saved under this school account only.</p></div><i class="fa-solid fa-file-pdf" style="color:#d9534f;font-size:22px"></i></div>
+   <div class="panel-head"><div><h3><i class="fa-solid fa-cloud-arrow-up"></i> Upload School Files</h3><p>Upload teacher lists and timetables in PDF, Excel or Word format. Data stays under this school account.</p></div><i class="fa-solid fa-file-arrow-up" style="color:#d99a12;font-size:22px"></i></div>
    <div class="status info mb-3" id="dataStatus"><i class="fa-solid fa-circle-info"></i><span>Loading your private school records...</span></div>
    <div class="upload-grid">
-    <div class="upload-card"><h4><i class="fa-solid fa-users me-2"></i>Teachers PDF</h4><p>Required columns: Teacher ID, Teacher Name, Subject, Available as Substitute, Status.</p><input class="file-input" type="file" id="teacherPdf" accept="application/pdf"><button class="btn-primary-custom" onclick="previewPdf('teachers',event)">Read Teachers PDF</button></div>
-    <div class="upload-card"><h4><i class="fa-solid fa-calendar-days me-2"></i>Timetable PDF</h4><p>Required columns: Teacher, Class, Day, Period, Subject. Free periods (−) are preserved.</p><input class="file-input" type="file" id="timetablePdf" accept="application/pdf"><button class="btn-primary-custom" onclick="previewPdf('timetable',event)">Read Timetable PDF</button></div>
+    <div class="upload-card"><h4><i class="fa-solid fa-users me-2"></i>Teachers List</h4><p>PDF, Excel (.xlsx/.xls) or Word (.docx). Different headings and column orders are supported.</p><input class="file-input" type="file" id="teacherPdf" accept=".pdf,.xlsx,.xls,.docx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button class="btn-primary-custom" onclick="previewFile('teachers',event)">Read Teachers File</button></div>
+    <div class="upload-card"><h4><i class="fa-solid fa-calendar-days me-2"></i>School Timetable</h4><p>PDF, Excel (.xlsx/.xls) or Word (.docx). List-style and weekly matrix tables are detected.</p><input class="file-input" type="file" id="timetablePdf" accept=".pdf,.xlsx,.xls,.docx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button class="btn-primary-custom" onclick="previewFile('timetable',event)">Read Timetable File</button></div>
    </div>
    <div id="previewArea" class="mt-3" hidden>
     <div class="d-flex justify-content-between align-items-center mb-2"><strong id="previewTitle" style="font-size:12px;color:var(--navy)">PDF Preview</strong><span id="previewCount" class="muted"></span></div>
     <div class="table-wrap" style="max-height:220px"><table><thead id="previewHead"></thead><tbody id="previewBody"></tbody></table></div>
     <div class="d-flex gap-2 mt-3"><button class="btn-gold" id="saveUploadBtn" onclick="savePreview()">Confirm & Save to My School</button><button class="btn-outline-custom" onclick="clearPreview()">Cancel</button></div>
    </div>
-   <div class="notice"><i class="fa-solid fa-lock"></i><b>Private school data:</b> A school can only retrieve records saved with its own verified login account. New accounts begin with zero records.</div>
+   <div class="notice"><i class="fa-solid fa-circle-info"></i><b>Accepted files:</b> text-based PDF, Excel (.xlsx/.xls), and Word (.docx). Scanned/image-only PDFs and picture files are not accepted. Please review the preview before saving.<br><i class="fa-solid fa-lock"></i><b>Private school data:</b> A school can only retrieve records saved with its own verified login account. New accounts begin with zero records.</div>
   </div>
   <div class="panel">
    <div class="panel-head"><div><h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3><p>Open your school management pages.</p></div></div>
@@ -92,12 +92,12 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
     <a href="teachers.html" class="quick-action"><i class="fa-solid fa-users"></i> View Teachers</a><a href="timetable.html" class="quick-action"><i class="fa-solid fa-calendar-days"></i> View Timetable</a>
     <a href="find-substitute.html" class="quick-action"><i class="fa-solid fa-user-check"></i> Find Substitute</a><a href="reports.html" class="quick-action"><i class="fa-solid fa-chart-column"></i> View Reports</a>
    </div>
-   <div class="notice mt-3"><i class="fa-solid fa-circle-info"></i><b>How EduPlus works:</b> Upload PDFs → check preview → save records → mark daily attendance → view monthly/yearly trends → export PDF reports.</div>
+   <div class="notice mt-3"><i class="fa-solid fa-circle-info"></i><b>How EduPlus works:</b> Upload PDF/Excel/Word → check preview → save records → mark daily attendance → view monthly/yearly trends → export PDF reports.</div>
   </div>
  </section>
 
  <section class="grid-two">
-  <div class="panel"><div class="panel-head"><div><h3><i class="fa-solid fa-users"></i> Teachers Overview</h3><p>Latest records from your uploaded PDF.</p></div><a href="teachers.html" style="font-size:11px;color:var(--blue);text-decoration:none;font-weight:700">View All</a></div>
+  <div class="panel"><div class="panel-head"><div><h3><i class="fa-solid fa-users"></i> Teachers Overview</h3><p>Latest records from your uploaded file.</p></div><a href="teachers.html" style="font-size:11px;color:var(--blue);text-decoration:none;font-weight:700">View All</a></div>
    <div class="table-wrap"><table><thead><tr><th>TEACHER</th><th>SUBJECT</th><th>SUBSTITUTE</th><th>STATUS</th></tr></thead><tbody id="teacherPreview"><tr><td colspan="4" class="text-center">No teacher records yet.</td></tr></tbody></table></div>
   </div>
   <div class="panel"><div class="panel-head"><div><h3><i class="fa-solid fa-chart-column"></i> School Statistics</h3><p>Based only on this school's uploaded data.</p></div></div><div class="chart-box"><canvas id="overviewChart"></canvas></div></div>
@@ -121,6 +121,8 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -176,63 +178,24 @@ function renderCharts(){
  monthlyChart=new Chart($("monthlyChart"),{type:"line",data:{labels:months,datasets:[{label:"Absent teacher records",data:counts,borderColor:"#1d568b",backgroundColor:"rgba(29,86,139,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
  setText("attendanceHint",attendanceRecords.length?`${attendanceRecords.length} attendance dates saved for ${year}.`:"No attendance recorded yet. Mark daily attendance to build the graph.");
 }
-function groupRows(items, getY){const rows=[];items.forEach(it=>{const y=Math.round(getY(it)/2)*2;let row=rows.find(r=>Math.abs(r.y-y)<=2);if(!row){row={y,items:[]};rows.push(row)}row.items.push(it)});return rows.sort((a,b)=>b.y-a.y)}
-async function extractPdfRows(file,type){
- if(!window.pdfjsLib)throw Error("PDF reader could not load. Check internet and reload.");
- const bytes=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:bytes}).promise,all=[];
- for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent();const rows=groupRows(content.items.filter(i=>i.str.trim()),i=>i.transform[5]);rows.forEach(row=>{const items=row.items.sort((a,b)=>a.transform[4]-b.transform[4]);all.push(items.map(i=>({x:i.transform[4],text:i.str.trim()})))})}
- return type==="teachers"?parseTeacherRows(all):parseTimetableRows(all);
-}
-function parseTeacherRows(rows){
- const out=[];
- rows.forEach(items=>{
-  const raw=items.map(x=>x.text).join(" ");if(!/T\d{3,}/i.test(raw))return;
-  const id=(raw.match(/T\d{3,}/i)||[])[0];const after=raw.slice(raw.indexOf(id)+id.length).trim();
-  const statusMatch=after.match(/\b(Active|Inactive|On Leave)\b/i);const status=statusMatch?statusMatch[1]:"Active";
-  let namePart=after.slice(0,statusMatch?statusMatch.index:after.length).trim();
-  const availabilityMatch=namePart.match(/(YES|NO|N[e]?O|N[s]?O)$/i);
-  let available=availabilityMatch?/^YES$/i.test(availabilityMatch[1]):false;
-  if(availabilityMatch)namePart=namePart.slice(0,availabilityMatch.index).trim();
-  // In the supplied table, teacher names are between the ID and the subject column.
-  const subjectItem=items.filter(x=>x.x>=345&&x.x<510).map(x=>x.text).join(" ").trim();
-  const nameItems=items.filter(x=>x.x>=270&&x.x<350).map(x=>x.text);
-  const name=nameItems.join(" ").trim()||namePart.split(/\s+(?=[A-Z][a-z])/)[0]||"";
-  let subject=subjectItem;
-  const av=subject.match(/(YES|NO|N[e]?O|N[s]?O)$/i);
-  if(av){available=/^YES$/i.test(av[1]);subject=subject.slice(0,av.index).trim()}
-  else if(/\bYES\b/i.test(raw)){available=true}
-  else if(/\bNO\b/i.test(raw)||/N[e]?O$/i.test(subject)||/N[s]?O$/i.test(subject)){available=false;subject=subject.replace(/N[e]?O$|N[s]?O$/i,"").trim()}
-  subject=subject.replace(/\s+/g," ").replace(/,$/,"").trim();
-  // Recover a final character swallowed by the overlapping availability column in the supplied PDF.
-  if(/S\.\s*Studie$/i.test(subject))subject+="s";
-  if(/Islamia$/i.test(subject)&&/IslamiaNtO/i.test(raw))subject+="t";
-  if(/Scienc$/i.test(subject)&&/SciencNeO/i.test(raw))subject+="e";
-  if(name&&subject)out.push({id,name,subject,available,status});
- });
- return out;
-}
-function parseTimetableRows(rows){
- const out=[];
- rows.forEach(items=>{
-  const raw=items.map(x=>x.text).join(" ");if(!/\b(Monday|Tuesday|Wednesday|Thursday|Friday)\b/i.test(raw)||!/^\d+$/.test((items.find(x=>x.x>=385&&x.x<465)||{}).text||""))return;
-  const col=[[],[],[],[],[]];items.forEach(x=>{if(x.x<235)col[0].push(x.text);else if(x.x<310)col[1].push(x.text);else if(x.x<385)col[2].push(x.text);else if(x.x<465)col[3].push(x.text);else col[4].push(x.text)});
-  const rec={teacher:col[0].join(" ").trim(),class:col[1].join(" ").trim(),day:col[2].join(" ").trim(),period:col[3].join(" ").trim(),subject:col[4].join(" ").trim()};
-  if(rec.teacher&&rec.class&&rec.day&&rec.period)out.push(rec);
- });
- return out;
-}
-async function previewPdf(type,ev){
- const input=$(type==="teachers"?"teacherPdf":"timetablePdf"),file=input.files[0];if(!file){alert("Please select a PDF file first.");return}if(file.type!=="application/pdf"){alert("Only PDF files are accepted.");return}
- const btn=ev.currentTarget;btn.disabled=true;btn.textContent="Reading PDF...";
- try{
-  const rows=await extractPdfRows(file,type);if(!rows.length)throw Error("No matching table rows found. Please use a text-based PDF with the expected column headings.");
-  previewPayload={type,rows};$("previewArea").hidden=false;$("previewTitle").textContent=type==="teachers"?"Teachers PDF preview":"Timetable PDF preview";$("previewCount").textContent=`${rows.length} records detected`;
-  const keys=type==="teachers"?["id","name","subject","available","status"]:["teacher","class","day","period","subject"];
-  $("previewHead").innerHTML="<tr>"+keys.map(k=>`<th>${esc(k.toUpperCase())}</th>`).join("")+"</tr>";
-  $("previewBody").innerHTML=rows.slice(0,100).map(r=>"<tr>"+keys.map(k=>`<td>${esc(k==="available"?(r[k]?"YES":"NO"):r[k])}</td>`).join("")+"</tr>").join("");
-  if(rows.length>100)$("previewCount").textContent+=` · first 100 shown`;
- }catch(e){alert("PDF reading failed: "+e.message)}finally{btn.disabled=false;btn.textContent=type==="teachers"?"Read Teachers PDF":"Read Timetable PDF"}
-}
+// ---------- FLEXIBLE PDF / EXCEL / WORD IMPORTER ----------
+function cleanCell(v){return String(v??"").replace(/\s+/g," ").trim()}
+function fileKind(file){const n=file.name.toLowerCase();if(n.endsWith(".pdf"))return "pdf";if(n.endsWith(".xlsx")||n.endsWith(".xls"))return "excel";if(n.endsWith(".docx"))return "word";throw Error("Unsupported file. Choose PDF, Excel (.xlsx/.xls), or Word (.docx).")}
+function groupPdfRows(items){const sorted=items.filter(x=>cleanCell(x.str)).map(x=>({x:Number(x.transform?.[4]||0),y:Number(x.transform?.[5]||0),text:cleanCell(x.str)})).sort((a,b)=>Math.abs(b.y-a.y)>3?b.y-a.y:a.x-b.x);const rows=[];for(const it of sorted){let row=rows.find(r=>Math.abs(r.y-it.y)<=3);if(!row){row={y:it.y,cells:[]};rows.push(row)}row.cells.push({x:it.x,text:it.text})}return rows.sort((a,b)=>b.y-a.y).map(r=>r.cells.sort((a,b)=>a.x-b.x).map(c=>c.text))}
+async function readPdf(file){if(!window.pdfjsLib)throw Error("PDF reader did not load. Reload the page while connected to the internet.");const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,rows=[];for(let p=1;p<=pdf.numPages;p++){const page=await pdf.getPage(p),content=await page.getTextContent();rows.push(...groupPdfRows(content.items))}return rows.filter(r=>r.length)}
+async function readExcel(file){if(!window.XLSX)throw Error("Excel reader did not load. Reload the page while connected to the internet.");const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:false});const out=[];wb.SheetNames.forEach(name=>{const sheet=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:"",raw:false});sheet.forEach(row=>{if(row.some(v=>cleanCell(v)))out.push(row.map(cleanCell))})});return out}
+async function readWord(file){if(!window.mammoth)throw Error("Word reader did not load. Reload the page while connected to the internet.");const result=await mammoth.convertToHtml({arrayBuffer:await file.arrayBuffer()});const doc=new DOMParser().parseFromString(result.value,"text/html"),out=[];doc.querySelectorAll("table").forEach(table=>table.querySelectorAll("tr").forEach(tr=>{const row=[...tr.querySelectorAll("th,td")].map(td=>cleanCell(td.textContent));if(row.some(Boolean))out.push(row)}));if(!out.length){const text=doc.body.innerText.split(/\n+/).map(cleanCell).filter(Boolean);return text.map(x=>x.split(/\t+|\s{2,}/).map(cleanCell))}return out}
+async function readFileRows(file){const kind=fileKind(file);if(kind==="pdf")return readPdf(file);if(kind==="excel")return readExcel(file);return readWord(file)}
+const DAY_ALIASES={monday:"Monday",mon:"Monday",tuesday:"Tuesday",tue:"Tuesday",tues:"Tuesday",wednesday:"Wednesday",wed:"Wednesday",thursday:"Thursday",thu:"Thursday",thur:"Thursday",thurs:"Thursday",friday:"Friday",fri:"Friday",saturday:"Saturday",sat:"Saturday",sunday:"Sunday",sun:"Sunday"};
+function dayName(v){return DAY_ALIASES[norm(v)]||null}
+function headerType(v){const n=norm(v);if(["teacher","teachername","teachersname","staff","staffname","name","faculty","facultyname"].includes(n))return "teacher";if(["class","classname","grade","section","classsection"].includes(n))return "class";if(["day","weekday"].includes(n))return "day";if(["period","periodno","periodnumber","lesson","slot","timeperiod","p"].includes(n))return "period";if(["subject","course","topic","lessonname"].includes(n))return "subject";if(["teacherid","staffid","id","code","teachercode"].includes(n))return "id";if(["available","substitute","availableassubstitute","substituteavailable","availability"].includes(n))return "available";if(["status","activestatus","employmentstatus"].includes(n))return "status";return null}
+function findHeader(rows,required){let best=null;rows.forEach((r,i)=>{const types=r.map(headerType).filter(Boolean),score=new Set(types).size;if(score>=required&&(!best||score>best.score))best={index:i,row:r,score}});return best}
+function valueAt(row,headers,type){const idx=headers.findIndex(h=>headerType(h)===type);return idx>=0?cleanCell(row[idx]):""}
+function parseTeacherTable(rows){const h=findHeader(rows,2);if(!h)return [];const headers=h.row,out=[];for(const row of rows.slice(h.index+1)){let id=valueAt(row,headers,"id"),name=valueAt(row,headers,"teacher"),subject=valueAt(row,headers,"subject"),av=valueAt(row,headers,"available"),status=valueAt(row,headers,"status");if(!name){const candidates=row.map(cleanCell).filter(Boolean);name=candidates.find(v=>/[A-Za-z]/.test(v)&&!/^T\d+$/i.test(v)&&!/^yes$|^no$/i.test(v))||""}if(!id)id=cleanCell(row.find(v=>/^T\d{2,}$/i.test(cleanCell(v)))||"");if(!subject){const vals=row.map(cleanCell).filter(Boolean);subject=vals.find(v=>v!==name&&v!==id&&!/^yes$|^no$|^active$|^inactive$/i.test(v))||""}if(!av)av=row.map(cleanCell).find(v=>/^(yes|no|true|false|available|unavailable)$/i.test(v))||"NO";if(!status)status=row.map(cleanCell).find(v=>/^(active|inactive|on leave)$/i.test(v))||"Active";if(name&&subject)out.push({id:id||`T${String(out.length+1).padStart(3,"0")}`,name,subject,available:/^(yes|true|available)$/i.test(av),status})}return out}
+function parseTimetableList(rows){const h=findHeader(rows,3);if(!h)return [];const headers=h.row,hasDay=headers.some(x=>headerType(x)==="day"),hasClass=headers.some(x=>headerType(x)==="class"),hasTeacher=headers.some(x=>headerType(x)==="teacher"),hasPeriod=headers.some(x=>headerType(x)==="period");if(!(hasDay&&hasClass&&(hasTeacher||headers.some(x=>headerType(x)==="subject"))&&hasPeriod))return [];const out=[];for(const row of rows.slice(h.index+1)){const teacher=valueAt(row,headers,"teacher"),klass=valueAt(row,headers,"class"),day=dayName(valueAt(row,headers,"day")),period=valueAt(row,headers,"period"),subject=valueAt(row,headers,"subject")||"-";if(klass&&day&&period&&(teacher||subject))out.push({teacher,class:klass,day,period,subject:subject||"-"})}return out}
+function parseTimetableMatrix(rows){let headerIndex=-1,dayCols=[];for(let i=0;i<Math.min(rows.length,30);i++){const found=[];rows[i].forEach((v,j)=>{const d=dayName(v);if(d)found.push({index:j,day:d})});if(found.length>=2){headerIndex=i;dayCols=found;break}}if(headerIndex<0)return [];const headers=rows[headerIndex].map(cleanCell),out=[];let currentClass="";for(const row of rows.slice(headerIndex+1)){const cells=row.map(cleanCell);if(!cells.some(Boolean))continue;const classIdx=headers.findIndex(v=>headerType(v)==="class"),teacherIdx=headers.findIndex(v=>headerType(v)==="teacher"),periodIdx=headers.findIndex(v=>headerType(v)==="period"),subjectIdx=headers.findIndex(v=>headerType(v)==="subject");let klass=classIdx>=0?cells[classIdx]:"";if(klass)currentClass=klass;let teacher=teacherIdx>=0?cells[teacherIdx]:"";let period=periodIdx>=0?cells[periodIdx]:"";let subject=subjectIdx>=0?cells[subjectIdx]:"";if(!teacher){const used=new Set([classIdx,periodIdx,subjectIdx,...dayCols.map(x=>x.index)]);teacher=cells.find((v,j)=>v&&!used.has(j)&&!/^\d+$/.test(v))||""}if(!period){const used=new Set([classIdx,teacherIdx,subjectIdx,...dayCols.map(x=>x.index)]);period=cells.find((v,j)=>v&&!used.has(j)&&/^\d+$/.test(v))||""}if(!currentClass||!period)continue;dayCols.forEach(dc=>{const cell=cells[dc.index]||"";let cellTeacher=teacher,cellSubject=subject||cell;if(!subject){const parts=cell.split(/[\n|–—-]+/).map(cleanCell).filter(Boolean);if(parts.length>=2){cellTeacher=parts[0];cellSubject=parts.slice(1).join(" ")}else cellSubject=cell}const free=!cellSubject||/^(free|off|break|[-–—]+)$/i.test(cellSubject);out.push({teacher:free?"":cellTeacher,class:currentClass,day:dc.day,period,subject:free?"-":cellSubject})})}return out}
+function normalizeImportedRows(rows,type){if(type==="teachers")return parseTeacherTable(rows);let list=parseTimetableList(rows);if(list.length)return list;return parseTimetableMatrix(rows)}
+async function previewFile(type,ev){const input=$(type==="teachers"?"teacherPdf":"timetablePdf"),file=input.files[0];if(!file){alert("Please select a file first.");return}try{fileKind(file)}catch(e){alert(e.message);return}const btn=ev.currentTarget,original=btn.textContent;btn.disabled=true;btn.textContent="Reading file...";try{const raw=await readFileRows(file),rows=normalizeImportedRows(raw,type);if(!rows.length)throw Error("EduPlus could not confidently identify the table structure. Check that the file contains an editable table with teacher/class/day/period headings, then try again.");previewPayload={type,rows};$("previewArea").hidden=false;$("previewTitle").textContent=type==="teachers"?"Teachers file preview":"Timetable file preview";$("previewCount").textContent=`${rows.length} records detected from ${file.name}`;const keys=type==="teachers"?["id","name","subject","available","status"]:["teacher","class","day","period","subject"];$("previewHead").innerHTML="<tr>"+keys.map(k=>`<th>${esc(k.toUpperCase())}</th>`).join("")+"</tr>";$("previewBody").innerHTML=rows.slice(0,100).map(r=>"<tr>"+keys.map(k=>`<td>${esc(k==="available"?(r[k]?"YES":"NO"):r[k])}</td>`).join("")+"</tr>").join("");if(rows.length>100)$("previewCount").textContent+=` · first 100 shown`;showStatus(`${rows.length} ${type} records detected. Review the preview before saving.`,"success")}catch(e){alert("File reading failed: "+e.message);showStatus(e.message,"error")}finally{btn.disabled=false;btn.textContent=original}}
 function clearPreview(){previewPayload=null;$("previewArea").hidden=true;$("teacherPdf").value="";$("timetablePdf").value=""}
 async function savePreview(){
  if(!previewPayload)return;const token=localStorage.getItem("eduplus_token");const btn=$("saveUploadBtn");btn.disabled=true;btn.textContent="Saving...";
@@ -240,7 +203,7 @@ async function savePreview(){
   const payload={action:"saveSchoolData",token};
   if(previewPayload.type==="teachers")payload.teachers=previewPayload.rows;else payload.timetable=previewPayload.rows;
   const d=await apiPost(payload);if(d.result!=="success")throw Error(d.message||"Could not save");
-  clearPreview();await loadSchoolData();alert("Your PDF records have been saved to this school account.");
+  clearPreview();await loadSchoolData();alert("Your records have been saved to this school account.");
  }catch(e){alert("Save failed: "+e.message)}finally{btn.disabled=false;btn.textContent="Confirm & Save to My School"}
 }
 function downloadReport(kind){
