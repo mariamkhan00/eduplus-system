@@ -38,6 +38,7 @@ body.dark{--bg:#101c2b;--text:#e2eaf3;--border:#2a3b50;--muted:#a0afc1}body.dark
 .substitute-heading h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--navy);margin:0}
 .substitute-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}
 .finder-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.teacher-picker{position:relative}.teacher-picker summary{list-style:none;cursor:pointer;border:1px solid var(--border);border-radius:8px;background:#fff;padding:10px 12px;font-size:12px;color:var(--text);min-height:38px}.teacher-picker summary::-webkit-details-marker{display:none}.teacher-picker summary:after{content:"▾";float:right;color:var(--muted)}.teacher-picker-list{position:absolute;z-index:20;top:42px;left:0;right:0;max-height:230px;overflow:auto;background:#fff;border:1px solid var(--border);border-radius:9px;box-shadow:0 8px 22px rgba(16,43,78,.14);padding:8px}.teacher-picker-option{display:flex;align-items:center;gap:8px;padding:7px 5px;font-size:11px;border-bottom:1px solid #f0f2f5}.teacher-picker-option:last-child{border-bottom:0}.teacher-picker-option input{accent-color:#1d568b}body.dark .teacher-picker summary,body.dark .teacher-picker-list{background:#17283b;color:#e2eaf3;border-color:#2a3b50}body.dark .teacher-picker-option{border-color:#2a3b50}
 .finder-results{margin-top:15px}.lesson-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:#fff}
 .lesson-choice strong{font-size:12px;color:var(--navy)}.lesson-choice small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
 .candidate-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:#fff}
@@ -88,7 +89,7 @@ body.dark .substitute-panel{background:#17283b;border-color:#b88a25}body.dark .l
    <div><h2>Find a Free Substitute</h2><p>Select an absent teacher and date. EduPlus will show their lessons and find teachers who are free in that period.</p></div>
   </div>
   <div class="finder-form">
-   <div><label class="field-label" for="subAbsentTeacher">Absent teacher</label><select class="form-select" id="subAbsentTeacher"><option value="">Select absent teacher</option></select></div>
+   <div><label class="field-label">Absent teacher(s)</label><details class="teacher-picker"><summary id="subTeacherSummary">Select one or more absent teachers</summary><div id="subAbsentTeacherOptions" class="teacher-picker-list"></div></details></div>
    <div><label class="field-label" for="subDate">Date</label><input class="form-control" type="date" id="subDate"></div>
    <button class="btn-gold" type="button" onclick="showAbsentTeacherLessons()"><i class="fa-solid fa-magnifying-glass me-1"></i> Find Free Teachers</button>
   </div>
@@ -162,7 +163,7 @@ body.dark .substitute-panel{background:#17283b;border-color:#b88a25}body.dark .l
 <script>
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzSWR0zu2gO7UV2SnTvzprcmkury_hS32bnv9oSQVxb6WSdVTvc2iw7HlorS7wPVwNhKA/exec";
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-let schoolTeachers=[],schoolTimetable=[],attendanceRecords=[],previewPayload=null,overviewChart=null,monthlyChart=null,selectedSubstituteLesson=null,assignedForLesson=new Set();
+let schoolTeachers=[],schoolTimetable=[],attendanceRecords=[],previewPayload=null,overviewChart=null,monthlyChart=null,selectedSubstituteLesson=null,assignedForLesson=new Set(),assignedForDatePeriod=new Set();
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const norm=v=>String(v??"").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -188,33 +189,52 @@ function substituteScoreKey(){const a=account();return "eduplus_substitute_score
 function getSubstituteScores(){try{return JSON.parse(localStorage.getItem(substituteScoreKey())||"{}")}catch(e){return {}}}
 function setSubstituteScores(scores){localStorage.setItem(substituteScoreKey(),JSON.stringify(scores))}
 function teacherNameMatch(a,b){return norm(a)===norm(b)}
-function isFreeCell(row){const sub=String(row.subject??"").trim();return !sub||/^(?:-|–|—|free|off|break|free period)$/i.test(sub)}
-function renderSubstituteTeacherOptions(){const select=$("subAbsentTeacher");if(!select)return;const old=select.value;select.innerHTML='<option value="">Select absent teacher</option>'+schoolTeachers.map(t=>`<option value="${esc(t.id||t.name)}">${esc(t.name)}${t.id?" ("+esc(t.id)+")":""}</option>`).join("");if(old&&schoolTeachers.some(t=>(t.id||t.name)===old))select.value=old}
+function rowTeacher(r){return r.teacher??r.teacherName??r.teacher_name??r.staff??r.staffName??""}
+function rowClass(r){return r.class??r.className??r.class_name??r.grade??r.section??r.classSection??r.class_section??""}
+function rowPeriod(r){return r.period??r.periodNo??r.period_number??r.lesson??r.slot??""}
+function rowDay(r){return r.day??r.weekday??""}
+function rowSubject(r){return r.subject??r.course??r.lessonName??r.lesson_name??""}
+function isFreeCell(row){const sub=String(rowSubject(row)).trim();return !sub||/^(?:-|–|—|free|off|break|free period)$/i.test(sub)}
+function selectedAbsentTeacherKeys(){return [...document.querySelectorAll(".absent-teacher-check:checked")].map(x=>x.value)}
+function renderSubstituteTeacherOptions(){
+ const box=$("subAbsentTeacherOptions");if(!box)return;
+ const selected=new Set(selectedAbsentTeacherKeys());
+ box.innerHTML=schoolTeachers.map(t=>{const key=t.id||t.name;return `<label class="teacher-picker-option"><input class="absent-teacher-check" type="checkbox" value="${esc(key)}" ${selected.has(String(key))?"checked":""} onchange="updateAbsentTeacherSummary()"><span>${esc(t.name)}${t.id?` (${esc(t.id)})`:""}</span></label>`}).join("")||'<div class="muted p-2">Upload teacher records first.</div>';
+ updateAbsentTeacherSummary();
+}
+function updateAbsentTeacherSummary(){const chosen=selectedAbsentTeacherKeys(),names=chosen.map(k=>schoolTeachers.find(t=>String(t.id||t.name)===String(k))?.name).filter(Boolean);setText("subTeacherSummary",names.length?`${names.length} teacher(s) selected: ${names.slice(0,2).join(", ")}${names.length>2?` +${names.length-2} more`:""}`:"Select one or more absent teachers")}
 function showAbsentTeacherLessons(){
- const teacher=schoolTeachers.find(t=>(t.id||t.name)===$("subAbsentTeacher").value),date=$("subDate").value;
+ const keys=selectedAbsentTeacherKeys(),date=$("subDate").value;
  $("substituteLessons").innerHTML="";$("substituteCandidates").innerHTML="";selectedSubstituteLesson=null;assignedForLesson=new Set();
- if(!teacher){$("substituteMessage").textContent="Please select the absent teacher.";return}
+ if(!keys.length){$("substituteMessage").textContent="Please select at least one absent teacher.";return}
  if(!date){$("substituteMessage").textContent="Please select the date.";return}
  const day=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"});
- const lessons=schoolTimetable.filter(r=>teacherNameMatch(r.teacher,teacher.name)&&norm(r.day)===norm(day)&&!isFreeCell(r));
- if(!lessons.length){$("substituteMessage").textContent=`No lessons for ${teacher.name} were found on ${day}. Check that the timetable is uploaded and teacher names match the Teachers list.`;return}
- $("substituteMessage").textContent=`${lessons.length} lesson(s) found for ${teacher.name} on ${day}. Select the lesson that needs cover:`;
- $("substituteLessons").innerHTML=lessons.map((r,i)=>`<div class="lesson-choice"><div><strong>${esc(r.class||"Class not specified")} · Period ${esc(r.period||"?")}</strong><small>${esc(day)} · ${esc(r.subject||"Subject not specified")}</small></div><button class="btn-primary-custom" type="button" onclick="findCandidatesForLesson(${i})">Find substitute</button></div>`).join("");
+ const absentTeachers=keys.map(k=>schoolTeachers.find(t=>String(t.id||t.name)===String(k))).filter(Boolean);
+ const lessons=[];
+ absentTeachers.forEach(teacher=>schoolTimetable.filter(r=>teacherNameMatch(rowTeacher(r),teacher.name)&&norm(rowDay(r))===norm(day)&&!isFreeCell(r)).forEach(r=>lessons.push({...r,teacher:rowTeacher(r),class:rowClass(r),period:rowPeriod(r),subject:rowSubject(r),absentTeacherName:teacher.name,absentTeacherKey:teacher.id||teacher.name})));
+ if(!lessons.length){$("substituteMessage").textContent=`No lessons were found for the selected teacher(s) on ${day}. Check that the timetable teacher names match the Teachers list.`;return}
  window._eduPlusAbsentLessons=lessons;
+ $("substituteMessage").textContent=`${lessons.length} lesson(s) found across ${absentTeachers.length} absent teacher(s) on ${day}. Choose each lesson that needs cover:`;
+ $("substituteLessons").innerHTML=lessons.map((r,i)=>`<div class="lesson-choice"><div><strong>${esc(r.absentTeacherName)} · ${esc(r.class||"Class not specified")} · Period ${esc(r.period||"?")}</strong><small>${esc(day)} · ${esc(r.subject||"Subject not specified")}</small></div><button class="btn-primary-custom" type="button" onclick="findCandidatesForLesson(${i})">Find free teacher</button></div>`).join("");
 }
 function findCandidatesForLesson(index){
  const lessons=window._eduPlusAbsentLessons||[],lesson=lessons[index];if(!lesson)return;selectedSubstituteLesson=lesson;assignedForLesson=new Set();
- const date=$("subDate").value,day=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}),scores=getSubstituteScores();
- const candidates=schoolTeachers.filter(t=>t.available===true||/^(yes|true|available)$/i.test(String(t.available))).filter(t=>String(t.status||"active").toLowerCase()==="active"&&!teacherNameMatch(t.name,lesson.teacher)).filter(t=>!schoolTimetable.some(r=>teacherNameMatch(r.teacher,t.name)&&norm(r.day)===norm(day)&&String(r.period).trim()===String(lesson.period).trim()&&!isFreeCell(r))).map(t=>{const score=Number(scores[t.id||t.name]||0);const subjectMatch=String(t.subject||"").toLowerCase().split(/[,;/|]+/).some(x=>x.trim()&&String(lesson.subject||"").toLowerCase().includes(x.trim()));return {...t,workload:score,subjectMatch}}).sort((a,b)=>a.workload-b.workload||Number(b.subjectMatch)-Number(a.subjectMatch)||String(a.name).localeCompare(String(b.name)));
+ const date=$("subDate").value,day=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}),scores=getSubstituteScores(),periodKey=norm(day)+"|"+String(lesson.period).trim();
+ const allAbsent=new Set(selectedAbsentTeacherKeys().map(String));
+ const candidates=schoolTeachers.filter(t=>(t.available===true||/^(yes|true|available)$/i.test(String(t.available)))&&String(t.status||"active").toLowerCase()==="active"&&!allAbsent.has(String(t.id||t.name))).filter(t=>{
+  const busy=schoolTimetable.some(r=>teacherNameMatch(rowTeacher(r),t.name)&&norm(rowDay(r))===norm(day)&&String(rowPeriod(r)).trim()===String(lesson.period).trim()&&!isFreeCell(r));
+  return !busy&&!assignedForDatePeriod.has(periodKey+"|"+String(t.id||t.name));
+ }).map(t=>({...t,workload:Number(scores[t.id||t.name]||0)})).sort((a,b)=>a.workload-b.workload||String(a.name).localeCompare(String(b.name)));
  const target=$("substituteCandidates");
- if(!candidates.length){target.innerHTML='<div class="status warn"><i class="fa-solid fa-circle-exclamation"></i><span>No eligible free substitute found for this period. Check teacher availability and timetable.</span></div>';return}
- target.innerHTML=`<div class="panel-head mt-3"><div><h3><i class="fa-solid fa-ranking-star"></i> Available teachers</h3><p>${esc(lesson.class)} · Period ${esc(lesson.period)} · ${esc(lesson.subject)}. Lowest workload is shown first.</p></div></div>`+candidates.map(t=>`<div class="candidate-card" id="candidate-${esc(t.id||t.name)}"><div class="candidate-main"><strong>${esc(t.name)}</strong><div class="candidate-meta">${esc(t.subject||"Subject not listed")} ${t.subjectMatch?"· Subject match":""}<span class="score-pill">Assigned: ${t.workload}</span></div></div><button class="btn-gold" type="button" onclick="markSubstituteAssigned('${esc(t.id||t.name).replace(/'/g,"\\'")}')">Mark assigned</button></div>`).join("");
+ if(!candidates.length){target.innerHTML='<div class="status warn"><i class="fa-solid fa-circle-exclamation"></i><span>No free eligible teacher found for this period. Only teachers whose timetable is free are considered; subject matching is not used.</span></div>';return}
+ target.innerHTML=`<div class="panel-head mt-3"><div><h3><i class="fa-solid fa-ranking-star"></i> Free teachers</h3><p>${esc(lesson.absentTeacherName)} · ${esc(lesson.class||"Class not specified")} · Period ${esc(lesson.period)}. Subject matching is not required. Lowest assignment score first.</p></div></div>`+candidates.map(t=>`<div class="candidate-card" id="candidate-${esc(t.id||t.name)}"><div class="candidate-main"><strong>${esc(t.name)}</strong><div class="candidate-meta">Free in this period · <span class="score-pill">Assigned: ${t.workload}</span></div></div><button class="btn-gold" type="button" onclick="markSubstituteAssigned('${esc(t.id||t.name).replace(/'/g,"\\'")}')">Mark assigned</button></div>`).join("");
 }
 function markSubstituteAssigned(teacherKey){
- if(!selectedSubstituteLesson)return;const teacher=schoolTeachers.find(t=>(t.id||t.name)===teacherKey);if(!teacher)return;
- const scores=getSubstituteScores();scores[teacherKey]=Number(scores[teacherKey]||0)+1;setSubstituteScores(scores);assignedForLesson.add(teacherKey);
+ if(!selectedSubstituteLesson)return;const teacher=schoolTeachers.find(t=>String(t.id||t.name)===String(teacherKey));if(!teacher)return;
+ const date=$("subDate").value,day=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long"}),periodKey=norm(day)+"|"+String(selectedSubstituteLesson.period).trim();
+ const scores=getSubstituteScores();scores[teacherKey]=Number(scores[teacherKey]||0)+1;setSubstituteScores(scores);assignedForLesson.add(teacherKey);assignedForDatePeriod.add(periodKey+"|"+String(teacherKey));
  const card=document.getElementById("candidate-"+CSS.escape(teacherKey));if(card){card.classList.add("assigned");const btn=card.querySelector("button");btn.disabled=true;btn.textContent="Assigned ✓";const pill=card.querySelector(".score-pill");if(pill)pill.textContent="Assigned: "+scores[teacherKey];}
- $("substituteMessage").textContent=`${teacher.name} marked as assigned. Their workload score is now ${scores[teacherKey]}; teachers with lower scores will be suggested first next time.`;
+ $("substituteMessage").textContent=`${teacher.name} marked as assigned for ${selectedSubstituteLesson.class||"the class"}, period ${selectedSubstituteLesson.period}. Their assignment score is now ${scores[teacherKey]}.`;
 }
 
 function renderAll(){
